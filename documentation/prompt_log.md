@@ -875,6 +875,10 @@ What the AI did:
 * Filled documentation/proposal.md with my three final statements (word for word), the six candidate data sources I opened, and the viability scorecard.
 * Checked the computer: Git 2.56.1 is installed; GitHub CLI is not; no Git name or email set.
 * Files over 50 MB (left out of every commit): data/raw/TWO_CENTURIES_OF_UM_RACES (753.2 MB) and data/raw/TWO_CENTURIES_OF_UM_RACES.csv (789.5 MB).
+* Started Git in the folder (branch main), set my name and private GitHub address for this project, and made the first commit 17ab0c0 (27 files; data/raw and course_instructions.txt left out).
+* I created the empty public repository on github.com. The AI linked the folder to it. Its push failed ("Cannot prompt because user interactivity has been disabled"), so I ran "git push -u origin main" in my own terminal and signed in through the browser.
+* Verified: GitHub and my computer hold the same commit (17ab0c079068313e5f069bd1b78541908322a36a); nothing left uncommitted.
+* Repository: https://github.com/justinpanther11/buan314_370_381_project_Panther
 
 Files changed:
 
