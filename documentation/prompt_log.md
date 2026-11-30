@@ -1,0 +1,888 @@
+Data URL: https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running/data
+
+
+
+PROMPT LOG
+
+Project: How age and experience relate to ultramarathon finish time (BUAN 314-370)
+AI assistant: Claude Code (Claude Opus 5.5), Claude desktop app
+
+
+
+ENTRY 1 - November 19, 2026 - Project setup (steps 1 and 2)
+
+My prompt:
+
+I'm a BUAN 314 student. I code in Python in this terminal. My topic is how age and experience (number of prior ultras finished) relate to ultramarathon finish time. My dataset is Kaggle "The Big Dataset of Ultra-Marathon Running" (aiaiaidavid/the-big-dataset-of-ultra-marathon-running, \~7.5M rows).
+
+My order is: (1) import the dataset, (2) check viability, (3) set up the workspace + GitHub repo, (4) collect the data, (5) clean + codebook. Today is steps 1-2 only. Do NOT clean, filter, sample, or remove any rows or columns until step 5.
+
+For now:
+
+* Download the dataset with kagglehub and save the raw CSV, exactly as downloaded, in Data/Raw.
+* Import it and report dimensions, column names, and column types.
+* Show missing-value counts per column and a few example rows.
+* Run a first correlation screen on the numeric columns as-is, so I can judge viability.
+* Help me write a short log of what I did and saw, in my words, for provenance.
+
+At step 3, help me connect this folder to GitHub, then commit and push after each meaningful step with a clear message saying what changed.
+
+Rules: explain each line in plain English, ask me to predict the output before I run it, and never write my interpretations for me. I'm keeping a prompt log for my course's AI disclosure.
+
+What the AI did:
+
+* Installed pandas, numpy, matplotlib, statsmodels and kagglehub (after I said yes)
+* Wrote the download script, scripts/01\_download.py, and explained each line
+
+Files changed:
+
+* scripts/01\_download.py (new)
+
+## Notes:
+
+
+
+ENTRY 2 - November 19, 2026 - Predicting the download
+
+The AI asked me to predict:
+
+* How many files will Kaggle deliver: one CSV, or more?
+* How big will the CSV be: under 100 MB, 100 MB to 1 GB, or over 1 GB?
+* Will Kaggle ask me to sign in, or download without credentials?
+
+My predictions (in my words):
+
+* "we will download the data which will be over 1 GB, we wont open it into excel, and it will ask me to sign in if kaggle doesn't remmeber my sign in and may ask if im human"
+* "im predicting one csv."
+
+Results (fill in after running the download script):
+
+* One CSV: I was correct on this, but there was 2 files
+* Over 1 GB: 789.5 MB for the .csv and 753.2 MB so I was incorrect on the size of the csv
+* Asks me to sign in / checks if I'm human: it did not but it could've been due to me already being signed in
+
+Original download time:November 19, 2026, about 4:02–4:03 PM
+
+* I first ran the download script by double-clicking it on November 19, 2026. The window closed before I could read the output.
+* Exact time of the original download (from the "Date modified" of the CSV in Data\\Raw, seen in File Explorer):
+
+## Notes:
+
+ENTRY 3 - November 20, 2026 - Predicting the inspection (02\_inspect.py)
+
+
+
+The AI asked me to predict:
+
+
+
+\* Rows: the Kaggle page says about 7.5 million. Will the count be exactly that, more or less?
+
+&#x20; My prediction: I believe if we're not cleaning data and we should be exrtracting everything (not dropping files to due to inability to parse the data) we should have all observations
+
+\* Columns: how many?
+
+&#x20; My prediction: 13 due to website telling me that (I believe we can drop some if correlation isn't statistically significant upon future regressions)
+
+\* Types: which columns will be numbers, and which text? Will finish time come in as a number or as text?
+
+&#x20; My prediction: text will be event name, athlete club, country, gender, age category. Numeric year of event, event dates, distance, number of finishers, athlete performance, year of birth, avg speed, ID
+
+\* Missing values: which columns do you expect to have the most missing?
+
+&#x20; My prediction: The columns with the most missing rows I believe will be athlete club (not everyone is in a club), and athlete performance (maybe is they DNF'd(Did not finish)).
+
+\* The extensionless file: will its first lines look like the .csv's, or like something else?
+
+&#x20; My prediction: I'm not sure maybe a header with a summary of data and maybe an attached dictionary.
+
+
+
+Results (fill in after running 02\_inspect.py):
+
+
+
+\* Rows: 7,461,195
+
+\* Columns: 13
+
+\* Types: 4 numeric (Year of event, Event number of finishers, Athlete year of birth, Athlete ID); 9 text (Event dates, Event name, Event distance/length, Athlete performance, Athlete club, Athlete country, Athlete gender, Athlete age category, Athlete average speed). Finish time (Athlete performance) is text, e.g. "4:51:39 h".
+
+\* Missing values: Athlete club 2,826,524 (37.88%); Athlete year of birth 588,161 (7.88%); Athlete age category 584,938 (7.84%); Event distance/length 1,053; Athlete average speed 224; Athlete gender 7; Athlete country 3; Athlete performance 2; all others 0.
+
+\* Extensionless file: its first 3 lines are identical to the .csv's (same header, same first rows), but its size and checksum differ.
+
+\* Also seen in the example rows: Athlete performance holds times ("4:51:39 h") and, for 24-hour races, distances ("241.000 km"); Athlete average speed appears on two scales (10.286 vs 14268.0); some Event dates read "00.00.1995"; Athlete club sometimes holds a person's name.
+
+
+
+Notes:
+
+
+
+ENTRY 4 - November 20, 2026 - Correlation screen: units and predictions (03\_correlation\_screen.py)
+
+My prompt:
+
+do the one the prompt says, but don't we need to universalize things that say 4hr31m30sec to "seconds only" so that some are not in minutes and some are not in seconds and also miles instead of kilometers because i prefer miles or ft
+
+What the AI did:
+
+* Wrote scripts/03\_correlation\_screen.py following course Prompt 2.3. In memory only: finish time converted to seconds, event distance to miles, average speed to a number, gender coded F = 1, M = 0. Values that cannot be converted (e.g. 24-hour race results that are distances) are marked missing for the screen; no rows removed, nothing saved.
+* Explained that changing units (hours to seconds, km to miles) does not change a correlation.
+
+Files changed:
+
+* scripts/03\_correlation\_screen.py (new)
+
+My predictions (in my words):
+
+1. How many of the 7.46 million performances will convert to a time? "about 75% if i had to guess the amount of people dont have a performance time due to running hourly races with no "Finish time" in the column which makes that column variable "missing""
+2. Which variable do you expect to be most strongly related to finish time, and positive or negative? "I believe if we can pinpoint how many prior races an athlete has performed that will affect finish time, if not, naturally more males i will predict will have faster finish time than females. i also predict that athlete year of birth COULD be the strongest related to finish time due to experience and trial and error."
+3. Will Athlete year of birth be related to finish time: weak (around 0.1), moderate (around 0.3) or strong (0.5+)? "i would say anywhere from 0.3 to 0.45, because of pure experience. If an older racer has had more time to experiment with fueling strategy, recovery regiments, etc, they will be more well equiped and confident to sign up for a race they want to complete. To my knowledge their age will give them the ability to take the race more seriously, the inverse is possible as well (just running for fun) but the majority will be take finishing the race serious enough to prepare a lot."
+4. Will gender show any relationship with finish time? "yes, males i predict will have more participants finishing faster but there will be females that are definitely faster than males."
+
+Results (Screen A, all races; ran 03\_correlation\_screen.py on November 21, 2026):
+
+* Rows loaded: 7,461,195 (all rows)
+* Finish time converted to seconds: 6,933,411 (92.9%). Not in time format: 527,784 (527,782 end in "km", meaning distance results from timed races; 2 are missing)
+* Event distance converted to miles: 6,837,904. Not plain km/mi: 623,291
+* Average speed converted to numbers: 7,453,295. Could not be: 7,900
+* Athlete gender as recorded: M 6,035,358; F 1,425,784; X 46; missing 7 (X and missing were left out of the gender code)
+* Strongest correlations with finish time: Event distance 0.71; Event number of finishers -0.09; Average speed -0.07; Year of event 0.06; Athlete year of birth 0.01
+* Gender and finish time: -0.01
+* Other pairs above 0.2 (not involving finish time): Average speed and Year of event -0.75; Year of event and Athlete year of birth 0.65; Average speed and Athlete year of birth -0.45; Year of event and Event number of finishers -0.24
+* Group check: mean finish time rises from 6.9 hours (shortest tenth of distances) to 29.9 hours (longest)
+
+Notes:
+
+
+
+ENTRY 5 - November 21, 2026 - Choosing a yes-or-no target; checking 100-mile races (04\_check\_100\_mile.py)
+
+My prompts:
+
+* "is this the runners first ultra i like, but which would be the best given the columns and among questions that would sound best from what the teacher is looking for"
+* "give me a code chunk to see if we should just sample 100 mile races from this raw data, which will lower our observations and give keep us on track to ask a specific question like 100 miles in under 24 hrs?"
+
+What the AI did:
+
+* Compared three candidate yes-or-no targets (first ultra, 100 miles under 24 hours, top half of race) against the course rules. Pointed out that "first ultra" is the same as my experience variable (prior ultras = 0).
+* Wrote scripts/04\_check\_100\_mile.py: counts only, nothing filtered or saved.
+
+Files changed:
+
+* scripts/04\_check\_100\_mile.py (new)
+
+My predictions (in my words):
+
+1. Out of 7.46 million rows, about how many come from 100-mile races? "I would say 750,000 or less. im giving myself a 10% or less participant in this dataset prediction due to the difficulty and unwillingness for people to even attempt a 100mile race."
+2. What share of 100-mile finishes are under 24 hours? "i would say a quarter to 50% due to running under 24hrs to run 100 miles is a requirement usually to participate in even harder 100 mile races and over 100+ mile races with very limited participant rosters and rigorous vetting of applicants, highly competitive."
+3. What will the median 100-mile finish time be, in hours? "i will predict 28-30 hrs"
+4. Which decade will have the most 100-mile rows? "if we are referring to ages i will assume that participants in their 30's will have the most 100 mile rows" (The question meant the decade the race took place.)
+
+Results:
+
+* Rows in 100-mile races (99-101 mi): 190,858 (2.6% of all rows)
+* Different races: 4,264. Different athletes: 79,351. Years: 1870 to 2022
+* Under 24 hours (yes): 54,546 (28.6%). 24 hours or more (no): 136,312 (71.4%)
+* Median finish time: 27.73 hours
+* Decade with the most rows (year of race): 2010s, 109,227 rows
+* All 190,858 finish times are in time format. Year of birth missing: 2,845 (1.5%)
+* "100mi" is written 173,884 times. Many races just outside 99-101 mi exist (e.g. 168km 8,209; 167km 5,838; 166km 5,412)
+
+My decision:
+
+* "i think 99-101 is perfect. theres plenty of data to use"
+
+Notes:
+
+
+
+ENTRY 6 - November 21, 2026 - Running the screen both ways; email to Dr. Levkoff
+
+My prompt:
+
+yes, we could run both correlations then send the email?
+
+What the AI did:
+
+* Updated scripts/03\_correlation\_screen.py to run twice: Screen A (all races, target finish time) and Screen B (100-mile races 99-101 mi, targets finish time and under 24 hours, 1 = yes, 0 = no). Still read-only.
+* Suggested edits to my draft email asking Dr. Levkoff whether to run the viability screen on all races or only 100-mile races.
+
+Files changed:
+
+* scripts/03\_correlation\_screen.py (updated)
+* Documentation/course\_instructions.txt (new; my copy of the course rules, kept off GitHub)
+
+My predictions (in my words):
+
+1. Will year of birth be more or less strongly related to finish time in 100-mile races than in all races? "I believe year of birth will be strongly related more in 100 mile because year of birth will affect races but my bias is believing a little bit older of the population will partake in 100 milers like 30 year olds and not as many 20 years old but this evidence may be less strong for a half or full marathon since the demographic and age group is so diverse in those common races"
+2. Which variable will be most strongly related to under 24 hours, and positive or negative? "athlete year of birth"
+3. Will at least one variable reach 0.2 or more (plus or minus) with under 24 hours? If yes, which one? "yes and i predict at least athlete year of birth will"
+
+Results (Screen B, 100-mile races 99-101 mi; ran November 21, 2026):
+
+* Rows: 190,858
+* Athlete year of birth and finish time: 0.07 in 100-mile races (0.01 in all races)
+* Strongest correlations with finish time: Event number of finishers 0.45; Average speed -0.20; Year of event 0.18; Event distance -0.12; Athlete year of birth 0.07
+* Strongest correlations with under 24 hours: Average speed 0.23; Year of event -0.18; Event number of finishers -0.13; Gender -0.07; Event distance 0.05
+* Athlete year of birth and under 24 hours: -0.04
+* Variables reaching 0.2 or more: finish time has Event number of finishers (0.45) and Average speed (-0.20); under 24 hours has Average speed (0.23) only
+* Finish time and under 24 hours with each other: -0.62
+* Other pairs: Average speed and Year of event -0.73; Year of event and Athlete year of birth 0.69; Average speed and Athlete year of birth -0.47
+* Group check, finish time by number of finishers: mean 26.9 to 28.6 hours in the first nine tenths; 35.3 hours in the largest tenth (301 to 1,887 finishers)
+* Group check, under 24 hours by average speed: share 0.000 in the six slowest tenths; 0.163 in the 7th; 1.000 in the 8th and 9th; 0.695 in the fastest tenth (speeds 8.94 to 13,977, which includes values on the second scale)
+
+Notes:
+
+
+
+ENTRY 7 - November 21, 2026 - Is the dataset worth it? Screening age and experience (05\_screen\_age\_experience.py)
+
+My prompts:
+
+* "ok so from what you interpret is the project worth doing with the knowledge of attempting to do prescriptive(slightly) and predictive in other college semesters with the dataset im using able to be done or is it not really good? and if its not good should i use the other dataset i found relating ultramarathons which i know has less than 7.5M< observations, if you can search for it let me know but im down to use either dataset"
+* "wait but was there correlation over .2 from a variable we are not going to drop (like avg speed)"
+* "does it matter if we havent had over .2 for under 24hrs as thats supposed to be our Yes/No thing? if so then we can either change it or do that temporary run of code where we check with that variable made up and see if it works(write me the Code) after that we'll probably be in good shape to write that email"
+
+What the AI did:
+
+* Gave its opinion (labeled as the AI's, not mine) that the dataset can support predictive and light prescriptive work, listed limitations (finishers only, no course or weather information, messy fields), and searched Kaggle for other ultramarathon datasets (a re-upload of the same data, Comrades Marathon Results, Ultra Marathon Dataset, UTMB world race data).
+* Pointed out that without average speed, nothing reached 0.2 with under 24 hours in Screen B (strongest: Year of event -0.18). Finish time did pass (Event number of finishers 0.45).
+* Quoted the course rule: each target needs at least one variable at about 0.2 or more; one fail means not viable as it stands; the fix is a different target or different drivers from the same data.
+* Wrote scripts/05\_screen\_age\_experience.py: builds age at race and prior races (earlier calendar years, from Athlete ID) in memory only, leaves average speed out, and screens 100-mile races again. Nothing saved, filtered or removed.
+
+Files changed:
+
+* scripts/05\_screen\_age\_experience.py (new)
+
+My predictions (in my words):
+
+1. What will the median age at a 100-mile race be? "median age may be 32 or 33."
+2. Will prior 100-milers reach 0.2 or more (plus or minus) with under 24 hours? Positive or negative? "i think prior 100 milers will definintely reach .2 or more w/under 24hrs. positive"
+3. Will age reach 0.2 or more (plus or minus) with under 24 hours? Positive or negative? "i think age will positively .2 or more with under 24hrs"
+4. In the prior-100-milers group check, will the share under 24 hours go up steadily from "0" to "5+", or not? "0=5% 1=20% 2=30% 3=35% 4=40% 5+=55%"
+
+Results (Screen C, ran November 21, 2026):
+
+* Age at race (all rows): calculated for 6,873,034; missing 588,161. Youngest -30, oldest 827, median 42. Under 16: 3,405; over 85: 208 (counted, not removed)
+* Prior ultras in earlier years (all rows): 0 for 1,985,096 rows; median 3; most 1,753
+* 100-mile rows: 190,858
+* Correlations with under 24 hours: Year of event -0.18; Event number of finishers -0.13; Age at race -0.12; Gender -0.07; Athlete year of birth -0.04; Prior ultras 0.02; Prior 100-milers -0.02. None reached 0.2
+* Correlations with finish time: Event number of finishers 0.45; Year of event 0.18; Age at race 0.09; Athlete year of birth 0.07; Prior ultras -0.06; Prior 100-milers -0.04; Gender 0.01
+* Other pairs: Age and Athlete year of birth -0.69; Prior ultras and Prior 100-milers 0.68; Age and Prior ultras 0.34; Age and Prior 100-milers 0.29
+* Group check by age (share under 24 hours / mean finish hours): under 30 0.351 / 27.44; 30-39 0.334 / 27.71; 40-49 0.285 / 28.43; 50-59 0.225 / 29.22; 60-69 0.147 / 29.83; 70+ 0.087 / 30.81
+* Group check by prior ultras: 0 0.242 / 30.90; 1-2 0.255 / 29.40; 3-5 0.266 / 29.03; 6-10 0.276 / 28.57; 11-20 0.306 / 27.91; 21+ 0.315 / 27.40
+* Group check by prior 100-milers: 0 0.248 / 29.89; 1 0.312 / 27.72; 2 0.335 / 27.03; 3-4 0.341 / 26.81; 5+ 0.294 / 27.41
+
+Notes:
+
+
+
+ENTRY 8 - November 21, 2026 - Finding a yes-or-no target that passes (06\_screen\_candidate\_targets.py)
+
+My prompt:
+
+before we drop this email, lets find the "Right" question to ask and re write code to run to test viability and then we can mention the wekeness from the question we pondered but also we're providing a solution by finding a viable target yes/no, what do you think
+
+What the AI did:
+
+* Agreed, and wrote scripts/06\_screen\_candidate\_targets.py. It tests four yes-or-no targets (under 24 hours, under 30 hours, top half of their race, top quarter of their race) and one extra numeric target (race percentile, 0 = fastest) on 100-mile races. Drivers: age, prior ultras, prior 100-milers, average past race percentile (new), gender, year of event, event number of finishers. Read-only; nothing saved, filtered or removed. Average speed left out.
+* Drafted an email to Dr. Levkoff (not sent; on hold until this screen runs).
+
+Files changed:
+
+* scripts/06\_screen\_candidate\_targets.py (new)
+
+My predictions (in my words):
+
+1. Which of the four yes-or-no targets will pass the 0.2 bar? "i know the under 24 hrs one doesn't because that's our "Control" under 30 is also doubtful as under 24 was weak"
+2. For top half of their race, which driver will be strongest, and positive or negative? "the driver that could be the strongest is age due to the speed younger runners are willing to give off in the beginning of the race due to their excitement (speaking from experience)"
+3. Will age or prior ultras reach 0.2 with any target? "maybe with top half or quarter of race but not under 24 or 30 in my opinion"
+
+Results (candidate target screen, ran November 21, 2026):
+
+* 100-mile rows: 190,858. Race percentile calculated for 6,933,411 rows (all races)
+* Share answering yes: Under 24h 28.6%; Under 30h 70.7%; Top half of race 49.4%; Top quarter of race 24.1%
+* Rows with an average past race percentile (earlier timed results exist): 177,563 of 190,858
+* All six targets passed. Strongest driver for each: Under 24h, Avg past race percentile -0.33; Under 30h, Event number of finishers -0.23; Top half, Avg past race percentile -0.51; Top quarter, Avg past race percentile -0.49; Finish time, Event number of finishers 0.45; Race percentile, Avg past race percentile 0.60
+* Age with each target: Under 24h -0.12; Under 30h -0.05; Top half -0.17; Top quarter -0.18; Finish time 0.09; Race percentile 0.20 (rounded)
+* Prior ultras with each target: between -0.06 and 0.03. Prior 100-milers: between -0.04 and 0.02
+* Gender with each target: between -0.11 and 0.12. Year of event: Under 24h and Under 30h -0.18; top half and top quarter 0.00
+* Group check by age (share top half / share under 24h): under 30 0.565 / 0.351; 30-39 0.575 / 0.334; 40-49 0.505 / 0.285; 50-59 0.388 / 0.225; 60-69 0.238 / 0.147; 70+ 0.092 / 0.087
+* Group check by prior ultras (share top half / share under 24h): 0 0.386 / 0.242; 1-2 0.449 / 0.255; 3-5 0.481 / 0.266; 6-10 0.506 / 0.276; 11-20 0.533 / 0.306; 21+ 0.510 / 0.315
+* Group check by average past race percentile (share top half / share under 24h): 0-0.2 0.882 / 0.567; 0.2-0.4 0.678 / 0.358; 0.4-0.6 0.419 / 0.223; 0.6-0.8 0.199 / 0.129; 0.8-1.0 0.091 / 0.082
+
+Notes:
+
+
+
+ENTRY 9 - November 22, 2026 - Clarifying the targets and drafting the email to Dr. Levkoff
+
+My prompts:
+
+* "so were saying that if you placed (finished a race) in the top 20% your share under 24hrs for a 100 miler is 56.7%? just want to make sure I'm interpreting the target yes/no question right"
+* "remind me on what the top half of the race target does"
+* "so we would be able to use prior ultras as a variable if instructor approved because it correlates with 100 miler so we'll be able to correlate prior ultra runners with being in the top half?"
+* "isn't average past race placing the same as prior ultras (or do they mean placing as in top 3 finishers?)"
+* "that's interesting that we were able to percentile the placement of the runners, and that was our manufactured variable?"
+* "ok email time"
+
+What the AI did:
+
+* Explained that the 56.7% is the share of 100-mile finishes under 24 hours among runners whose average placing in earlier-year ultras was in the top 20%, counted per finish, not per runner.
+* Explained the top-half target (faster than at least half the finishers in the same race) and that prior ultras correlated 0.00 with it, so it cannot be the variable that passes the bar, but can still be used as a variable.
+* Explained that prior ultras is a count (how many) and average past race placing is a percentile (how well), not "top 3".
+* Corrected itself: it had said the two correlate only weakly with each other, but that pair was never checked.
+* Drafted the final email to Dr. Levkoff. I send it, not the AI.
+
+Files changed:
+
+* None (prompt log only)
+
+Notes:
+
+
+
+ENTRY 10 - November 22, 2026 - Scope, wrangling order and rows per runner; final email draft
+
+My prompts:
+
+* "is that still a good question does age and experience relate to finish time? because we know the correlation is low. question 3 i have questions about before we email. If we're using the whole dataset to see where people placed and then using a percentile are we only using the data from the 100 milers or data from all ultras and if we're using all would it be better to keep the dataset as a whole?"
+* "i just didn't get how we use past placing as a variable if we "drop" the other ultras but maybe i just don't understand what dropping the other observations means. if he says i can use either all ultras or 100 milers only would either be workable for us"
+* "I like 100mile, now that i understand that were "wrangling" the data then dropping the observations later for the analysis portion but we still wrangled data into making a variable that explains past placing. did i use wrangling right in this context"
+* "So is wrangling the same as provenance ? or cleaning ? Also if were making a variable called placing of races would it be the average of how they place in all ultras leading up to or including the 100 miler(s)?"
+* "ok but how do we know which 100 miler is the 100 miler were using as the Y variable, would it be the most recent 100 miler?"
+* "so if someone did multiple 100 milers they are going to have multiple observations and in the athlete\_id column their ID will appears multiple times because it will be a different moment in their career that we're analyzing"
+* "ok lets draft that email"
+
+What the AI did:
+
+* Gave its opinion (labeled as the AI's) that a weak correlation is still an answer, and suggested the option of widening the question to include past performance.
+* Explained that past placing was built from earlier-year ultras of any distance, while the targets were 100-mile finishes only; and that in step 5, history variables must be built from all rows before keeping only 100-mile rows.
+* Explained the terms: provenance (where the data came from), cleaning (fixing problems), wrangling (umbrella term including creating variables and filtering). Screens 03-06 were testing in memory, not wrangling.
+* Explained that past placing excludes the 100-miler itself, races earlier in the same year, and timed races.
+* Explained three options for rows: every 100-mile finish (current; 190,858 rows, 79,351 runners), most recent 100-miler per runner, or first 100-miler per runner; and that repeated runners make this panel data.
+* Drafted the final email.
+
+My decisions:
+
+* Scope: 100-mile finishes ("i like 100mile")
+
+Files changed:
+
+* None (prompt log only)
+
+Notes:
+
+
+
+ENTRY 11 - Instructor reply
+
+* I sent my own (personalized) version of the email to Dr. Levkoff on 4:30 PM; he replied at 4:46 PM.
+* His reply, in part: "The answer to your question is an emphatic "yes."" He called creating new inputs by transforming data "features engineering".
+* His reply did not name a choice between "under 24 hours" and "top half of their race".
+
+My prompt:
+
+* "top half would be better right ?"
+
+What the AI did:
+
+* Gave its view (labeled as the AI's) leaning to top half: stronger pass (-0.51 vs -0.33), fair across courses, age closer to the bar (-0.17 vs -0.12), balanced split (49.4% yes vs 28.6%). Listed what is given up: sub-24 is a real runner goal, top half overlaps with finish time within a race, and race percentile must be built in step 5.
+
+My decision:
+
+* Yes-or-no target: "top half" (finished in the top half of their race; 1 = yes, 0 = no)
+* Numeric target stays finish time
+
+Notes:
+
+
+
+ENTRY 12 - November 23, 2026 - Part 1 (Prompts 1.1 to 1.4) not done yet; starting it here
+
+My prompts:
+
+* "what about \[Prompt 1.2] and what about \[Prompt 1.3] Have we done the do this yet ?"
+* "yeah it can be in this chat it doesn't need to be another chat. I am the decision maker, I want to run a 100 miler soon. I am running my first 50 miler in Jan 9 2027, I ran my first 50k Oct 17 and my first Marathon May 31 both in 2026 what does regression target and classification target mean? If my engineered drivers already follow this rule do i need to define the moment of prediction? Also what is a moment of prediction? we should run it all here and then after this do we still need to run 1.4 and any other parts for the prompt.md?"
+
+What the AI did:
+
+* Checked the course instructions: Part 1 (Prompts 1.1 to 1.4) had not been done. Part 1 should come before the viability scorecard (Prompt 2.4).
+* Explained regression target, classification target and moment of prediction.
+
+My decisions:
+
+* Run Part 1 in this chat.
+* Decision-maker: me, a runner (first marathon May 31, 2026; first 50K October 17, 2026; first 50-miler January 9, 2027).
+
+Notes:
+
+
+
+ENTRY 13 - November 23, 2026 - Prompt 1.1: Brainstorm by interview
+
+My prompt (course Prompt 1.1, blanks filled in):
+
+I am an undergraduate business analytics student choosing a topic for a semester project in exploratory data analysis and data visualization. My major is Business Analytics. I have worked or interned in Aviation, Martial Arts, Construction, Landscaping. Outside class I care about Ultrarunning, bodybuilding, reading, fishing. After graduation I want to work in Military, defense, government, private business. Interview me. Ask five questions, one at a time, about decisions that people or organizations in those settings actually make and get wrong. After my fifth answer, propose eight candidate research questions. For each one give: who would use the answer, what outcome would be measured, and what one row of an ideal data set would be. Do not choose for me. Every question must be answerable with publicly available data in table form; nothing that needs a company's private records. No generic topics such as "analyze sales data." Two lines per candidate. For each candidate, name the most likely reason it would fail: the data are not public, are too aggregated, lack the outcome, or the question has no decision behind it.
+
+Interview:
+
+Q1 (AI): In ultrarunning, what decision have you seen runners (yourself included) get wrong most often, and what did it cost them?
+
+My answer: "Runners get fueling strategy wrong, sodium intake, and increasing their volume of training by 10% weekly to prepare for the specific ultra to avoid injury"
+
+Added to Q1: "also i went out too fast and cramped at mile 30 of 31.3 in my 50k"
+
+Q2 (AI): In aviation or construction, what is a decision you saw an organization make that turned out wrong, especially one about scheduling, staffing, safety or maintenance? What happened as a result?
+
+My answer: "I saw the maintenance department's avionics department (my department) state that a specific component would fix a problem and make the "check engine light" (we call them WCAs-Warning, caution and advisory) and when we replaced the component it did not fix it and we had to continue troubleshooting by shooting wires and looking at schematics"
+
+Q3 (AI): In the military, what decision about people (who gets assigned where, physical fitness standards, training, or who gets selected or promoted) do you see leaders get wrong? What does it cost the unit or the person?
+
+My answer: "we assign people that are sub-standard to less important roles like checking out HAZMAT for shops (handing out iso alcohol and sealants to maintenance departments and inventorying things like that) instead of doing the maintenance they signed up to do in the marine corps. Sometimes we have recommended marines to get promoted to the next rank, they get promoted, which comes with a change in billet and then they are terrible at the billet we foresaw them having the potential to do well in"
+
+Q4 (AI): In bodybuilding or fishing, what decision do people make based on habit or gut feeling that might be wrong if they looked at the numbers?
+
+My answer: "people that intake more than 400-500mg caffeine (for pre workout or daily intake) due to their belief in focus benefits and fat loss are incorrect due to the return on investment curve flattening and declining which can invite fat gain, confusion, heart arrythmia, in fishing people have a gut feeling about a spot they have fished a lot in believing that is the jackpot but they don't look at current weather conditions, wind, factors that'll push fish elsewhere"
+
+Q5 (AI): Looking ahead to defense, government or private business: what decision would you most like to be the person who gets right, where data could settle an argument that people currently settle by opinion or seniority?
+
+My answer: "I want to work in the human trafficking department, by using data to identify trafficking patterns and criminal networks, I want to replace decisions based on opinion or seniority."
+
+What the AI did:
+
+* Proposed eight candidate research questions, each with who would use it, outcome, one row, and most likely reason to fail:
+
+  1. Ultra: age, experience and past placing vs 100-mile finish time and top half (Kaggle ultra dataset)
+  2. Ultra: how many shorter ultras before a first 100-miler predicts how it goes (Kaggle ultra dataset)
+  3. Ultra pacing: does going out fast predict slowing down late (race split data)
+  4. Aviation: which aircraft components keep getting reported again after replacement (FAA Service Difficulty Reports)
+  5. Federal workforce: what predicts promotion or leaving (OPM federal workforce data)
+  6. Caffeine: daily caffeine vs body fat and heart rate (CDC NHANES survey)
+  7. Fishing: weather, wind and season vs catch per trip (NOAA recreational fishing survey)
+  8. Human trafficking: what case features predict type of exploitation (Counter Trafficking Data Collaborative)
+* Did not choose for me.
+
+Follow-up prompts:
+
+* "I don't know how many weeks the project lasts I just know its due before the final and the final is Dec 16 so just say that week or week prior. oh I don't really care about fueling, since there's no data. Most runners do it by trial and error and forget to track their shoe mileage on Strava let alone their fueling strategy I know that would near impossible data to wrangle which I'm ok with not doing. so the point of choosing 3 candidates is to ask further question and then to choose ultimately one? you mentioned there being no public data on run fueling, does this screening process require there to be public data, which would be fine for what we already said we were looking at doing, the variable we created"
+
+AI's answers (facts):
+
+* Prompt 1.1 draws candidates from all my answers (jobs, interests, career), so the list was mixed; three of eight are running.
+* Due the week of December 16, 2026 or the week before: about 3 weeks from November 23.
+* Prompt 1.2 stress-tests three candidates; I then choose one.
+* ..............................................................................................................................................................The course requires publicly available row-level data in table form. The Kaggle dataset is public; variables engineered from it (such as average past placing) are allowed (Dr. Levkoff's reply).
+
+Notes:
+
+
+
+ENTRY 14 - November 23, 2026 - Prompt 1.2: Stress-test the shortlist
+
+My prompt (course Prompt 1.2, blanks filled in):
+
+From your list I am considering these three: 1, 2, 3 ("lets do 1,2,3"). The project lasts about 3 weeks (due the week of December 16, 2026 or the week before) and must end with at least six distinct static charts, an interactive web page with three interactive charts, and two regression models. Play a skeptical manager. For each candidate ask: why should anyone care, what decision would change, and what would a surprising finding look like? Then score each from 1 to 5 on decision relevance, likelihood that public data exist at the row level, feasibility in the time I have, and room for varied visualizations. Show the scores in a table. Be blunt. Do not add new candidates. Do not declare a winner; I will choose. For each score of 4 or 5 on data availability, say what kind of organization would publish such data. I will check in Part 2.
+
+AI's scores (1 to 5):
+
+* Candidate 1 (age, experience, past placing vs 100-mile results): decision relevance 3; row-level public data 5; feasibility in 3 weeks 5; room for visualizations 4
+* Candidate 2 (shorter ultras before a first 100-miler): decision relevance 4; row-level public data 4; feasibility in 3 weeks 4; room for visualizations 3
+* Candidate 3 (going out too fast vs slowing late): decision relevance 5; row-level public data 2; feasibility in 3 weeks 1; room for visualizations 5
+* Publisher for scores of 4 or 5 (candidates 1 and 2): an ultramarathon statistics organization or running federation that compiles race results; to be confirmed on the Kaggle page in Part 2.
+* The AI did not declare a winner.
+
+Follow-up prompt:
+
+* "i dont like the survivor bias in option 2 because like you said youre only gathering data on the finishers, this might actually be relevant in all 3 canddiates but we cannot do much about that but acknowlege this. what is 1-5 scoring based on, 1 being easy to finish in three weeks? im assuming candidate 1 is what we've discussed previously, before i make the decision. you, as my assistant should advise me on what will "hold up" better in the descriptive, prescriptive, and preditic future as a long form project"
+
+AI's answer:
+
+* Scores: 5 is best on every criterion (for feasibility, 5 = most doable in 3 weeks).
+* Survivor bias (finishers only) applies to all three candidates; it is a limitation to acknowledge.
+* Candidate 1 is the project discussed so far.
+* Advised (labeled as the AI's advice) that candidate 1 holds up best across descriptive, predictive and prescriptive versions; its weak spot is decision relevance, fixable by naming a decision the runner controls. Candidate 2's idea can be folded into candidate 1.
+
+My choice: "lets do 1"
+
+Notes:
+
+
+
+ENTRY 15 - November 23, 2026 - Prompt 1.3: Draft the three problem statements
+
+My prompt (course Prompt 1.3, blanks filled in from candidate 1):
+
+My research question is: How do age, experience (prior ultras finished) and past race placing relate to finish time and to finishing in the top half of the race in 100-mile ultramarathons? The decision-maker is me, a runner moving up toward my first 100-mile race. A business problem statement, as my course defines it, names five things: the decision-maker, the decision or need, the outcome measure with units, the scope (what one row is, which population, place and period), and the value of knowing the answer. Draft three versions of the problem statement for the same decision-maker and the same data: descriptive (what happened), predictive (what could happen) and prescriptive (what should be done). Under each, list the variables it would need: the outcome, the likely drivers, and for the prescriptive version the decision variable. One or two sentences each. The descriptive version must be answerable by summarizing and charting historical data, with no forecasting. The predictive version must have two sub-specifications, a regression problem with a numeric target and a classification problem with a binary (yes or no) target, and must name the moment the prediction is made. The prescriptive version must name a decision the decision-maker controls, an objective, and at least one constraint. Finish with a table: the five parts as rows, the three versions as columns, and the words from each statement that fill each cell. Mark any empty cell.
+
+AI's drafts (to be rewritten in my own words without the AI, then checked with Prompt 1.4):
+
+* Descriptive: A runner moving up to 100-mile ultramarathons needs to see how finish time (hours) and the share of runners finishing in the top half of their race differed by age, number of prior ultras finished and average past race placing, across 190,858 finishes in 100-mile races (99 to 101 miles) worldwide from 1870 to 2022, to learn which runner profiles do best.
+* Predictive: On the day the runner registers for a 100-mile race, using only what is known then (age, gender and race history from earlier years), the runner wants two estimates: their finish time in hours (regression) and whether they will finish in the top half of the race, yes or no (classification), to set a realistic race goal.
+* Prescriptive: Given those predictions, how many more ultras should the runner finish before entering their first 100-mile race, to maximize the predicted chance of a top-half finish, while running no more than a set number of ultras per year to limit injury risk?
+
+Notes:
+
+
+
+ENTRY 16 - November 28, 2026 - Prompt 1.4: Critique my wording (draft 1)
+
+My rewritten statements (draft 1, written without the AI):
+
+* Descriptive: "The runner would use descriptive to see what top half racers' columns correlated with finish time as they will be able to better prepare their 100 mile races, they would be able to see if # of prior ultras, placing in a race, etc."
+* Prescriptive: "The runner can determine how well they should place or how many ultras they want to do before attempting their first 100 miler, or follow on 100 milers to improve their placement."
+* Predictive: "For the runner that wants to accomplish a 100 mile race he can use a regression as long as the data has enough variance to predict how you will place, by using other runners' placing, # of prior ultras, etc and then you can predict if you will place in the top half as the yes or no target."
+
+My prompt (course Prompt 1.4): Here are my three problem statements in my own words: [above]. Check each statement against the five parts. List every vague word and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be. List problems only. Do not rewrite the statements for me. End with a count of problems per statement.
+
+AI's problem count (draft 1): Descriptive 8; Prescriptive 8; Predictive 9. A classmate could not tell what one row is from any of the three.
+
+Descriptive, draft 2 (my words): "The runner that wants to perform a 100 mile race will able to see how runners finishing in the top half and finish time (because 100 mile races aim to be 24hrs- race dependent) differed in age, placement, # of prior ultras, one row being an athlete_id-race (2 variables-composite key) where the same id can appear multiple times and the population is race finishes (190,858) in 100 mile races from 1870 to 2022"
+
+AI's problem count (descriptive draft 2): 6 problems plus 1 typo (down from 8). A classmate could now tell what one row is.
+
+Descriptive, draft 3 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half and finish time differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (2 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide"
+
+AI's problem count (descriptive draft 3): 3 problems (down from 6).
+
+Descriptive, draft 4 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (2 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When you see the difference you will learn which runners were the best"
+
+AI's problem count (descriptive draft 4): 3 problems (2 carried over or new, 1 minor).
+
+Descriptive, draft 5 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the best, it would let you plan how you want to train in order to become the best in the 100 mile"
+
+AI's problem count (descriptive draft 5): 3 problems, all in the last sentence (value).
+
+Descriptive, draft 6 (my words): same as draft 5, with the ending changed to: "it would let you plan how you want to train in order to have the lowest finish time in the 100 mile and/or being in the top half of the placers of the race"
+
+AI's problem count (descriptive draft 6): 3 problems, all in the last sentence; the second "best" is fixed.
+
+Descriptive, draft 7 (my words): same as draft 6, with the ending changed to: "When the runner sees the difference they will learn which runners were the fastest finishers and in the top half, it would let you plan how many ultras you should do and what your avg prior placement should be in order to have the lowest finish time in the 100 mile and/or being in the top half of the placers of the race"
+
+AI's problem count (descriptive draft 7): 1 problem (inconsistent person: "the runner ... they" then "you").
+
+Descriptive, draft 8 (FINAL, my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the fastest finishers and in the top half, it would let them plan how many ultras they should do and what their avg prior placement should be in order to have the lowest finish time in the 100 mile and/or being in the top half of the placers of the race"
+
+AI's problem count (descriptive draft 8): 0 problems. Problem count by draft: 8, 6 (+1 typo), 3, 3, 3, 3, 1, 0.
+
+Prescriptive, draft 2 (my words): "The runner can determine how many ultras the runner should perform before going into a 100 miler, this will optimize (maximize) the probability of a top-half percentile (in %) and fastes finish time (in hours)"
+
+AI's problem count (prescriptive draft 2): 8 problems plus 1 typo (corrected from an earlier count of 7). A classmate could not tell what one row is.
+
+Prescriptive, draft 3 (my words): "The runner can determine how many ultras the runner should perform before going into a 100 miler, this will minimize finish time (in hours), the limit is up to the fastest runner (not sure if in world or in sample)"
+
+AI's problem count (prescriptive draft 3): 5 problems (down from 8 plus 1 typo). A classmate could not tell what one row is.
+
+Prescriptive, draft 4 (my words): "The runner can determine how many ultras the runner should perform before going into any 100 miler, this will minimize finish time (in hours), the limit is physically not increasing your training by more than 10% to avoid injury, this will simply minimize your # of ultras possible for the year. This is valuable for a runner to gain the insight from the data and be able to be the fastest runner in their race. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+
+AI's problem count (prescriptive draft 4): 5 problems. Scope and value now present; a classmate could tell what one row is.
+
+Prescriptive, draft 5 (my words): "The runner can determine the avg prior placement before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they can place where they should before attending a 100 miler to place in the top half. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+
+AI's problem count (prescriptive draft 5): 4 problems. The constraint now has a number in data terms; the decision changed from number of ultras to average prior placement.
+
+Prescriptive, draft 6 (my words): "The runner can determine the number of ultras that should be performed before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they accomplish the recommended # of ultras prior to attending a 100 miler to minimize finish time. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+
+AI's problem count (prescriptive draft 6): 1 minor problem (the value sentence repeats the objective). Decision, objective, constraint and scope all present.
+
+Prescriptive, draft 7 (my words): same as draft 6, with the value sentence changed to: "This is valuable for a runner so they can plan accordingly and sign up for the optimal # of ultras prior to attending a 100 miler to minimize finish time."
+
+AI's problem count (prescriptive draft 7): 1 problem (vague word "optimal").
+
+Prescriptive, draft 8 (FINAL, my words): "The runner can determine the number of ultras that should be performed before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they can plan accordingly and sign up for the # of ultras that the data states will bring down finish time prior to attending a 100 miler to minimize finish time. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+
+AI's problem count (prescriptive draft 8): 0 problems. Problem count by draft: 8, 8 (+1 typo), 5, 5, 4, 1, 1, 0. AI noted for later (not counted): the data show patterns among past finishers, not proof that more ultras cause faster times; a point for the limitations section.
+
+Predictive, draft 2 (my words): "For the runner that wants to accomplish a 100 mile race they can use the variables we have to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half"
+
+AI's problem count (predictive draft 2): 5 problems (down from 9). A classmate could not tell what one row is.
+
+Predictive, draft 3 (my words): "For the runner that signs up for a 100 mile race they can use their own history (# of prior ultras, avg prior performance, finish time) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because (i want to keeo saying be intentional about their training to get a better score BECAUSE THATS what people do but i know we need to use a variable we have so im lost on what they can do for the prediction side since all their ultras before the 100 miler they signed uo for is in the past) one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+
+AI's problem count (predictive draft 3): 5 problems (2 minor). Scope now present. AI explained, without rewriting, that the value of a prediction is in how the runner uses the predicted result going into the race, since the history behind it is fixed.
+
+Predictive, draft 4 (my words): "For the runner that signs up for a 100 mile race that day can use only their own history (# of prior ultras, avg prior placing, past finish times, age) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at spcific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+
+AI's problem count (predictive draft 4): 2 problems plus 1 typo.
+
+Predictive, draft 5 (my words): same as draft 4 with "specific" corrected and this sentence added: "Why its valuable for the yes/no target of top-half because you can set a goal for where you want to finish in the top-half or you can be smart about which race you pick, the easier, the higher likelihood of placeing closer to the best."
+
+AI's problem count (predictive draft 5): 3 problems plus 1 typo.
+
+Predictive, draft 6 (my words): same as draft 5 with "past finish times of 100 milers" and the top-half value sentence left as "(need hint)".
+
+AI's answer: problems 1, 3 and 4 from draft 5 fixed; 1 problem left (top-half value unfinished). Gave hint questions only, no wording. Noted for later: runners on their first 100 have no past 100-mile finish times.
+
+Predictive, draft 7 (my words): same as draft 6 with the top-half value sentence: "Why its valuable for the yes/no target of top-half because you can choose to compete or just finish strong."
+
+AI's problem count (predictive draft 7): 1 minor problem (inconsistent person: "the runner ... they" then "you").
+
+Predictive, draft 8 (FINAL, my words): "For the runner that signs up for a 100 mile race that day can use only their own history (# of prior ultras, avg prior placing, past finish times of 100 milers, age) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at specific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. Why its valuable for the yes/no target of top-half because they can choose to compete or just finish strong. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+
+AI's problem count (predictive draft 8): 0 problems. Problem count by draft: 9, 5, 5, 2 (+1 typo), 3 (+1 typo), 1, 1, 0.
+
+Part 1 complete: all three problem statements final, 0 problems each, final wording mine.
+
+Notes:
+
+
+
+ENTRY 17 - November 28, 2026 - Prompt 2.4 written and saved; going back to do Part 2 in order
+
+My prompts:
+
+* "do i need to prompt you anything extra before you create the viability scorecard to get credit from my professor that i am prompting you ?"
+* "im going to send this now but have we not logged prior prompt cards that we need to? if so, remember this prompt and we need to go in order we will come back to 2.4"
+
+What the AI did:
+
+* Checked which course prompt cards are in the log: Prompts 1.1 to 1.4 are logged (Entries 13 to 16). Prompt 2.3 is logged (Entries 4, 6, 7, 8; scripts 03 to 06). Prompt 2.2 is only partly done (Entry 3, script 02: missing earliest and latest dates, distinct values per categorical column, uniqueness test of the row identifier, mapping of my variables to columns, row count compared with the source page). Prompt 2.1 (search for candidate data sets) has not been run.
+* Saved my Prompt 2.4 below, not run yet. Order from here: 2.1, then 2.2, then 2.4.
+
+My Prompt 2.4 (saved, to run after 2.1 and 2.2):
+
+Context: You have inspected TWO_CENTURIES_OF_UM_RACES.csv and built its correlation matrix. My course scores a data source on eleven criteria: access, license, relevance, granularity, size, variable mix, correlation, documentation, provenance, privacy and ethics, and room to grow into prescriptive work. [Scorecard table pasted from the course page: Access, License, Relevance, Granularity, Size, Variable mix, Correlation, Documentation, Provenance, Privacy and ethics, Room to grow, with "Pass means" for each.]
+Ask: Score each criterion pass, concern or fail, with the evidence from the file or the source page. Then recommend one of: go, rescope, or no-go. If you recommend rescope, propose two revised versions of my descriptive and predictive problem statements that this data set can support, and say what each gives up.
+Constraints: Every "concern" must say what would resolve it. Do not soften a fail. The decision is mine; give me the evidence.
+Verify: For license and provenance, quote the sentence on the source page you relied on, with its address.
+
+Notes:
+
+
+
+ENTRY 18 - November 28, 2026 - Prompt 2.1: Search for candidate data sets
+
+My prompt (course Prompt 2.1, blanks filled in): [my three final problem statements from Entry 16] The ideal data set has one row per 100-mile race finish by one athlete, covers races worldwide over as many years as possible, and includes finish time in hours and each runner's place in the race, plus variables such as age, gender, athlete ID (to count prior races) and event name and date. It needs roughly 500 rows or more, at least three numeric variables, and at least two categorical variables, one of which has two categories or can be reduced to two. [Ask, Constraints and Verify as written in the course Prompt 2.1.]
+
+What the AI did:
+
+* Ran web searches, then opened six pages in its browser on November 28, 2026:
+  1. https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running (my current data)
+  2. https://www.kaggle.com/datasets/fatihyavuzz/two-centuries-of-um-races (re-upload of the same file)
+  3. https://statistik.d-u-v.org/faq.php (DUV Ultra Marathon Statistics)
+  4. https://www.wser.org/results/ and https://www.wser.org/results/2024-results/ (Western States official results)
+  5. https://www.kaggle.com/datasets/hadleylaine/ultra-marathon-dataset
+  6. https://www.kaggle.com/datasets/mgpoirot/utmb-world-race-daa
+* Facts found on the pages:
+  - aiaiaidavid page: "The dataset contains 7,461,226 ultra-marathon race records from 1,641,168 unique athletes." License: CC0: Public Domain. "All data was obtained from public websites." (no site named). About the file: "Use the second file in the set as the first one is incomplete."
+  - fatihyavuzz page: same file name and size (827.83 MB); license MIT; has a column-by-column explanation.
+  - DUV FAQ: database of ultramarathon competition results (courses of 45 km or longer); results are browsed per event; no bulk download file found; license not stated on the page opened.
+  - WSER: official results 1974 to 2026 with starters, finishers and sub-24 counts per year; each year is a web table with names, age, gender and time; no download button found; license not stated.
+  - hadleylaine: one Excel file, 537.83 kB, sheets of 6 to 1,407 rows (e.g., Leadville Trail 100 1,407; Western States 1,131); license Unknown; no description.
+  - mgpoirot UTMB: scraped from UTMB.world; 38,460 races; one row per race-year with summary times (first, last, mean, number DNF), not per athlete; license MIT.
+
+AI's ranking for my descriptive statement: 1 aiaiaidavid Kaggle; 2 DUV (original source, if confirmed); 3 fatihyavuzz mirror; 4 WSER; 5 hadleylaine; 6 UTMB.
+
+Links I opened myself: "I was able to open all links" (all six, November 30, 2026)
+
+Follow-up prompt: "and how do we go about investigating this issue if it one about the 31 less observations"
+
+AI's answer: listed possible reasons (the page's count may be from another version or the incomplete first file; blank lines skipped by the reader; quoted line breaks joining rows; malformed lines) and proposed checking them read-only inside Prompt 2.2 by counting the raw lines of both files and comparing with what pandas loads.
+
+Notes:
+
+
+
+ENTRY 19 - November 30, 2026 - Prompt 2.2: Inspect the downloaded file (07_inspect_prompt_2_2.py)
+
+My prompt (course Prompt 2.2, blanks filled in): Context: I downloaded TWO_CENTURIES_OF_UM_RACES.csv from https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running into this folder (Data/Raw), with its data dictionary on that page and the column explanation at https://www.kaggle.com/datasets/fatihyavuzz/two-centuries-of-um-races. I am deciding whether it can support these problem statements: [my three final statements from Entry 16]. [Ask, Constraints and Verify as in course Prompt 2.2, with one sentence added to Ask:] Also investigate why the file loads 7,461,195 rows when the source page states 7,461,226.
+
+What the AI did:
+
+* Wrote scripts/07_inspect_prompt_2_2.py (read only): raw text check of both files (lines, blank lines, records over 2+ lines, records with the wrong number of fields); row count vs the Kaggle page; column types, missing share, distinct values; numeric vs categorical; earliest and latest date; first five rows; uniqueness test of Athlete ID + Event name + Event dates (and with distance added); exact duplicate rows; variable map with data dictionary quotes.
+
+Files changed:
+
+* scripts/07_inspect_prompt_2_2.py (new)
+
+My predictions (in my words):
+
+1. The 31 rows: which explanation do you expect? (A) the Kaggle number is from another version, (B) blank lines, (C) line breaks inside fields, or (D) broken lines. "I believe itll be A)"
+2. Uniqueness: will Athlete ID + Event name + Event dates have zero duplicated identifiers, or some? "there should be no duplicates but if there is then it is from a manual error and not truly 2 different events"
+3. Two categories: will any text column have exactly two categories? "no because gender would be the 2 categories but since there's X it won't appear as a 2 category variable even though we can make it one because of X"
+
+Results (ran November 30, 2026):
+
+* Raw text check, .csv: 7,461,196 text lines including header; 13 header columns; 7,461,195 records; 0 blank lines; 0 records over 2+ lines; 0 records without 13 fields
+* Raw text check, extensionless file: 7,117,635 text lines; 7,117,634 records; 0 blank, 0 multi-line, 0 wrong width
+* Row count: stated on the Kaggle page 7,461,226; .csv loaded 7,461,195 (31 fewer); csv module agrees (7,461,195); extensionless file 7,117,634
+* Columns: 13. Numeric 4 (Year of event, Event number of finishers, Athlete year of birth, Athlete ID). Text 9 (Event dates, Event name, Event distance/length, Athlete performance, Athlete club, Athlete country, Athlete gender, Athlete age category, Athlete average speed)
+* Distinct values: Year of event 146; Event dates 14,425; Event name 26,907; Event distance/length 2,159; Event number of finishers 1,453; Athlete performance 318,200; Athlete club 552,188; Athlete country 208; Athlete year of birth 193; Athlete gender 3; Athlete age category 37; Athlete average speed 32,318; Athlete ID 1,641,168
+* Missing: Athlete club 37.88%; Athlete year of birth 7.88%; Athlete age category 7.84%; Event distance/length 0.01%; all others 0.00%
+* Text columns with exactly two categories: none. Athlete gender: M 6,035,358; F 1,425,784; X 46; missing 7
+* Dates: Year of event 1798 to 2022. Full event dates readable: 7,460,193; not readable: 1,002. Earliest full date 1801-11-10; latest 2023-01-07
+* First five rows: Selva Costera (CHI), 06.01.2018, 50km; one Athlete club value is a person's name ("Roberto Echeverría")
+* Uniqueness, Athlete ID + Event name + Event dates: 18,813 duplicated identifiers (extra rows); 35,047 rows involved
+* Uniqueness, with Event distance/length added: 18,631 duplicated identifiers; 34,683 rows involved
+* Exact copies of another row (all 13 columns): 50
+* Variable map: finish time from Athlete performance; top half, age, average past placing, prior ultras, past 100-mile times and ultras per year absent from the file but can be built; keys, distance, year, gender and race size are columns
+
+AI flagged its own error: screens 05 and 06 defined a race as Event name + Event dates without distance, so a 100-miler held on the same date as another distance at the same event was ranked together with it. Top half and average past placing results (Entry 8) may change.
+
+Notes:
+
+
+
+ENTRY 20 - November 30, 2026 - Checking duplicates and the race key before the scorecard (08_check_duplicates_and_race_key.py)
+
+My prompt:
+
+"it would be best to check duplicates before scorecard to ensure were using good data to do the scorecard right? we're not dropping anything until the cleaning step"
+
+What the AI did:
+
+* Wrote scripts/08_check_duplicates_and_race_key.py (read only; nothing dropped or saved). Part A: size of repeated groups, which columns differ within them, how many are in 100-mile races, events with the most duplicates, first three groups shown. Part B: how many 100-mile rows shared a name + date with another distance. Part C: redoes the screen with distance in the race key (duplicates still included).
+
+Files changed:
+
+* scripts/08_check_duplicates_and_race_key.py (new)
+
+My predictions (in my words):
+
+1. Duplicates: most of the 18,813 are which kind? (a) same athlete listed twice with identical results, (b) same athlete with different times, (c) different people sharing an ID. "I'm going to guess C"
+2. 100-mile rows: how many of the 190,858 rows are duplicated: none, a few hundred, or thousands? "given that I believe its in the 18,000's for 7.5M, my guess is duplicates for 100-mile is in hundreds"
+3. Re-screen: with distance added to the race key, will top half vs average past placing stay around -0.5, or change a lot? "it will not change a lot since it only 182 duplicates, the other 18,631 are from something else and after exposing that we may find that the R value may change more than we want it to but i predict our viability will still be significant"
+
+Results (ran November 30, 2026):
+
+* Duplicated identifiers: 35,047 rows in 16,234 groups. Group sizes: 2 rows 14,554; 3 rows 1,277; 4 rows 271; largest group 82 rows
+* Within groups, column has more than one value: Athlete performance 16,061; Athlete year of birth 14,431; Athlete age category 11,656; Athlete club 10,925; Athlete country 502; Athlete gender 366; Event distance/length 182 (of 16,234 groups). Exact copies: 28 groups
+* Duplicated rows in 100-mile races: 123 of 190,858
+* Events with the most duplicated rows: Comrades Marathon - Down Run (RSA) 7,913; Comrades Marathon - Up Run (RSA) 7,824; Two Oceans Marathon (RSA) 4,986; 100 km Lauf Biel (SUI) 1,181; GutsMuths-Rennsteiglauf (GER) 818
+* Duplicated rows with a time result: 34,666; other: 381
+* First three groups: Athlete ID 1652 in three Balaton Szupermaraton (HUN) events 2018; in each, two rows with different times, different clubs, and birth years 1968 and 1958
+* Race key: 311 of 190,858 100-mile rows shared an event name + dates with another distance; 11,935 rows overall
+* Re-screen with distance in the race key: share in top half 49.4%. Top half: avg past race percentile -0.51, age -0.17, gender -0.11, prior ultras 0.00. Finish time: race size 0.45, avg past race percentile 0.32, year 0.18. Under 24h: avg past race percentile -0.33. Same values as screen 06 to two decimals
+
+Notes:
+
+
+
+ENTRY 21 - November 30, 2026 - Prompt 2.4: Viability scorecard
+
+My prompt: "Run 2.4" (the Prompt 2.4 saved in Entry 17).
+
+AI's scores (evidence in the chat; the decision is mine):
+
+* Access: PASS. Downloaded free with kagglehub on November 19, 2026, no sign-in; SHA-256 checksums recorded.
+* License: PASS. Kaggle page license field: CC0: Public Domain.
+* Relevance: PASS. Finish time from Athlete performance; top half, age, prior ultras, average past placing built from columns (features engineering approved by Dr. Levkoff).
+* Granularity: CONCERN. One row = one athlete's result in one race, but Athlete ID + Event name + Event dates has 18,813 duplicated identifiers (123 rows in 100-mile races). Resolve in step 5 with a written rule.
+* Size: PASS. 190,858 100-mile rows; 7,461,195 rows in the file; loads on my laptop.
+* Variable mix: PASS. Numeric: finish time, age, year of event, race size, prior ultras, average past placing. Categorical: gender (M/F after the 46 X rows), country, age category. Yes/no: top half.
+* Correlation: PASS. Finish time: race size 0.45, average past placing 0.32. Top half: average past placing -0.51.
+* Documentation: CONCERN. Publisher page lists column names and types only; fuller definitions are on a re-upload page; speed scale undocumented. Resolve by citing both pages and the DUV FAQ in the codebook and marking undocumented items.
+* Provenance: CONCERN. Page says only "All data was obtained from public websites." Original publisher not named (likely DUV, not confirmed); page states 7,461,226 rows vs 7,461,195 in the file. Resolve by tracing the source; becomes a FAIL if it cannot be traced.
+* Privacy and ethics: CONCERN. Names removed and replaced by Athlete ID, but Athlete club sometimes holds a person's name; the original site's terms of use not checked. Resolve by leaving Athlete club out of the processed data and checking the source's terms.
+* Room to grow: PASS. Lever (number of ultras before a 100-miler, capped per year) can be built from Athlete ID and Year of event. Missing: training volume (the 10% rule).
+* AI's recommendation: GO, with the four concerns resolved before Milestone 2. No fails.
+
+My decision: "go"
+
+Notes:
+
+
+
+ENTRY 22 - November 30, 2026 - Is 5 ultras per year a good ballpark? (09_ultras_per_year.py)
+
+My prompt:
+
+"go, but please answer this before continuing: can you tell me the avg prior ultras per year of the dataset to give me a feel and then run another code for avg distance and prior ultras to give me an idea if 5 per year is a good ballpark"
+
+What the AI did:
+
+* Wrote scripts/09_ultras_per_year.py (read only): ultras finished per athlete per calendar year (average, median, spread, share above 5); average race distance and total race miles per athlete per year; for 100-mile finishes, ultras finished in the previous calendar year, with finish time and share in the top half for each group.
+
+Files changed:
+
+* scripts/09_ultras_per_year.py (new)
+
+My predictions (in my words):
+
+1. What will the average ultras per runner per year be? Around 1, 2, 3 or more? "2-4 is my prediction"
+2. What % of runner-years have more than 5 ultras? "maybe 30% or less"
+3. In the 100-mile table, as ultras the year before go up, will average finish time keep improving, level off around 5, or get worse past some point? "get worse at some point and level off around 5"
+
+Results (ran November 30, 2026):
+
+* Athlete-years with at least one ultra: 4,598,042. Ultras per athlete per year: average 1.62, median 1, most 192
+* Share of athlete-years: 1 ultra 68.6%; 2 17.8%; 3 6.9%; 4 3.1%; 5 1.5%; 6-7 1.3%; 8-10 0.6%; 11-20 0.3%; 21+ 0.0%. More than 5: 2.1%
+* Distance: rows with a km/mi distance 6,837,904 (timed or other 623,291). Average race distance 47.2 miles, median 40.4. Race miles per athlete per year: average 73.8, median 55.0
+* 100-mile finishes (190,858): ultras finished in the previous calendar year average 3.25, median 2
+* By ultras the year before (count / mean finish hours / share top half): 0 32,938 / 30.385 / 0.424; 1 36,219 / 29.265 / 0.472; 2 31,939 / 28.558 / 0.497; 3 24,900 / 28.073 / 0.520; 4 18,045 / 27.643 / 0.532; 5 13,008 / 27.354 / 0.536; 6-7 15,869 / 26.966 / 0.532; 8-10 10,336 / 26.735 / 0.530; 11+ 7,604 / 26.329 / 0.515
+
+Notes:
+
+
+
+ENTRY 23 - November 30, 2026 - Instructor guidance on provenance and the codebook
+
+Reported by me:
+
+* "just checked with my professor and from "Kaggle" is fine for the level of depth that this project holds. He's not too concerned if we cannot go too far past kaggle if we can explain the origin from that other source once we start testing it against that others source and it checks out that will be good to explain but more so the codebook explaining how we whittled down 7.5M to 190,xxx rows for the 100-mile breaking those steps down will be important"
+
+Effect on the scorecard (Entry 21): Provenance stays a concern but is accepted by the instructor at the Kaggle level; checking a few records against the likely original source (DUV) is optional and would strengthen it. The step-by-step path from 7,461,195 rows to the 100-mile rows must be documented in step 5.
+
+Notes:
+
+
+
+ENTRY 24 - November 30, 2026 - Part 3: Create the folder layout (course Prompt 3.1)
+
+My prompt (course Prompt 3.1): Context: This empty folder will hold my BUAN 314-370 course project: an exploratory data analysis in PYTHON that must be fully reproducible. I am not a programmer; you will write and run the code. The folder layout I need is: [course layout pasted as a screenshot]. Ask: Create that folder layout. Create a README with my project title (Suggest a title for me and ill approve/deny), my name, and placeholders for the links to my reports and video. Create an ignore file for Git that keeps out temporary files, a scratch folder for quick trials, operating-system clutter, any file holding passwords or keys, and any file over 50 MB. Start each documentation file with a title and an empty table with the right column headings. Constraints: Create nothing outside this folder. Do not write analysis code yet. Verify: Show me the folder tree when you are done, and the headings you put in each documentation file.
+
+My decisions:
+
+* Rename the existing capitalized folders to lowercase to match the course layout ("Rename to lowercase")
+* README title: "Ready for 100?"
+
+What the AI did:
+
+* Renamed Data to data, Data/Raw to data/raw, Documentation to documentation. The raw files were moved as they are (sizes unchanged: 789,809,512 and 827,825,781 bytes). Updated the raw-data folder path in scripts 01 to 09 to the lowercase names.
+* Created data/processed, output/tables, output/figures, report/static, presentation, docs and scratch (empty folders hold a .gitkeep file so Git keeps them).
+* Created README.md (title, subtitle, my name, link placeholders), .gitignore, CLAUDE.md (placeholder until the standing-rules step), and documentation files proposal.md, data_provenance.md, data_audit.md, codebook.md, wrangling_log.md, postmortem.md, each with a title and an empty table.
+* Left prompt_log.md as it is. The project folder keeps its current name (buan314_370_381_project_Panther); the course name format can be used for the GitHub repository.
+* .gitignore keeps out the two raw data files (over 50 MB; Git cannot filter by size, so they are listed by name) and course_instructions.txt.
+
+Files changed:
+
+* README.md, .gitignore, CLAUDE.md (new)
+* documentation/proposal.md, data_provenance.md, data_audit.md, codebook.md, wrangling_log.md, postmortem.md (new)
+* scripts/01 to 09 (raw-data folder path changed to lowercase)
+
+My decision: my files "My own words for the descriptive, predic,prescrip.txt" and "Ultras per year.docx" go to GitHub ("Include them"); no change to .gitignore needed.
+
+Notes:
+
+
+
+ENTRY 25 - November 30, 2026 - Standing rules (CLAUDE.md), proposal, and Prompt 3.2: connect the folder to GitHub
+
+My prompt: "keep my rules too except you can put my files on github now, its fine. we can keep the level of strictness that i have for code stuff" followed by course Prompt 3.2: Context: This project folder is not under version control yet. I have a GitHub account with the username justinpanther11. I have never used Git. Ask: Put this folder under Git, make the first commit, create a public repository on my GitHub account named buan314_370_381_project_Panther, and push. If my computer is not signed in to GitHub, walk me through signing in one step at a time and wait for me after each step. Constraints: Tell me what you are about to create on GitHub and wait for my yes. Before committing, list any file larger than 50 MB and leave it out. Explain each step in one plain sentence. Verify: Give me the repository's web address. Confirm that nothing is left uncommitted and that GitHub holds the same commit as my computer.
+
+My decisions:
+
+* CLAUDE.md: course standing rules plus my own rules; I run analysis code myself (stricter than the course template)
+* The repository is created by me on github.com (no GitHub CLI install)
+* Commits use my GitHub private address (justinpanther11@users.noreply.github.com) and the name Justin Panther
+
+What the AI did:
+
+* Wrote CLAUDE.md (course rules with Python, plus my rules: I run analysis code; explain each line and ask predictions; no interpretations; numbered answers; plain-text prompt log, prompts and predictions word for word; raw data and course_instructions.txt off GitHub).
+* Filled documentation/proposal.md with my three final statements (word for word), the six candidate data sources I opened, and the viability scorecard.
+* Checked the computer: Git 2.56.1 is installed; GitHub CLI is not; no Git name or email set.
+* Files over 50 MB (left out of every commit): data/raw/TWO_CENTURIES_OF_UM_RACES (753.2 MB) and data/raw/TWO_CENTURIES_OF_UM_RACES.csv (789.5 MB).
+
+Files changed:
+
+* CLAUDE.md, documentation/proposal.md
+
+Notes:
+
+Notes:
+
+Notes:
+

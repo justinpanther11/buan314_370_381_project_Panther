@@ -1,0 +1,37 @@
+# --- Temporary files ---
+*.tmp
+*.temp
+*.bak
+*~
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Scratch folder for quick trials ---
+scratch/
+
+# --- Operating-system clutter ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+~$*
+
+# --- Passwords, keys and tokens ---
+.env
+.env.*
+*.key
+*.pem
+kaggle.json
+*credentials*
+*secret*
+.claude/settings.local.json
+
+# --- Files over 50 MB ---
+# Git cannot filter by size, so large files are listed by name.
+# Before every commit, the assistant lists any file over 50 MB and leaves it out.
+data/raw/TWO_CENTURIES_OF_UM_RACES
+data/raw/TWO_CENTURIES_OF_UM_RACES.csv
+
+# --- Course material (instructor's text; personal copy only) ---
+documentation/course_instructions.txt
