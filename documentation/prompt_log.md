@@ -886,6 +886,47 @@ Files changed:
 
 Notes:
 
+
+
+ENTRY 26 - November 30, 2026 - Part 4: Prompt 4.1, download by script and start the provenance record
+
+My prompt (course Prompt 4.1): Context: My data source is The big dataset of ultra-marathon running, published by [Kaggle?]. The landing page is https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running/data and the file address is (you know, i dont kmnow). Its data dictionary is at [ADDRESS]. Ask: Write the first numbered script. It downloads the data file and the data dictionary into data/raw under their original names, then writes to documentation/data_provenance.md: the addresses, the date and time, each file's size and checksum, and the rows and columns of the data file. Run it. Constraints: Never edit a raw file. If the file is already present with the same checksum, do not download it again. If the download cannot be scripted because the site needs a click-through or a sign-in, stop, tell me exactly what to click, and record those manual steps in the provenance file after I place the file in data/raw. No passwords or keys in the script. Verify: Show the row count beside the count stated on the publisher's page. Show the first five rows so I can compare them with the file opened in a spreadsheet.
+
+What the AI did:
+
+* Filled the blanks: publisher is Kaggle user aiaiaidavid (David), whose data card says the source is "Public websites" (no original collector named). File address: https://www.kaggle.com/api/v1/datasets/download/aiaiaidavid/the-big-dataset-of-ultra-marathon-running (public, no sign-in; checked). Data dictionary: there is no separate dictionary file; Kaggle's public data card (JSON) at https://www.kaggle.com/api/v1/datasets/metadata/aiaiaidavid/the-big-dataset-of-ultra-marathon-running holds the description and column list, and the re-upload's card holds column explanations.
+* Rewrote scripts/01_download.py: same download as before (kagglehub; copies only if missing or different by checksum), plus saves the two data cards to data/raw once and never overwrites them (their view counts change daily), reads the row count, compares it with the count stated on the data card, shows the first five rows, and writes documentation/data_provenance.md.
+* Following my rule, the AI did not run it; I run it.
+
+Files changed:
+
+* scripts/01_download.py (rewritten)
+
+My predictions (in my words):
+
+1. Will the script download the 790 MB file again, or say it's already present? "say it's already present and run the comand"
+2. What will the row count line show: the same 7,461,226 vs 7,461,195 (31 fewer) as before, or something new? "the row count will sawy the 31 fewer one"
+3. What date and time will the provenance file list as when the data file was saved? "when we first downloaded the data"
+
+Results, first run (November 30, 2026):
+
+* Kaggle cache: dataset version 2
+* TWO_CENTURIES_OF_UM_RACES (789,809,512 bytes) and TWO_CENTURIES_OF_UM_RACES.csv (827,825,781 bytes): already present with the same checksum; not downloaded again
+* dataset-metadata_aiaiaidavid.json (6,495 bytes) and dataset-metadata_fatihyavuzz.json (5,552 bytes): downloaded into data/raw
+* The script then stopped with an error (TypeError) before the row count, so data_provenance.md was not written. Cause (AI's error): the data card writes the number in bold ("contains **7,461,226"), and the script's search pattern did not allow for the two asterisks. The AI changed the pattern; I rerun the script.
+
+Results, second run (November 30, 2026, 14:16):
+
+* Both data files already present with the same checksum; not downloaded again. Both data cards already present; kept as first saved
+* Row count: stated on the publisher's page 7,461,226; in TWO_CENTURIES_OF_UM_RACES.csv 7,461,195 (difference 31); 13 columns
+* First five rows: Selva Costera (CHI), 06.01.2018, 50km; the same rows script 02 showed
+* documentation/data_provenance.md written: data set, publisher, landing page, file address, data dictionary addresses, version 2, license CC0-1.0, how obtained, script run time, and for each of the four files its size, SHA-256 and saved time
+* Saved times: TWO_CENTURIES_OF_UM_RACES 2026-11-19 16:02:56; TWO_CENTURIES_OF_UM_RACES.csv 2026-11-19 16:03:00; data cards 2026-11-30 14:12:35
+
+Files changed: scripts/01_download.py (search pattern fixed), documentation/data_provenance.md (written by the script), data/raw/dataset-metadata_aiaiaidavid.json and dataset-metadata_fatihyavuzz.json (new, downloaded)
+
+Notes:
+
 Notes:
 
 Notes:
