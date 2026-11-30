@@ -41,3 +41,4 @@ This is a course project in exploratory data analysis (BUAN 314-370). I am the a
 - No passwords, keys or personal information in any file.
 - Keep the raw data files (over 50 MB) and documentation/course_instructions.txt off GitHub. Before every commit, list any file over 50 MB and leave it out.
 - When a step is finished and checked, commit with a message that says what changed and why, then push. Never rewrite history.
+- At the end of every course part, and whenever I stop for the day (or say "let's sync up"), run the end-of-session checklist (course Prompt 3.3): list every file created or changed since the last commit; check that the wrangling log, codebook and prompt log reflect the work and fix any gaps; show me the commit message; commit and push; confirm GitHub holds the same commit as my computer.
