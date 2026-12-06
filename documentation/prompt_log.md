@@ -536,23 +536,23 @@ My rewritten statements (draft 1, written without the AI):
 * Prescriptive: "The runner can determine how well they should place or how many ultras they want to do before attempting their first 100 miler, or follow on 100 milers to improve their placement."
 * Predictive: "For the runner that wants to accomplish a 100 mile race he can use a regression as long as the data has enough variance to predict how you will place, by using other runners' placing, # of prior ultras, etc and then you can predict if you will place in the top half as the yes or no target."
 
-My prompt (course Prompt 1.4): Here are my three problem statements in my own words: [above]. Check each statement against the five parts. List every vague word and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be. List problems only. Do not rewrite the statements for me. End with a count of problems per statement.
+My prompt (course Prompt 1.4): Here are my three problem statements in my own words: \[above]. Check each statement against the five parts. List every vague word and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be. List problems only. Do not rewrite the statements for me. End with a count of problems per statement.
 
 AI's problem count (draft 1): Descriptive 8; Prescriptive 8; Predictive 9. A classmate could not tell what one row is from any of the three.
 
-Descriptive, draft 2 (my words): "The runner that wants to perform a 100 mile race will able to see how runners finishing in the top half and finish time (because 100 mile races aim to be 24hrs- race dependent) differed in age, placement, # of prior ultras, one row being an athlete_id-race (2 variables-composite key) where the same id can appear multiple times and the population is race finishes (190,858) in 100 mile races from 1870 to 2022"
+Descriptive, draft 2 (my words): "The runner that wants to perform a 100 mile race will able to see how runners finishing in the top half and finish time (because 100 mile races aim to be 24hrs- race dependent) differed in age, placement, # of prior ultras, one row being an athlete\_id-race (2 variables-composite key) where the same id can appear multiple times and the population is race finishes (190,858) in 100 mile races from 1870 to 2022"
 
 AI's problem count (descriptive draft 2): 6 problems plus 1 typo (down from 8). A classmate could now tell what one row is.
 
-Descriptive, draft 3 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half and finish time differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (2 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide"
+Descriptive, draft 3 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half and finish time differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete\_id+event name+event dates (2 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide"
 
 AI's problem count (descriptive draft 3): 3 problems (down from 6).
 
-Descriptive, draft 4 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (2 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When you see the difference you will learn which runners were the best"
+Descriptive, draft 4 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete\_id+event name+event dates (2 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When you see the difference you will learn which runners were the best"
 
 AI's problem count (descriptive draft 4): 3 problems (2 carried over or new, 1 minor).
 
-Descriptive, draft 5 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the best, it would let you plan how you want to train in order to become the best in the 100 mile"
+Descriptive, draft 5 (my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the best, it would let you plan how you want to train in order to become the best in the 100 mile"
 
 AI's problem count (descriptive draft 5): 3 problems, all in the last sentence (value).
 
@@ -564,7 +564,7 @@ Descriptive, draft 7 (my words): same as draft 6, with the ending changed to: "W
 
 AI's problem count (descriptive draft 7): 1 problem (inconsistent person: "the runner ... they" then "you").
 
-Descriptive, draft 8 (FINAL, my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the fastest finishers and in the top half, it would let them plan how many ultras they should do and what their avg prior placement should be in order to have the lowest finish time in the 100 mile and/or being in the top half of the placers of the race"
+Descriptive, draft 8 (FINAL, my words): "The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the fastest finishers and in the top half, it would let them plan how many ultras they should do and what their avg prior placement should be in order to have the lowest finish time in the 100 mile and/or being in the top half of the placers of the race"
 
 AI's problem count (descriptive draft 8): 0 problems. Problem count by draft: 8, 6 (+1 typo), 3, 3, 3, 3, 1, 0.
 
@@ -576,15 +576,15 @@ Prescriptive, draft 3 (my words): "The runner can determine how many ultras the 
 
 AI's problem count (prescriptive draft 3): 5 problems (down from 8 plus 1 typo). A classmate could not tell what one row is.
 
-Prescriptive, draft 4 (my words): "The runner can determine how many ultras the runner should perform before going into any 100 miler, this will minimize finish time (in hours), the limit is physically not increasing your training by more than 10% to avoid injury, this will simply minimize your # of ultras possible for the year. This is valuable for a runner to gain the insight from the data and be able to be the fastest runner in their race. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+Prescriptive, draft 4 (my words): "The runner can determine how many ultras the runner should perform before going into any 100 miler, this will minimize finish time (in hours), the limit is physically not increasing your training by more than 10% to avoid injury, this will simply minimize your # of ultras possible for the year. This is valuable for a runner to gain the insight from the data and be able to be the fastest runner in their race. one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
 
 AI's problem count (prescriptive draft 4): 5 problems. Scope and value now present; a classmate could tell what one row is.
 
-Prescriptive, draft 5 (my words): "The runner can determine the avg prior placement before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they can place where they should before attending a 100 miler to place in the top half. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+Prescriptive, draft 5 (my words): "The runner can determine the avg prior placement before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they can place where they should before attending a 100 miler to place in the top half. one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
 
 AI's problem count (prescriptive draft 5): 4 problems. The constraint now has a number in data terms; the decision changed from number of ultras to average prior placement.
 
-Prescriptive, draft 6 (my words): "The runner can determine the number of ultras that should be performed before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they accomplish the recommended # of ultras prior to attending a 100 miler to minimize finish time. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+Prescriptive, draft 6 (my words): "The runner can determine the number of ultras that should be performed before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they accomplish the recommended # of ultras prior to attending a 100 miler to minimize finish time. one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
 
 AI's problem count (prescriptive draft 6): 1 minor problem (the value sentence repeats the objective). Decision, objective, constraint and scope all present.
 
@@ -592,7 +592,7 @@ Prescriptive, draft 7 (my words): same as draft 6, with the value sentence chang
 
 AI's problem count (prescriptive draft 7): 1 problem (vague word "optimal").
 
-Prescriptive, draft 8 (FINAL, my words): "The runner can determine the number of ultras that should be performed before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they can plan accordingly and sign up for the # of ultras that the data states will bring down finish time prior to attending a 100 miler to minimize finish time. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+Prescriptive, draft 8 (FINAL, my words): "The runner can determine the number of ultras that should be performed before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they can plan accordingly and sign up for the # of ultras that the data states will bring down finish time prior to attending a 100 miler to minimize finish time. one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
 
 AI's problem count (prescriptive draft 8): 0 problems. Problem count by draft: 8, 8 (+1 typo), 5, 5, 4, 1, 1, 0. AI noted for later (not counted): the data show patterns among past finishers, not proof that more ultras cause faster times; a point for the limitations section.
 
@@ -600,11 +600,11 @@ Predictive, draft 2 (my words): "For the runner that wants to accomplish a 100 m
 
 AI's problem count (predictive draft 2): 5 problems (down from 9). A classmate could not tell what one row is.
 
-Predictive, draft 3 (my words): "For the runner that signs up for a 100 mile race they can use their own history (# of prior ultras, avg prior performance, finish time) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because (i want to keeo saying be intentional about their training to get a better score BECAUSE THATS what people do but i know we need to use a variable we have so im lost on what they can do for the prediction side since all their ultras before the 100 miler they signed uo for is in the past) one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+Predictive, draft 3 (my words): "For the runner that signs up for a 100 mile race they can use their own history (# of prior ultras, avg prior performance, finish time) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because (i want to keeo saying be intentional about their training to get a better score BECAUSE THATS what people do but i know we need to use a variable we have so im lost on what they can do for the prediction side since all their ultras before the 100 miler they signed uo for is in the past) one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
 
 AI's problem count (predictive draft 3): 5 problems (2 minor). Scope now present. AI explained, without rewriting, that the value of a prediction is in how the runner uses the predicted result going into the race, since the history behind it is fixed.
 
-Predictive, draft 4 (my words): "For the runner that signs up for a 100 mile race that day can use only their own history (# of prior ultras, avg prior placing, past finish times, age) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at spcific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+Predictive, draft 4 (my words): "For the runner that signs up for a 100 mile race that day can use only their own history (# of prior ultras, avg prior placing, past finish times, age) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at spcific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
 
 AI's problem count (predictive draft 4): 2 problems plus 1 typo.
 
@@ -620,7 +620,7 @@ Predictive, draft 7 (my words): same as draft 6 with the top-half value sentence
 
 AI's problem count (predictive draft 7): 1 minor problem (inconsistent person: "the runner ... they" then "you").
 
-Predictive, draft 8 (FINAL, my words): "For the runner that signs up for a 100 mile race that day can use only their own history (# of prior ultras, avg prior placing, past finish times of 100 milers, age) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at specific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. Why its valuable for the yes/no target of top-half because they can choose to compete or just finish strong. one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
+Predictive, draft 8 (FINAL, my words): "For the runner that signs up for a 100 mile race that day can use only their own history (# of prior ultras, avg prior placing, past finish times of 100 milers, age) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at specific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. Why its valuable for the yes/no target of top-half because they can choose to compete or just finish strong. one row being an athlete\_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide."
 
 AI's problem count (predictive draft 8): 0 problems. Problem count by draft: 9, 5, 5, 2 (+1 typo), 3 (+1 typo), 1, 1, 0.
 
@@ -644,7 +644,7 @@ What the AI did:
 
 My Prompt 2.4 (saved, to run after 2.1 and 2.2):
 
-Context: You have inspected TWO_CENTURIES_OF_UM_RACES.csv and built its correlation matrix. My course scores a data source on eleven criteria: access, license, relevance, granularity, size, variable mix, correlation, documentation, provenance, privacy and ethics, and room to grow into prescriptive work. [Scorecard table pasted from the course page: Access, License, Relevance, Granularity, Size, Variable mix, Correlation, Documentation, Provenance, Privacy and ethics, Room to grow, with "Pass means" for each.]
+Context: You have inspected TWO\_CENTURIES\_OF\_UM\_RACES.csv and built its correlation matrix. My course scores a data source on eleven criteria: access, license, relevance, granularity, size, variable mix, correlation, documentation, provenance, privacy and ethics, and room to grow into prescriptive work. \[Scorecard table pasted from the course page: Access, License, Relevance, Granularity, Size, Variable mix, Correlation, Documentation, Provenance, Privacy and ethics, Room to grow, with "Pass means" for each.]
 Ask: Score each criterion pass, concern or fail, with the evidence from the file or the source page. Then recommend one of: go, rescope, or no-go. If you recommend rescope, propose two revised versions of my descriptive and predictive problem statements that this data set can support, and say what each gives up.
 Constraints: Every "concern" must say what would resolve it. Do not soften a fail. The decision is mine; give me the evidence.
 Verify: For license and provenance, quote the sentence on the source page you relied on, with its address.
@@ -655,11 +655,12 @@ Notes:
 
 ENTRY 18 - November 28, 2026 - Prompt 2.1: Search for candidate data sets
 
-My prompt (course Prompt 2.1, blanks filled in): [my three final problem statements from Entry 16] The ideal data set has one row per 100-mile race finish by one athlete, covers races worldwide over as many years as possible, and includes finish time in hours and each runner's place in the race, plus variables such as age, gender, athlete ID (to count prior races) and event name and date. It needs roughly 500 rows or more, at least three numeric variables, and at least two categorical variables, one of which has two categories or can be reduced to two. [Ask, Constraints and Verify as written in the course Prompt 2.1.]
+My prompt (course Prompt 2.1, blanks filled in): \[my three final problem statements from Entry 16] The ideal data set has one row per 100-mile race finish by one athlete, covers races worldwide over as many years as possible, and includes finish time in hours and each runner's place in the race, plus variables such as age, gender, athlete ID (to count prior races) and event name and date. It needs roughly 500 rows or more, at least three numeric variables, and at least two categorical variables, one of which has two categories or can be reduced to two. \[Ask, Constraints and Verify as written in the course Prompt 2.1.]
 
 What the AI did:
 
 * Ran web searches, then opened six pages in its browser on November 28, 2026:
+
   1. https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running (my current data)
   2. https://www.kaggle.com/datasets/fatihyavuzz/two-centuries-of-um-races (re-upload of the same file)
   3. https://statistik.d-u-v.org/faq.php (DUV Ultra Marathon Statistics)
@@ -667,12 +668,13 @@ What the AI did:
   5. https://www.kaggle.com/datasets/hadleylaine/ultra-marathon-dataset
   6. https://www.kaggle.com/datasets/mgpoirot/utmb-world-race-daa
 * Facts found on the pages:
-  - aiaiaidavid page: "The dataset contains 7,461,226 ultra-marathon race records from 1,641,168 unique athletes." License: CC0: Public Domain. "All data was obtained from public websites." (no site named). About the file: "Use the second file in the set as the first one is incomplete."
-  - fatihyavuzz page: same file name and size (827.83 MB); license MIT; has a column-by-column explanation.
-  - DUV FAQ: database of ultramarathon competition results (courses of 45 km or longer); results are browsed per event; no bulk download file found; license not stated on the page opened.
-  - WSER: official results 1974 to 2026 with starters, finishers and sub-24 counts per year; each year is a web table with names, age, gender and time; no download button found; license not stated.
-  - hadleylaine: one Excel file, 537.83 kB, sheets of 6 to 1,407 rows (e.g., Leadville Trail 100 1,407; Western States 1,131); license Unknown; no description.
-  - mgpoirot UTMB: scraped from UTMB.world; 38,460 races; one row per race-year with summary times (first, last, mean, number DNF), not per athlete; license MIT.
+
+  * aiaiaidavid page: "The dataset contains 7,461,226 ultra-marathon race records from 1,641,168 unique athletes." License: CC0: Public Domain. "All data was obtained from public websites." (no site named). About the file: "Use the second file in the set as the first one is incomplete."
+  * fatihyavuzz page: same file name and size (827.83 MB); license MIT; has a column-by-column explanation.
+  * DUV FAQ: database of ultramarathon competition results (courses of 45 km or longer); results are browsed per event; no bulk download file found; license not stated on the page opened.
+  * WSER: official results 1974 to 2026 with starters, finishers and sub-24 counts per year; each year is a web table with names, age, gender and time; no download button found; license not stated.
+  * hadleylaine: one Excel file, 537.83 kB, sheets of 6 to 1,407 rows (e.g., Leadville Trail 100 1,407; Western States 1,131); license Unknown; no description.
+  * mgpoirot UTMB: scraped from UTMB.world; 38,460 races; one row per race-year with summary times (first, last, mean, number DNF), not per athlete; license MIT.
 
 AI's ranking for my descriptive statement: 1 aiaiaidavid Kaggle; 2 DUV (original source, if confirmed); 3 fatihyavuzz mirror; 4 WSER; 5 hadleylaine; 6 UTMB.
 
@@ -686,17 +688,17 @@ Notes:
 
 
 
-ENTRY 19 - November 30, 2026 - Prompt 2.2: Inspect the downloaded file (07_inspect_prompt_2_2.py)
+ENTRY 19 - November 30, 2026 - Prompt 2.2: Inspect the downloaded file (07\_inspect\_prompt\_2\_2.py)
 
-My prompt (course Prompt 2.2, blanks filled in): Context: I downloaded TWO_CENTURIES_OF_UM_RACES.csv from https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running into this folder (Data/Raw), with its data dictionary on that page and the column explanation at https://www.kaggle.com/datasets/fatihyavuzz/two-centuries-of-um-races. I am deciding whether it can support these problem statements: [my three final statements from Entry 16]. [Ask, Constraints and Verify as in course Prompt 2.2, with one sentence added to Ask:] Also investigate why the file loads 7,461,195 rows when the source page states 7,461,226.
+My prompt (course Prompt 2.2, blanks filled in): Context: I downloaded TWO\_CENTURIES\_OF\_UM\_RACES.csv from https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running into this folder (Data/Raw), with its data dictionary on that page and the column explanation at https://www.kaggle.com/datasets/fatihyavuzz/two-centuries-of-um-races. I am deciding whether it can support these problem statements: \[my three final statements from Entry 16]. \[Ask, Constraints and Verify as in course Prompt 2.2, with one sentence added to Ask:] Also investigate why the file loads 7,461,195 rows when the source page states 7,461,226.
 
 What the AI did:
 
-* Wrote scripts/07_inspect_prompt_2_2.py (read only): raw text check of both files (lines, blank lines, records over 2+ lines, records with the wrong number of fields); row count vs the Kaggle page; column types, missing share, distinct values; numeric vs categorical; earliest and latest date; first five rows; uniqueness test of Athlete ID + Event name + Event dates (and with distance added); exact duplicate rows; variable map with data dictionary quotes.
+* Wrote scripts/07\_inspect\_prompt\_2\_2.py (read only): raw text check of both files (lines, blank lines, records over 2+ lines, records with the wrong number of fields); row count vs the Kaggle page; column types, missing share, distinct values; numeric vs categorical; earliest and latest date; first five rows; uniqueness test of Athlete ID + Event name + Event dates (and with distance added); exact duplicate rows; variable map with data dictionary quotes.
 
 Files changed:
 
-* scripts/07_inspect_prompt_2_2.py (new)
+* scripts/07\_inspect\_prompt\_2\_2.py (new)
 
 My predictions (in my words):
 
@@ -726,7 +728,7 @@ Notes:
 
 
 
-ENTRY 20 - November 30, 2026 - Checking duplicates and the race key before the scorecard (08_check_duplicates_and_race_key.py)
+ENTRY 20 - November 30, 2026 - Checking duplicates and the race key before the scorecard (08\_check\_duplicates\_and\_race\_key.py)
 
 My prompt:
 
@@ -734,11 +736,11 @@ My prompt:
 
 What the AI did:
 
-* Wrote scripts/08_check_duplicates_and_race_key.py (read only; nothing dropped or saved). Part A: size of repeated groups, which columns differ within them, how many are in 100-mile races, events with the most duplicates, first three groups shown. Part B: how many 100-mile rows shared a name + date with another distance. Part C: redoes the screen with distance in the race key (duplicates still included).
+* Wrote scripts/08\_check\_duplicates\_and\_race\_key.py (read only; nothing dropped or saved). Part A: size of repeated groups, which columns differ within them, how many are in 100-mile races, events with the most duplicates, first three groups shown. Part B: how many 100-mile rows shared a name + date with another distance. Part C: redoes the screen with distance in the race key (duplicates still included).
 
 Files changed:
 
-* scripts/08_check_duplicates_and_race_key.py (new)
+* scripts/08\_check\_duplicates\_and\_race\_key.py (new)
 
 My predictions (in my words):
 
@@ -786,7 +788,7 @@ Notes:
 
 
 
-ENTRY 22 - November 30, 2026 - Is 5 ultras per year a good ballpark? (09_ultras_per_year.py)
+ENTRY 22 - November 30, 2026 - Is 5 ultras per year a good ballpark? (09\_ultras\_per\_year.py)
 
 My prompt:
 
@@ -794,11 +796,11 @@ My prompt:
 
 What the AI did:
 
-* Wrote scripts/09_ultras_per_year.py (read only): ultras finished per athlete per calendar year (average, median, spread, share above 5); average race distance and total race miles per athlete per year; for 100-mile finishes, ultras finished in the previous calendar year, with finish time and share in the top half for each group.
+* Wrote scripts/09\_ultras\_per\_year.py (read only): ultras finished per athlete per calendar year (average, median, spread, share above 5); average race distance and total race miles per athlete per year; for 100-mile finishes, ultras finished in the previous calendar year, with finish time and share in the top half for each group.
 
 Files changed:
 
-* scripts/09_ultras_per_year.py (new)
+* scripts/09\_ultras\_per\_year.py (new)
 
 My predictions (in my words):
 
@@ -832,7 +834,7 @@ Notes:
 
 ENTRY 24 - November 30, 2026 - Part 3: Create the folder layout (course Prompt 3.1)
 
-My prompt (course Prompt 3.1): Context: This empty folder will hold my BUAN 314-370 course project: an exploratory data analysis in PYTHON that must be fully reproducible. I am not a programmer; you will write and run the code. The folder layout I need is: [course layout pasted as a screenshot]. Ask: Create that folder layout. Create a README with my project title (Suggest a title for me and ill approve/deny), my name, and placeholders for the links to my reports and video. Create an ignore file for Git that keeps out temporary files, a scratch folder for quick trials, operating-system clutter, any file holding passwords or keys, and any file over 50 MB. Start each documentation file with a title and an empty table with the right column headings. Constraints: Create nothing outside this folder. Do not write analysis code yet. Verify: Show me the folder tree when you are done, and the headings you put in each documentation file.
+My prompt (course Prompt 3.1): Context: This empty folder will hold my BUAN 314-370 course project: an exploratory data analysis in PYTHON that must be fully reproducible. I am not a programmer; you will write and run the code. The folder layout I need is: \[course layout pasted as a screenshot]. Ask: Create that folder layout. Create a README with my project title (Suggest a title for me and ill approve/deny), my name, and placeholders for the links to my reports and video. Create an ignore file for Git that keeps out temporary files, a scratch folder for quick trials, operating-system clutter, any file holding passwords or keys, and any file over 50 MB. Start each documentation file with a title and an empty table with the right column headings. Constraints: Create nothing outside this folder. Do not write analysis code yet. Verify: Show me the folder tree when you are done, and the headings you put in each documentation file.
 
 My decisions:
 
@@ -843,14 +845,14 @@ What the AI did:
 
 * Renamed Data to data, Data/Raw to data/raw, Documentation to documentation. The raw files were moved as they are (sizes unchanged: 789,809,512 and 827,825,781 bytes). Updated the raw-data folder path in scripts 01 to 09 to the lowercase names.
 * Created data/processed, output/tables, output/figures, report/static, presentation, docs and scratch (empty folders hold a .gitkeep file so Git keeps them).
-* Created README.md (title, subtitle, my name, link placeholders), .gitignore, CLAUDE.md (placeholder until the standing-rules step), and documentation files proposal.md, data_provenance.md, data_audit.md, codebook.md, wrangling_log.md, postmortem.md, each with a title and an empty table.
-* Left prompt_log.md as it is. The project folder keeps its current name (buan314_370_381_project_Panther); the course name format can be used for the GitHub repository.
-* .gitignore keeps out the two raw data files (over 50 MB; Git cannot filter by size, so they are listed by name) and course_instructions.txt.
+* Created README.md (title, subtitle, my name, link placeholders), .gitignore, CLAUDE.md (placeholder until the standing-rules step), and documentation files proposal.md, data\_provenance.md, data\_audit.md, codebook.md, wrangling\_log.md, postmortem.md, each with a title and an empty table.
+* Left prompt\_log.md as it is. The project folder keeps its current name (buan314\_370\_381\_project\_Panther); the course name format can be used for the GitHub repository.
+* .gitignore keeps out the two raw data files (over 50 MB; Git cannot filter by size, so they are listed by name) and course\_instructions.txt.
 
 Files changed:
 
 * README.md, .gitignore, CLAUDE.md (new)
-* documentation/proposal.md, data_provenance.md, data_audit.md, codebook.md, wrangling_log.md, postmortem.md (new)
+* documentation/proposal.md, data\_provenance.md, data\_audit.md, codebook.md, wrangling\_log.md, postmortem.md (new)
 * scripts/01 to 09 (raw-data folder path changed to lowercase)
 
 My decision: my files "My own words for the descriptive, predic,prescrip.txt" and "Ultras per year.docx" go to GitHub ("Include them"); no change to .gitignore needed.
@@ -861,7 +863,7 @@ Notes:
 
 ENTRY 25 - November 30, 2026 - Standing rules (CLAUDE.md), proposal, and Prompt 3.2: connect the folder to GitHub
 
-My prompt: "keep my rules too except you can put my files on github now, its fine. we can keep the level of strictness that i have for code stuff" followed by course Prompt 3.2: Context: This project folder is not under version control yet. I have a GitHub account with the username justinpanther11. I have never used Git. Ask: Put this folder under Git, make the first commit, create a public repository on my GitHub account named buan314_370_381_project_Panther, and push. If my computer is not signed in to GitHub, walk me through signing in one step at a time and wait for me after each step. Constraints: Tell me what you are about to create on GitHub and wait for my yes. Before committing, list any file larger than 50 MB and leave it out. Explain each step in one plain sentence. Verify: Give me the repository's web address. Confirm that nothing is left uncommitted and that GitHub holds the same commit as my computer.
+My prompt: "keep my rules too except you can put my files on github now, its fine. we can keep the level of strictness that i have for code stuff" followed by course Prompt 3.2: Context: This project folder is not under version control yet. I have a GitHub account with the username justinpanther11. I have never used Git. Ask: Put this folder under Git, make the first commit, create a public repository on my GitHub account named buan314\_370\_381\_project\_Panther, and push. If my computer is not signed in to GitHub, walk me through signing in one step at a time and wait for me after each step. Constraints: Tell me what you are about to create on GitHub and wait for my yes. Before committing, list any file larger than 50 MB and leave it out. Explain each step in one plain sentence. Verify: Give me the repository's web address. Confirm that nothing is left uncommitted and that GitHub holds the same commit as my computer.
 
 My decisions:
 
@@ -871,14 +873,14 @@ My decisions:
 
 What the AI did:
 
-* Wrote CLAUDE.md (course rules with Python, plus my rules: I run analysis code; explain each line and ask predictions; no interpretations; numbered answers; plain-text prompt log, prompts and predictions word for word; raw data and course_instructions.txt off GitHub).
+* Wrote CLAUDE.md (course rules with Python, plus my rules: I run analysis code; explain each line and ask predictions; no interpretations; numbered answers; plain-text prompt log, prompts and predictions word for word; raw data and course\_instructions.txt off GitHub).
 * Filled documentation/proposal.md with my three final statements (word for word), the six candidate data sources I opened, and the viability scorecard.
 * Checked the computer: Git 2.56.1 is installed; GitHub CLI is not; no Git name or email set.
-* Files over 50 MB (left out of every commit): data/raw/TWO_CENTURIES_OF_UM_RACES (753.2 MB) and data/raw/TWO_CENTURIES_OF_UM_RACES.csv (789.5 MB).
-* Started Git in the folder (branch main), set my name and private GitHub address for this project, and made the first commit 17ab0c0 (27 files; data/raw and course_instructions.txt left out).
+* Files over 50 MB (left out of every commit): data/raw/TWO\_CENTURIES\_OF\_UM\_RACES (753.2 MB) and data/raw/TWO\_CENTURIES\_OF\_UM\_RACES.csv (789.5 MB).
+* Started Git in the folder (branch main), set my name and private GitHub address for this project, and made the first commit 17ab0c0 (27 files; data/raw and course\_instructions.txt left out).
 * I created the empty public repository on github.com. The AI linked the folder to it. Its push failed ("Cannot prompt because user interactivity has been disabled"), so I ran "git push -u origin main" in my own terminal and signed in through the browser.
 * Verified: GitHub and my computer hold the same commit (17ab0c079068313e5f069bd1b78541908322a36a); nothing left uncommitted.
-* Repository: https://github.com/justinpanther11/buan314_370_381_project_Panther
+* Repository: https://github.com/justinpanther11/buan314\_370\_381\_project\_Panther
 
 Files changed:
 
@@ -890,17 +892,17 @@ Notes:
 
 ENTRY 26 - November 30, 2026 - Part 4: Prompt 4.1, download by script and start the provenance record
 
-My prompt (course Prompt 4.1): Context: My data source is The big dataset of ultra-marathon running, published by [Kaggle?]. The landing page is https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running/data and the file address is (you know, i dont kmnow). Its data dictionary is at [ADDRESS]. Ask: Write the first numbered script. It downloads the data file and the data dictionary into data/raw under their original names, then writes to documentation/data_provenance.md: the addresses, the date and time, each file's size and checksum, and the rows and columns of the data file. Run it. Constraints: Never edit a raw file. If the file is already present with the same checksum, do not download it again. If the download cannot be scripted because the site needs a click-through or a sign-in, stop, tell me exactly what to click, and record those manual steps in the provenance file after I place the file in data/raw. No passwords or keys in the script. Verify: Show the row count beside the count stated on the publisher's page. Show the first five rows so I can compare them with the file opened in a spreadsheet.
+My prompt (course Prompt 4.1): Context: My data source is The big dataset of ultra-marathon running, published by \[Kaggle?]. The landing page is https://www.kaggle.com/datasets/aiaiaidavid/the-big-dataset-of-ultra-marathon-running/data and the file address is (you know, i dont kmnow). Its data dictionary is at \[ADDRESS]. Ask: Write the first numbered script. It downloads the data file and the data dictionary into data/raw under their original names, then writes to documentation/data\_provenance.md: the addresses, the date and time, each file's size and checksum, and the rows and columns of the data file. Run it. Constraints: Never edit a raw file. If the file is already present with the same checksum, do not download it again. If the download cannot be scripted because the site needs a click-through or a sign-in, stop, tell me exactly what to click, and record those manual steps in the provenance file after I place the file in data/raw. No passwords or keys in the script. Verify: Show the row count beside the count stated on the publisher's page. Show the first five rows so I can compare them with the file opened in a spreadsheet.
 
 What the AI did:
 
 * Filled the blanks: publisher is Kaggle user aiaiaidavid (David), whose data card says the source is "Public websites" (no original collector named). File address: https://www.kaggle.com/api/v1/datasets/download/aiaiaidavid/the-big-dataset-of-ultra-marathon-running (public, no sign-in; checked). Data dictionary: there is no separate dictionary file; Kaggle's public data card (JSON) at https://www.kaggle.com/api/v1/datasets/metadata/aiaiaidavid/the-big-dataset-of-ultra-marathon-running holds the description and column list, and the re-upload's card holds column explanations.
-* Rewrote scripts/01_download.py: same download as before (kagglehub; copies only if missing or different by checksum), plus saves the two data cards to data/raw once and never overwrites them (their view counts change daily), reads the row count, compares it with the count stated on the data card, shows the first five rows, and writes documentation/data_provenance.md.
+* Rewrote scripts/01\_download.py: same download as before (kagglehub; copies only if missing or different by checksum), plus saves the two data cards to data/raw once and never overwrites them (their view counts change daily), reads the row count, compares it with the count stated on the data card, shows the first five rows, and writes documentation/data\_provenance.md.
 * Following my rule, the AI did not run it; I run it.
 
 Files changed:
 
-* scripts/01_download.py (rewritten)
+* scripts/01\_download.py (rewritten)
 
 My predictions (in my words):
 
@@ -911,23 +913,157 @@ My predictions (in my words):
 Results, first run (November 30, 2026):
 
 * Kaggle cache: dataset version 2
-* TWO_CENTURIES_OF_UM_RACES (789,809,512 bytes) and TWO_CENTURIES_OF_UM_RACES.csv (827,825,781 bytes): already present with the same checksum; not downloaded again
-* dataset-metadata_aiaiaidavid.json (6,495 bytes) and dataset-metadata_fatihyavuzz.json (5,552 bytes): downloaded into data/raw
-* The script then stopped with an error (TypeError) before the row count, so data_provenance.md was not written. Cause (AI's error): the data card writes the number in bold ("contains **7,461,226"), and the script's search pattern did not allow for the two asterisks. The AI changed the pattern; I rerun the script.
+* TWO\_CENTURIES\_OF\_UM\_RACES (789,809,512 bytes) and TWO\_CENTURIES\_OF\_UM\_RACES.csv (827,825,781 bytes): already present with the same checksum; not downloaded again
+* dataset-metadata\_aiaiaidavid.json (6,495 bytes) and dataset-metadata\_fatihyavuzz.json (5,552 bytes): downloaded into data/raw
+* The script then stopped with an error (TypeError) before the row count, so data\_provenance.md was not written. Cause (AI's error): the data card writes the number in bold ("contains \*\*7,461,226"), and the script's search pattern did not allow for the two asterisks. The AI changed the pattern; I rerun the script.
 
 Results, second run (November 30, 2026, 14:16):
 
 * Both data files already present with the same checksum; not downloaded again. Both data cards already present; kept as first saved
-* Row count: stated on the publisher's page 7,461,226; in TWO_CENTURIES_OF_UM_RACES.csv 7,461,195 (difference 31); 13 columns
+* Row count: stated on the publisher's page 7,461,226; in TWO\_CENTURIES\_OF\_UM\_RACES.csv 7,461,195 (difference 31); 13 columns
 * First five rows: Selva Costera (CHI), 06.01.2018, 50km; the same rows script 02 showed
-* documentation/data_provenance.md written: data set, publisher, landing page, file address, data dictionary addresses, version 2, license CC0-1.0, how obtained, script run time, and for each of the four files its size, SHA-256 and saved time
-* Saved times: TWO_CENTURIES_OF_UM_RACES 2026-11-19 16:02:56; TWO_CENTURIES_OF_UM_RACES.csv 2026-11-19 16:03:00; data cards 2026-11-30 14:12:35
+* documentation/data\_provenance.md written: data set, publisher, landing page, file address, data dictionary addresses, version 2, license CC0-1.0, how obtained, script run time, and for each of the four files its size, SHA-256 and saved time
+* Saved times: TWO\_CENTURIES\_OF\_UM\_RACES 2026-11-19 16:02:56; TWO\_CENTURIES\_OF\_UM\_RACES.csv 2026-11-19 16:03:00; data cards 2026-11-30 14:12:35
 
-Files changed: scripts/01_download.py (search pattern fixed), documentation/data_provenance.md (written by the script), data/raw/dataset-metadata_aiaiaidavid.json and dataset-metadata_fatihyavuzz.json (new, downloaded)
-
-Notes:
+Files changed: scripts/01\_download.py (search pattern fixed), documentation/data\_provenance.md (written by the script), data/raw/dataset-metadata\_aiaiaidavid.json and dataset-metadata\_fatihyavuzz.json (new, downloaded)
 
 Notes:
 
 Notes:
 
+Notes:
+
+
+
+ENTRY 27 - December 2, 2026 - Part 4: Prompt 4.2, complete the provenance record
+
+My prompt (course Prompt 4.2): Context: documentation/data_provenance.md has the download facts. My course requires these fields as well: (What do i need t paste jere?). Ask: Read the publisher's landing page and documentation and fill in the remaining fields. Add a suggested citation in the publisher's preferred form. Constraints: For every field, quote or point to the sentence on the publisher's page that supports it. Where you cannot find support, write UNVERIFIED and leave it for me. Do not fill gaps from general knowledge. Verify: List the fields marked UNVERIFIED and where I might look to settle each one.
+
+What the AI did:
+
+* Answered my blank: the table to paste is the course's "What the provenance record contains" list in Part 4 (source and publisher, address and date, version, license and citation, how obtained, file facts, what it covers, known limits).
+* Read the publisher's pages: the landing page (About Dataset, the Metadata panel, the About this file note), the dataset's only discussion thread, and Kaggle's public version record. No code was run on the data.
+* Added a hand-written section "Publisher's description and limits (Prompt 4.2)" to documentation/data_provenance.md. Each field quotes or points to the publisher's words; fields the pages do not settle are marked UNVERIFIED.
+* Changed scripts/01_download.py so that rerunning it rewrites only the download facts table and keeps the hand-written section. The AI did not run it.
+
+What the publisher's pages say (facts only):
+
+* Authors: Elias Villiger; David Valero. Owner: David (aiaiaidavid)
+* Version 2, created 2023-07-12, note "addition of missing 1987-1995 years"; expected update frequency Never
+* License: "CC0: Public Domain"
+* DOI and Citations are blank, so the publisher gives no preferred citation. The AI wrote a suggested citation (APA style) from the page facts and labeled it as its own
+* Coverage: the description says 1798 to 2022; the Metadata panel says 06/16/1900 to 06/16/2023; geospatial coverage Worldwide
+* Source: "All data was obtained from public websites"; Collection Methodology blank. The creator wrote that he got the data through a collaboration with the University of Zurich
+* The note under the file without an extension says to use the second file because the first is incomplete
+
+Fields marked UNVERIFIED (8): organization that collected the data; how it was collected beyond "public websites"; preferred citation; whether rows include runners who did not finish; which period is right (1798-2022 or 1900-2023); whether the 1987-1995 years are now complete; who or what else is missing; changes in definitions over time.
+
+Files changed: documentation/data_provenance.md (new hand-written section; header line reworded), scripts/01_download.py (keeps the hand-written section when rerun)
+
+Notes:
+
+
+ENTRY 28 - December 2, 2026 - Question about commands the AI ran during Prompt 4.2
+
+My prompt: did you run code without me i noticed you ran commands not in the terminal so was there code i shouldve watched you run? what is a preferred citation i need to read #4-8 still but going on a walk
+
+What the AI did:
+
+* Listed every command it ran during Prompt 4.2. Three were short Python commands, run without my go: printing the two saved data cards (JSON), searching the saved text of the Kaggle page, and printing Kaggle's public version record. None opened the raw data file, ran a numbered script, or changed data. The rest were a text search of the course instructions, reading Kaggle pages in the browser (including clicking "Expand All" on the Metadata panel), and adding text to data_provenance.md and this log.
+* Explained what a preferred citation is.
+* Asked whether read-only Python commands should also need my go.
+
+My answer (December 6, 2026): Reading is fine
+
+* The AI recorded the rule: short read-only commands (small files, web pages, logs, git status) may run without my go and are listed for me afterward; analysis code, numbered scripts and anything that reads the big raw data file still wait for my go.
+
+Files changed: documentation/prompt_log.md (this entry)
+
+Notes:
+
+
+ENTRY 29 - December 6, 2026 - Due date question and the rule for commands
+
+My prompt: pause wait when is this due honesly if you ran something its fine but just not anything that i have to put in the terminal
+
+What the AI did:
+
+* Searched the course instructions for due dates. They say only "Due dates are posted on the course site." and list five milestones; no dates are given in the file.
+* Recorded my rule: the AI may run other commands, but anything meant for my terminal (numbered scripts, analysis) is mine to run.
+
+Files changed: documentation/prompt_log.md (this entry)
+
+Notes:
+
+
+ENTRY 30 - December 6, 2026 - Time estimate
+
+My prompt: how long do u think the project will take short answere
+
+What the AI did: Gave its own estimate of the remaining time by part (labeled as the AI's view).
+
+Files changed: documentation/prompt_log.md (this entry)
+
+Notes:
+
+
+ENTRY 31 - December 6, 2026 - Check script for three UNVERIFIED provenance fields
+
+My prompt: ok lets get to work whats next
+
+What the AI did:
+
+* Wrote scripts/10_check_provenance_gaps.py (read-only) to settle UNVERIFIED fields #4 (do rows include non-finishers), #5 (which period the file covers) and #6 (are 1987-1995 complete). Following my rule, the AI did not run it; I run it.
+
+Files changed: scripts/10_check_provenance_gaps.py (new)
+
+My follow-up prompt: i didnt understand your explanation what step are we on
+
+The AI re-explained in simpler words: Part 4 is not finished until the 8 UNVERIFIED fields are settled; this script answers three of them from the data.
+
+My predictions (in my words):
+
+1. Does the data include runners who did not finish? "most likely will be only finishers which will be survivorship bias whereas attrition bias data gets used for partial analysis or people drop them which is even more intense bias"
+2. Earliest and latest year? "i think itll be 1798-2022"
+3. Are 1987-1995 all there now? "yes"
+
+Results (December 6, 2026):
+
+* Rows read: 7,461,195
+* #4: 84,124 races. Rows equal the race's "Event number of finishers" in 84,051 (99.9%); fewer rows in 9; more rows in 64. Athlete performance written as a time: 6,933,411; as a distance: 526,623; neither: 1,161. The "neither" values are times followed by "km" (for example "12:21:00 km" 51 rows, "0:00:00 km" 27 rows); none read DNF or similar
+* #5: earliest year 1798, latest 2022; 794 rows before 1900; 0 rows in 2023 or later. Earliest years: 1798 (1 row), 1800 (1), 1801 (4), 1802 (1), 1805 (1)
+* #6: rows per year 1980-2002 rise from 18,948 (1980) to 69,190 (2002); 1987-1995: 32,301; 37,351; 38,491; 38,775; 43,954; 38,603; 40,793; 38,906; 42,503
+* The AI updated fields #4, #5 and #6 in documentation/data_provenance.md with these numbers and marked them settled by our check
+
+Files changed: documentation/data_provenance.md (fields #4, #5, #6)
+
+Notes:
+
+
+ENTRY 32 - December 6, 2026 - Settling the last five UNVERIFIED provenance fields
+
+My prompt: #1A or B should be quick #2Bwe can simply look up on kaggle run a read only code and see if the rows match with a compare code and answer this question quite quickly im assuming) #3 A #4A #5oh so they dont have a data dictionary so i would say A then
+
+(My numbers 1 to 5 refer to the AI's table rows: field #1 who collected the data, #2 how it was collected, #3 citation, #7 what is missing, #8 definitions over time.)
+
+What the AI did:
+
+* Field #1 (who collected): searched the web for the two listed authors. Found a 2025 study in Frontiers in Sports and Active Living (https://doi.org/10.3389/fspor.2025.1577470) with both Elias Villiger (Institute of Primary Care, University of Zurich) and David Valero as co-authors; its methods say the race data was downloaded from https://statistik.d-u-v.org (DUV Ultra Marathon Statistics) using a Python script.
+* Field #2 (how collected): compared the file's first race, Selva Costera (CHI), 06.01.2018, 50km, with the DUV results page for that race (https://statistik.d-u-v.org/getresultevent.php?event=54664). DUV lists 22 finishers; the file has 22 rows. All 22 match on finish time, club, nationality, year of birth, gender and age category, including the club name cut off as "Santiago Mountain Runn...". One race was checked, not every race. The comparison was done in the browser and by reading the top 30 lines of the CSV; no numbered script was run.
+* Fields #3, #7, #8: recorded my decisions (use the suggested citation; record what is missing and definition changes as limitations).
+* documentation/data_provenance.md now has no field marked UNVERIFIED.
+
+Files changed: documentation/data_provenance.md (fields #1, #2, #3, #7, #8 and the section's opening note)
+
+Notes:
+
+
+ENTRY 33 - December 6, 2026 - End of Part 4: sync checklist and commit
+
+My prompt: Change the message / no keep the old message just take co-authored part and I will attribute claude in the sources and be transparent on your assistance
+
+What the AI did: Ran the end-of-part checklist (changed files listed; files over 50 MB are the two raw data files, which Git ignores; no wrangling log or codebook entries needed because no data changed in Part 4). Committed and pushed with the message shown to me, without the co-author line.
+
+Files changed: documentation/prompt_log.md (this entry)
+
+Notes:

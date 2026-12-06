@@ -92,7 +92,12 @@ print(f"\nRow count: stated on the publisher's page {stated_rows:,}; in {DATA_FI
 print("\nFirst five rows of the data file:")
 print(df.head(5).to_string())
 
-# --- 4. Write documentation/data_provenance.md (rebuilt from scratch each run) ---
+# --- 4. Write documentation/data_provenance.md ---
+# The download facts table is rebuilt each run. The hand-written section (Prompt 4.2),
+# which starts at HAND_WRITTEN, is read first and put back unchanged after the table.
+HAND_WRITTEN = "## Publisher's description and limits (Prompt 4.2)"
+old_text = PROVENANCE.read_text(encoding="utf-8") if PROVENANCE.exists() else ""
+kept = old_text[old_text.index(HAND_WRITTEN):] if HAND_WRITTEN in old_text else ""
 rows = [
     ("Data set", card.get("titleNullable", "not stated"), "Publisher's data card (dataset-metadata_aiaiaidavid.json)"),
     ("Publisher", f"Kaggle user {card.get('ownerUserNullable', 'not stated')} (David); original collector not named", "Data card: data obtained from public websites"),
@@ -111,8 +116,10 @@ rows.append((f"Rows and columns of {DATA_FILE}", f"{len(df):,} rows; {df.shape[1
              f"Publisher's page states {stated_rows:,} records (difference {stated_rows - len(df):+,})"))
 
 lines = ["# Data provenance", "",
-         "Written by scripts/01_download.py. Do not edit by hand; rerun the script.", "",
+         "The download facts table is written by scripts/01_download.py; rerun the script instead of "
+         "editing it. The section \"Publisher's description and limits\" further down is written by hand "
+         "(Prompt 4.2), and the script keeps it when it rewrites the table.", "",
          "| Field | Detail | Evidence or how verified |", "|---|---|---|"]
 lines += [f"| {a} | {b} | {c} |" for a, b, c in rows]
-PROVENANCE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+PROVENANCE.write_text("\n".join(lines) + "\n" + ("\n" + kept if kept else ""), encoding="utf-8")
 print(f"\nWrote {PROVENANCE.relative_to(ROOT)}")
