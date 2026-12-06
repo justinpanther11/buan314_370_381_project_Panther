@@ -1067,3 +1067,56 @@ What the AI did: Ran the end-of-part checklist (changed files listed; files over
 Files changed: documentation/prompt_log.md (this entry)
 
 Notes:
+
+
+ENTRY 34 - December 6, 2026 - Part 5: Prompt 5.1, audit before touching anything
+
+My prompt (course Prompt 5.1): Context: The raw data are in data/raw with their data dictionary. One row should be [ One row should be one athlete's result in one race event,] [ identified by the combination of Athlete ID + Event name + Event dates + Event distance/length.], ] Ask: Profile every column and save the result as documentation/data_audit.md: type, share missing, number of distinct values; for numeric columns the minimum, median, mean and maximum; for categorical columns the most common values and their counts. Then list every problem you see, with counts: duplicated identifiers, impossible or implausible values, categories spelled more than one way, dates outside the stated period, columns stored as the wrong type, and columns the data dictionary does not explain. Constraints: Report only. Fix nothing, drop nothing, save no new data file. Verify: For each problem, show three example rows so I can see it for myself.
+
+What the AI did:
+
+* Wrote scripts/11_audit.py (report only). It profiles all 13 columns, checks 22 problems in five groups with counts and three example rows each, adds a written note on columns the data dictionary does not explain, and writes documentation/data_audit.md. Example rows leave out Athlete club (privacy). The AI checked the script for typing mistakes but did not run it; I run it.
+
+Files changed: scripts/11_audit.py (new)
+
+My predictions (in my words):
+
+1. Which column will have the most missing values? "athlete year of birth"
+2. Out of the 22 checks, how many will find zero problems? "none"
+3. What will be the most common race type (the "Event distance/length" column)? "the most common i believe will be the marathon, if you meant most common as a location and distance please specify but i think a marathon is the most common race type"
+   The AI explained that the data holds only ultramarathons (50km, 100km, 50mi, 100mi, 6h, 12h, 24h and so on), so the marathon is not in it.
+   My second guess: "i would say 50k would be the most common since it is just one step up from marathon"
+
+Results (December 6, 2026): the script ran without errors and wrote documentation/data_audit.md (7,461,195 rows; 13 columns). The script has 23 checks, not 22 as the AI first said.
+
+* Most missing: Athlete club 37.88% (2,826,524 rows); then Athlete year of birth 7.88% (588,161) and Athlete age category 7.84% (584,938)
+* Checks with zero rows: 5 of 23 (#12 gender spellings, #13 age category spellings, #18 years outside 1798-2022, #19 Event dates without a year, #23 birth years with a fraction)
+* Most common Event distance/length: 50km (1,522,609 rows); then 100km (951,742), 50mi (352,181), 56km (333,253), 87km (212,062); 2,159 distinct values
+* Problems with rows: duplicated key 34,683 rows; exact copies 96; age under 10: 271; age over 90: 55 (smallest birth year 1193); speed 0 or below 4,134; speed above 20 km/h 640,405 (8.58%); performance "time + km" 1,161; zero performance 263; race with more rows than stated finishers 10,316 rows; fewer 601; distance values differing only by capitals or spaces 3,778,066 rows (28 groups); country codes differing only by capitals 128,822 rows (2 groups); gender X 46; country not a 3-letter capital code 6; distance not one of the publisher's 11 types 4,007,996 (53.72%); year in Event dates differs from Year of event 9,180; birth year after the event 24; speed not a number 7,676
+* Flaws the AI found in its own script: for checks #11 and #14 the example rows show the common spelling (for example 50km), not the other spelling, so they do not let me see the problem; and the capitals-or-spaces check misses spellings such as "160k" next to "160km"
+
+Notes:
+
+
+ENTRY 35 - December 6, 2026 - Fix the two spelling checks in the audit
+
+My prompt: Yes, fix them
+
+What the AI did:
+
+* Changed the spelling checks in scripts/11_audit.py: "160k" now counts as the same value as "160km"; the problem rows are now only the rows that use a less common spelling (not every row in the group); the example rows show one row for each of three less common spellings; and the report lists each group's spellings with row counts (largest 15 groups).
+* Tested the new logic on a made-up 7-row table (not the data); the first test failed because two columns had the same name, which the AI fixed. The AI did not run the script on the data; I rerun it.
+
+Files changed: scripts/11_audit.py
+
+My prediction (in my words):
+
+1. How many rows use an unusual spelling of a race type: under 10,000, 10,000-100,000, or more than 100,000? "more than 100,000"
+
+Results (December 6, 2026): the script ran without errors and rewrote documentation/data_audit.md. Only checks #11 and #14 changed; all other counts are the same as in Entry 34.
+
+* #11 Event distance/length: 4,223 rows (0.06%) use a less common spelling, in 30 groups. Largest groups: 50km (1,522,609) / "50km " with a trailing space (263) / 50Km (124) / 50K (52); 100km (951,742) / 100Km (168); 45km (157,799) / 45Km (555) / "45km " (105). Examples: "84.5km " (trailing space), "45Km", "59Km"
+* #14 Athlete country: 6 rows in 2 groups: SWE (71,258) / swe (4); NED (57,558) / Ned (2)
+* Gender and age category: no other spellings
+
+Notes:
