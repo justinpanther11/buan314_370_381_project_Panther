@@ -1,0 +1,2 @@
+Measure,Variable 1,Variable 2,Value,Rows behind it
+Pearson correlation,Average race_pct over the runner's ranked races in earlier calendar years,Finish time in hours (numeric target),0.3132,170627

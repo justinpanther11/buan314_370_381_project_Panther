@@ -1,0 +1,6 @@
+Variable,Lower fence,Upper fence,Rows outside
+Finish time in hours (numeric target),12.4536,42.7217,9360
+Age in the race year: year minus birth year,16.5,68.5,736
+"Number of ultras the runner finished in earlier calendar years, any distance",-24.0,48.0,14546
+Average race_pct over the runner's ranked races in earlier calendar years,-0.2333,1.1114,0
+Any of the four,,,23895

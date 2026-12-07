@@ -1,0 +1,6 @@
+Rows behind each correlation,Finish time in hours (numeric target),"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Age in the race year: year minus birth year,"Number of ultras the runner finished in earlier calendar years, any distance",Average race_pct over the runner's ranked races in earlier calendar years
+Finish time in hours (numeric target),183540,183540,180963,183540,170627
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",183540,183540,180963,183540,170627
+Age in the race year: year minus birth year,180963,180963,180967,180967,169265
+"Number of ultras the runner finished in earlier calendar years, any distance",183540,183540,180967,183544,170630
+Average race_pct over the runner's ranked races in earlier calendar years,170627,170627,169265,170630,170630

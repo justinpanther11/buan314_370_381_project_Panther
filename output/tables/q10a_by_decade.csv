@@ -1,0 +1,11 @@
+Decade,Rows,Rows with Finish time in hours (numeric target),Median: Finish time in hours (numeric target),Rows with Age in the race year: year minus birth year,Median: Age in the race year: year minus birth year,Small group
+1870s,3,3,21.6375,3,29.0,FLAG: fewer than 30 rows
+1930s,6,6,19.9,3,47.0,FLAG: fewer than 30 rows
+1950s,7,7,13.2939,6,38.0,FLAG: fewer than 30 rows
+1960s,51,51,18.3986,39,37.0,
+1970s,398,398,20.9799,358,35.0,
+1980s,5291,5291,23.2978,5129,39.0,
+1990s,12233,12233,26.0808,12122,43.0,
+2000s,23244,23244,27.2368,23118,44.0,
+2010s,106235,106231,28.2031,104458,42.0,
+2020s,36076,36076,28.7818,35731,43.0,

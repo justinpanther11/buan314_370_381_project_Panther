@@ -1,0 +1,4 @@
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Rows with an age,Mean: Age in the race year: year minus birth year,Standard deviation,First quartile,Median: Age in the race year: year minus birth year,Third quartile,IQR,Small group
+1 (top half),89821,41.3097,8.3865,35.0,41.0,47.0,12.0,
+0 (not top half),91142,44.4273,9.5934,38.0,44.0,51.0,13.0,
+Difference (top half minus not),180963,-3.1175,,,-3.0,,,

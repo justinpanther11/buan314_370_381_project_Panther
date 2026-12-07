@@ -1,0 +1,5 @@
+Variable,Group,Rows,Rows with Finish time in hours (numeric target),Median: Finish time in hours (numeric target),Mean: Finish time in hours (numeric target),Rows (top half known),Share in the top half (%),Small group
+Average race_pct over the runner's ranked races in earlier calendar years,missing,12914,12913,28.4953,30.8586,12913,38.8833,
+Average race_pct over the runner's ranked races in earlier calendar years,not missing,170630,170627,27.8631,28.5612,170627,50.2675,
+Age in the race year: year minus birth year,missing,2577,2577,30.2611,35.2113,2577,37.6407,
+Age in the race year: year minus birth year,not missing,180967,180963,27.8831,28.6305,180963,49.635,

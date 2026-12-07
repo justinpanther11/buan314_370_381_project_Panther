@@ -1,0 +1,17 @@
+Statistic,Average race_pct over the runner's ranked races in earlier calendar years,Rows behind it
+Rows with a value,170630.0,183544
+Rows missing,12914.0,183544
+Share missing (%),7.0359,183544
+Mean,0.4444,170630
+Standard deviation,0.2198,170630
+Minimum,0.0018,170630
+First quartile (25%),0.2709,170630
+Median,0.4386,170630
+Third quartile (75%),0.6071,170630
+Maximum,1.0,170630
+IQR (third minus first quartile),0.3362,170630
+"Skew (0 = symmetric, positive = long right tail)",0.1493,170630
+Lower fence (first quartile - 1.5 x IQR),-0.2333,170630
+Upper fence (third quartile + 1.5 x IQR),1.1114,170630
+Unusual values below the lower fence,0.0,170630
+Unusual values above the upper fence,0.0,170630

@@ -1,0 +1,6 @@
+Pearson correlation,Finish time in hours (numeric target),"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Age in the race year: year minus birth year,"Number of ultras the runner finished in earlier calendar years, any distance",Average race_pct over the runner's ranked races in earlier calendar years
+Finish time in hours (numeric target),1.0,-0.418,0.0991,-0.0525,0.3132
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",-0.418,1.0,-0.1704,-0.0019,-0.5147
+Age in the race year: year minus birth year,0.0991,-0.1704,1.0,0.3171,0.2083
+"Number of ultras the runner finished in earlier calendar years, any distance",-0.0525,-0.0019,0.3171,1.0,-0.0099
+Average race_pct over the runner's ranked races in earlier calendar years,0.3132,-0.5147,0.2083,-0.0099,1.0

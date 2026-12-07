@@ -1897,3 +1897,115 @@ What the AI did:
 Files changed: documentation/eda_plan.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 71 - December 7, 2026 - Part 6: Prompt 6.2, the exploration tables
+
+My prompt (course Prompt 6.2, word for word): Context: documentation/eda_plan.md holds my approved sub-questions and my expectations.
+
+Ask: Write the exploration script. For each sub-question it computes the summary table that answers it and saves the table in output/tables under a name that matches the sub-question number. Run it and show me each table.
+
+Constraints: Numbers only; no interpretation and no charts yet. Show the count behind every mean, median and percentage. Flag any group with fewer than 30 rows. Use the variable labels from the codebook in the table headings.
+
+Verify: For two tables of my choosing, show me how to recompute one cell by filtering the processed data in a spreadsheet.
+
+I also sent a screenshot of the course Gotcha for this prompt ("Interesting" is not a finding; check group sizes before trusting an average).
+
+What the AI did:
+
+* Wrote scripts/18_explore.py. It reads the processed file and the codebook, changes no data, and writes 22 CSV tables to output/tables named by sub-question (q01a ... q12b), printing each one.
+* Every mean, median and percentage has the count of rows behind it; groups with fewer than 30 rows are marked "FLAG: fewer than 30 rows"; headings use the codebook labels (my own label where the publisher is silent).
+* Groups are the ones proposed in the EDA plan (age: under 30, 30-39, 40-49, 50-59, 60+; prior ultras: 0, 1-4, 5-9, 10-24, 25-49, 50+; average past placement in tenths). Race country is read from the code in brackets at the end of the event name, for the table only. Unusual values use the 1.5 x IQR rule.
+* Tested it on a made-up 400-row file in the scratch folder (not the real data): it ran and wrote all 22 tables. Under my rule it was not run on the real data by the AI; it was explained and I was asked to predict first.
+
+Files changed: scripts/18_explore.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 72 - December 7, 2026 - Part 6: predictions before running the exploration script
+
+My predictions (word for word):
+1. Which tables do you think will have groups flagged for fewer than 30 rows? maybe the tables targetting racers with 50+ prior ultras
+2. Unusual values (beyond 1.5 × IQR) in finish time, age, prior ultras or average past placement get removed in question 11. About how many of the 183,544 rows will be left? conservatively 95%, moderate 85-90%, liberal 80%
+3. Which race country do you think will be second, after the USA? Japan,  UK
+
+(An off-record question about the small-group flag is not logged.)
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 73 - December 7, 2026 - Part 6: exploration tables, results
+
+My prompt (word for word): done
+
+Results (December 7, 2026, scripts/18_explore.py): 22 tables in output/tables. Numbers only.
+* Q1: finish_hours median 27.91 h (183,540 rows), mean 28.72, quartiles 23.80 and 31.37, skew 1.69; beyond 1.5 x IQR: 23 below 12.45 h, 9,337 above 42.72 h. Top half: 90,791 of 183,540 (49.47%).
+* Q2: age median 43 (180,967 rows), mean 42.88, quartiles 36 and 49, skew 0.19; 40-49 is the largest group (71,634, 39.58%).
+* Q3: prior ultras median 9 (183,544 rows), mean 17.67, quartiles 3 and 21, max 1,454, skew 9.29; 0 prior ultras: 11,986 (6.53%); 99th percentile 130, 99.9th 277.
+* Q4: avg past placement median 0.4386 (170,630 rows), mean 0.4444, skew 0.15; missing 12,914 (7.04%).
+* Q5: correlation with finish time 0.3132 (170,627 rows); median finish 22.16 h in the 0.0-0.1 tenth (8,858 rows) to 29.60 h in the 0.9-1.0 tenth (2,620 rows).
+* Q6: correlation with finish time -0.0525 (183,540 rows); median finish 28.59 h with 0 prior ultras (11,985 rows), 27.62 h with 25-49 (23,961), 27.82 h with 50+ (14,085).
+* Q7: mean age 41.31 top half (89,821 rows) vs 44.43 not top half (91,142); difference -3.12 years (median difference -3).
+* Q8: top-half share 38.79% with 0 prior ultras (11,985 rows), 53.31% with 10-24 (51,141), 46.74% with 50+ (14,085).
+* Q9: 30 age-by-prior-ultras groups, none under 30 rows (smallest: 60+ with 0 prior ultras, 107 rows).
+* Q10: decades 1870s, 1930s and 1950s flagged (3, 6 and 7 rows); median finish 23.30 h in the 1980s (5,291 rows) to 28.78 h in the 2020s (36,076); median age 39 in the 1980s, 43 in the 2020s. Race countries: 54, all rows have a code; USA 123,449 (67.26%), GBR second (10,987), FRA third (8,908); 8 countries flagged.
+* Q11: missing avg past placement: median finish 28.50 h, top half 38.88% (12,913 rows) vs 27.86 h, 50.27% (170,627). Missing age: 30.26 h, 37.64% (2,577) vs 27.88 h, 49.64% (180,963). Unusual values on any of the four: 23,895 rows; 159,649 left (86.98%). Without them: Q5 correlation 0.3192 (148,178 rows), Q6 -0.0396 (159,645), Q7 difference -2.77 years; no rows with 50+ prior ultras are left (the upper fence is 48).
+* Q12: strongest correlations: top half with avg past placement -0.5147 (170,627 rows), finish time with top half -0.4180 (183,540), age with prior ultras 0.3171 (180,967), finish time with avg past placement 0.3132 (170,627). Closest to 0: top half with prior ultras -0.0019 (183,540).
+* Predictions: 1 (flags in 50+ prior-ultras tables): no 50+ group was flagged; flags were in Q10 only (3 decades, 8 countries). 2 (rows left 80-95%): 86.98%. 3 (second country Japan or UK): GBR second, JPN fifth.
+
+What the AI did:
+
+* Read the saved tables and showed each one in the chat; no interpretation.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 74 - December 7, 2026 - Part 6: expectations beside the results
+
+My prompt (word for word): so you produced the results without my predictions beside the results?
+
+What the AI did:
+
+* Agreed: only the three run predictions had been compared. Showed a side-by-side table in the chat: each "What I expect" answer from documentation/eda_plan.md (word for word) next to the matching numbers from output/tables, with counts. No judgment of whether they match. Nothing written into "What I found".
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 75 - December 7, 2026 - Part 6: Prompt 6.2 verify, recompute a cell of Q7 and Q8 in a spreadsheet
+
+My prompt (word for word): Q7 and Q8
+
+(I also sent a screenshot of course Prompt 6.3, to ask about its blanks.)
+
+What the AI did:
+
+* Gave spreadsheet steps (Excel, filter or formula) to recompute two cells from data/processed/hundred_mile_finishes.csv without saving the file: Q7 mean age of top-half finishers (41.3097, 89,821 rows) and Q8 share in the top half with 0 prior ultras (38.79% = 4,649 of 11,985 rows). Columns: top_half is N, age is S, prior_ultras is T.
+* Explained what the two blanks in Prompt 6.3 ask for; did not fill them.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 76 - December 7, 2026 - Part 6: Prompt 6.2 verify results
+
+My prompt: two screenshots of Excel (no text), with the filters applied to data/processed/hundred_mile_finishes.csv.
+
+Results (December 7, 2026, Excel, file not saved):
+* Q7, mean age of top-half finishers: Excel status bar Average 41.30972712, Count 89,821 (filter top_half = 1, age not blank). Table q07: 41.3097 from 89,821 rows. MATCH.
+* Q8, top-half share with 0 prior ultras: Excel Count 11,985, Sum 4,649, Average 0.387901544 (filter prior_ultras = 0, top_half not blank). Table q08: 38.79% = 4,649 of 11,985. MATCH.
+
+What the AI did:
+
+* Compared the Excel numbers with the saved tables, then committed and pushed Part 6.2 after listing files over 50 MB.
+
+Files changed: documentation/prompt_log.md (plus the commit of scripts/18_explore.py and output/tables)
+
+Notes:
