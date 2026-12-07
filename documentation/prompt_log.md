@@ -1666,3 +1666,76 @@ What the AI did:
 Files changed: documentation/prompt_log.md (plus the commit of all Part 5.3-5.4 files)
 
 Notes:
+
+
+ENTRY 61 - December 6, 2026 - Part 5: compress the conversation before Prompt 5.5?
+
+My prompt (word for word): compress first ?
+
+What the AI did:
+
+* Answered that this is a good point to compact the conversation (everything is committed, pushed and logged), and listed what to carry forward. No other files changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 62 - December 6, 2026 - Part 5: Prompt 5.5, tests that guard the data
+
+My prompt (course Prompt 5.5, word for word): Context: The processed data and codebook are complete.
+
+Ask: Write a validation script that stops with a clear message if any of these is false: the identifier is unique; the row count equals 183544; every numeric variable lies inside its codebook range; every categorical variable takes only its codebook values; the row accounting from the wrangling log adds up. Run it.
+
+Constraints: The script only checks; it changes nothing. If a test fails, report it and do not adjust the test to make it pass.
+
+Verify: Show the list of tests with pass or fail beside each one.
+
+What the AI did:
+
+* Wrote scripts/17_validate.py (checks only; reads the processed file, the codebook, the wrangling log and the raw file; saves nothing). Under my rule the script is not run by the AI: it was explained and I was asked to predict before running it.
+* Tests: 0 (the ranges in the script match the text in codebook.md); A (athlete_id + race_id unique, the identifier the codebook names); B (183,544 rows); C (12 numeric variables inside their codebook ranges); D (6 categorical variables only their codebook values); E1-E5 (wrangling log: steps link up, starts at the raw row count counted from the raw file, ends at the processed row count, removals add up, counts in the text match the row columns).
+* Prints PASS or FAIL beside each test and stops with an error listing any failed tests.
+* Checked only that the script has no typing errors (it was not run).
+
+Files changed: scripts/17_validate.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 63 - December 6, 2026 - Part 5: predictions before running the validation script
+
+My predictions (word for word):
+1. How many of the 26 tests do you think will pass? 26
+2. If one fails, which one do you think it will be? none
+3. For test A, do you think any runner will show up twice in the same race?seeing that its athlete id and race id i cant see it coming up twice if distance isn't specified (i thought we decided to add distance in the identifier)
+
+What the AI did:
+
+* Answered that distance is already in the identifier: race_id is event name + event dates + standardized distance (step 18), so athlete_id + race_id includes the distance.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 64 - December 6, 2026 - Part 5: validation script results
+
+My prompt (word for word): done
+
+Results (December 6, 2026, scripts/17_validate.py):
+* 26 of 26 tests passed.
+* 0. Every range and value list in the script matches codebook.md: PASS.
+* A. Identifier (athlete_id + race_id) unique: PASS (0 rows share a pair).
+* B. Row count 183,544: PASS.
+* C. All 12 numeric variables inside their codebook ranges: PASS. Non-missing values tested: finish_hours and race_pct 183,540; birth_year and age 180,967; avg_past_pct 170,630; all others 183,544.
+* D. All 6 categorical variables only their codebook values: PASS (top_half 183,540 non-missing; others 183,544).
+* E1-E5. Wrangling log accounting: PASS. Raw file 7,461,195 rows; removed: step 15 50, step 28 190,327, step 27 7,087,274; total 7,277,651 = 7,461,195 - 183,544.
+
+What the AI did:
+
+* Read the output from my terminal, then committed and pushed after listing files over 50 MB.
+
+Files changed: documentation/prompt_log.md (plus the commit of scripts/17_validate.py)
+
+Notes:
