@@ -8,6 +8,10 @@ Second version (2026-12-06, prompt log Entries 37-39): adds Justin's decisions, 
 (same-runner fill) to steps 13 and 14, option D to step 16, and counts everything in the
 order the cleaning script will use: exact copies removed first (step 15), so all other
 counts are on the remaining rows.
+
+Third version (2026-12-06, prompt log Entries 50-54): adds step 28 (remove split rows, done
+right after step 15, from ALL rows) and step 29 (100-mile finish times under 11 hours marked
+missing). Every other count is after steps 15 and 28.
 """
 
 from pathlib import Path
@@ -36,6 +40,33 @@ def to_miles(text):
     num = d[0].astype(float)
     return num.where(d[1] == "mi", num * KM_TO_MILES)
 
+# ---------------------------------------------------------------- step 28: split rows (Justin, 2026-12-06)
+# A split is a time taken partway through a longer timed race (e.g. 100 miles inside a 24-hour race).
+# Rule: event name contains "split" (any distance), except "Cloudsplitter 100" and the "Wood Splitter" races
+# (real races: a 100-mile race, and 4- and 9-hour timed races in Ohio, checked on the web), plus six
+# names without the word that Justin decided to treat as splits (Taipei; 6 Days UMF, unconfirmed).
+SPLIT_EXTRA = ["Taipei 24hr Ultra Marathon - 100mi (TPE)", "Taipei 48hr Ultra Marathon - 100mi (TPE)",
+               "6 Days UMF - 100 Miles (ITA)", "6 Days UMF - 100mi (ITA)",
+               "6 Days UMF Summer Edition - 100 miles (ITA)", "6 Days UMF Winter Edition - 100 mi (ITA)"]
+
+def split_mask(names):
+    low = names.str.lower()
+    return ((low.str.contains("split", regex=False) & ~low.str.contains("cloudsplitter|wood splitter", regex=True))
+            | names.isin(SPLIT_EXTRA))
+
+is_split = split_mask(df["Event name"])
+split_is100 = is_split & to_miles(standardize(df["Event distance/length"])).between(99, 101)
+N_SPLIT, N_SPLIT_100 = is_split.sum(), split_is100.sum()
+split_names = df.loc[is_split, "Event name"]
+odd = split_names[~split_names.str.lower().str.contains(r"(?:mi|km|miles?|marathon|h|hours?|ore|std)\W*split", regex=True)
+                  & ~split_names.isin(SPLIT_EXTRA)].value_counts()
+print(f"Step 28 check: {f(N_SPLIT)} split rows in {split_names.nunique():,} event names; "
+      f"names where 'split' does not follow a distance or time (please check each):")
+for ev, k in odd.items():
+    print(f"   {k:>6,}  {ev}")
+df = df[~is_split].reset_index(drop=True)                          # every later count is after step 28
+N2 = len(df)
+
 dist_raw = df["Event distance/length"]
 dist_std = standardize(dist_raw)
 extra_100 = to_miles(standardize(raw.loc[exact_extra, "Event distance/length"])).between(99, 101).sum()
@@ -57,7 +88,9 @@ t = perf.str.extract(r"^(?:(\d+)d\s*)?(\d+):(\d{2}):(\d{2})\s*h$").astype(float)
 secs = t[0].fillna(0) * 86400 + t[1] * 3600 + t[2] * 60 + t[3]
 zero_time = secs == 0
 time_km = perf.str.fullmatch(r"\d+:\d{2}:\d{2} km").fillna(False).astype(bool)
-secs_clean = secs.where(~zero_time)                               # zero times treated as missing
+# step 29 (Justin, 2026-12-06): a 100-mile finish under 11 hours is treated as an error (time marked missing)
+too_fast = is100 & is_distance & (secs < 11 * 3600) & ~zero_time
+secs_clean = secs.where(~zero_time & ~too_fast)                   # zero and too-fast times treated as missing
 km_covered = perf.str.extract(r"^([\d.]+)\s*km$")[0].astype(float)
 
 # ---------------------------------------------------------------- people
@@ -251,11 +284,28 @@ step("Female (new variable female)", "Gender as a number for the regressions",
      f"Final-file rows: F {f((hf & (df['Athlete gender'] == 'F')).sum())}, M {f((hf & (df['Athlete gender'] == 'M')).sum())}",
      "A. female = 1 for F, 0 for M, missing otherwise", "B. male = 1", "", "A. Either works; A reads naturally")
 step("Keep the 100-mile rows and save", "Analysis file data/processed/",
-     f"Rows: {f(HF)} = {f(H)} 100-mile rows after step 15, minus {f(H - HF)} shared-ID rows (step 16 D); "
+     f"Rows: {f(HF)} = {f(H)} 100-mile rows after steps 15 and 28, minus {f(H - HF)} shared-ID rows (step 16 D); "
      f"years {int(yrs.min())} to {int(yrs.max())}",
      f"A. Keep the 100-mile rows not left out by step 16 ({f(HF)}), save data/processed/hundred_mile_finishes.csv",
      "B. Also save the all-ultras file with the drivers", "",
      "A. One analysis file; the script rebuilds everything from raw")
+
+step("Split rows (done right after step 15)", "A time taken partway through a longer timed race "
+     "(e.g. 100 miles inside a 24-hour or 6-day race), not a race of its own; 88% of 100-mile split runners also "
+     "have the full timed race on the same dates, so the event would count twice in prior_ultras (script 16)",
+     f"All rows: {f(N_SPLIT)} (event name contains 'split', except Cloudsplitter 100 and the Wood Splitter races, plus 2 Taipei and 4 "
+     f"6 Days UMF names); 100-mile rows: {f(N_SPLIT_100)}",
+     f"A. Remove from ALL rows, so they leave the analysis file and the runners' histories ({f(N_SPLIT)} rows: "
+     f"{f(N)} to {f(N2)})",
+     "B. Remove from the final file only (histories still count them)", "C. Keep them and note it",
+     "A. They are not 100-mile races, and keeping them double-counts events in prior_ultras. "
+     "Decided after scripts 15 and 16 and a web search (prompt log Entries 50-54); 6 Days UMF could not be confirmed")
+step("100-mile finish times under 11 hours", "Faster than the fastest 100 miles ever run (about 11 hours)",
+     f"100-mile rows: {f(too_fast.sum())} (e.g. 5.70 h in a race whose median is 25.88 h)",
+     f"A. Keep the rows, mark finish time missing ({f(too_fast.sum())} values); no race_pct or top_half for them",
+     f"B. Drop the rows ({f(too_fast.sum())})", "C. No minimum",
+     "A. Same reason as zero times; no maximum is set, because the slowest times after step 28 come from real, "
+     "hard races (Entries 50-54)")
 
 # ---------------------------------------------------------------- write
 cols = ["#", "Step", "Problem or need", "Evidence (counts)", "Option A", "Option B", "Option C", "Option D",
@@ -263,8 +313,9 @@ cols = ["#", "Step", "Problem or need", "Evidence (counts)", "Option A", "Option
 lines = ["# Cleaning plan with my decisions (nothing carried out yet)", "",
          f"Written by scripts/12_cleaning_plan_counts.py (course Prompts 5.2 and 5.3). Raw file: {f(N_RAW)} rows. "
          "Counts say how many rows or values each option would affect. Order: exact copies removed first (step 15), "
-         f"so every other count is on the remaining {f(N)} rows; drivers built from ALL those rows; the 100-mile "
-         "rows kept last (step 27). Decisions: Justin, 2026-12-06 (prompt log Entries 37-39).", "",
+         f"then split rows (step 28), so every other count is on the remaining {f(N2)} rows; step 29 comes right "
+         "after step 9; drivers built from ALL those rows; the 100-mile "
+         "rows kept last (step 27). Decisions: Justin, 2026-12-06 (prompt log Entries 37-54).", "",
          "Notes for Justin, not decisions: my descriptive statement says 1870 to 2022 and a 3-variable key; "
          f"the 100-mile rows run {int(yrs.min())} to {int(yrs.max())}, and the race key now has 4 parts "
          "(Athlete ID + name + dates + distance).", "",

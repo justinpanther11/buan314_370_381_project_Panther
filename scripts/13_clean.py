@@ -1,7 +1,7 @@
 """Step 13 (course Prompt 5.3): carry out the approved cleaning plan.
 
-Reads the raw file, applies only the 27 steps Justin approved (documentation/cleaning_plan.md,
-prompt log Entries 36-41), and writes data/processed/hundred_mile_finishes.csv.
+Reads the raw file, applies only the 29 steps Justin approved (documentation/cleaning_plan.md,
+prompt log Entries 36-54), and writes data/processed/hundred_mile_finishes.csv.
 
 Safety rules built in:
 - The raw file is only read, never changed.
@@ -10,8 +10,9 @@ Safety rules built in:
   differs, the script STOPS before writing anything, and says which step and by how much.
 - Only when every check passes does it write the processed file and documentation/wrangling_log.md.
 
-Order (as the plan says): exact copies are removed first (step 15); all drivers are built from all
-remaining rows; the 100-mile rows are kept last (steps 7 and 27).
+Order (as the plan says): exact copies are removed first (step 15), then split rows (step 28); all
+drivers are built from all remaining rows; step 29 (100-mile times under 11 hours) comes right after
+step 9; the 100-mile rows are kept last (steps 7 and 27).
 """
 
 import sys
@@ -26,33 +27,35 @@ LOG = ROOT / "documentation" / "wrangling_log.md"
 SCRIPT = "scripts/13_clean.py"
 KM_TO_MILES = 0.621371
 
-# Counts the plan predicted (documentation/cleaning_plan.md, script 12 runs of 2026-12-06).
-# Steps 24 and 25 from the rerun that ranks distance races only.
+# Counts the plan predicted (documentation/cleaning_plan.md, the script 12 run after steps 28 and 29 were added).
 EXPECTED = {
     "15 extra copies removed": 50,
+    "28 split rows removed": 190327,
+    "28 split 100-mile rows": 7280,
     "5 distance spellings changed": 4047,
-    "6 distance races": 6840006,
-    "6 timed races": 524273,
-    "6 other formats": 95813,
-    "7 100-mile rows": 190921,
-    "9 zero times": 236,
-    "10 time + km": 1126,
+    "6 distance races": 6690188,
+    "6 timed races": 483783,
+    "6 other formats": 95794,
+    "7 100-mile rows": 183641,
+    "9 zero times": 228,
+    "10 time + km": 1107,
+    "29 100-mile times under 11 hours": 4,
     "11 country codes": 6,
     "12 gender X": 46,
-    "13 missing birth year": 588136,
-    "13 filled": 25526,
-    "14 impossible ages": 326,
+    "13 missing birth year": 586002,
+    "13 filled": 25414,
+    "14 impossible ages": 322,
     "14 filled": 8,
-    "16 shared-ID rows": 34605,
+    "16 shared-ID rows": 33835,
     "16 shared-ID 100-mile rows": 97,
-    "17 rows where size differs": 83203,
-    "18 races": 84134,
-    "21 final rows with 0 prior ultras": 12383,
-    "22 final rows with 0 prior 100s": 83958,
-    "24 final rows with no past percentile": 13462,
-    "25 final rows top half": 94311,
-    "26 final rows female": 36500,
-    "27 final rows": 190824,
+    "17 rows where size differs": 83039,
+    "18 races": 80227,
+    "21 final rows with 0 prior ultras": 11986,
+    "22 final rows with 0 prior 100s": 81144,
+    "24 final rows with no past percentile": 12914,
+    "25 final rows top half": 90791,
+    "26 final rows female": 34771,
+    "27 final rows": 183544,
 }
 
 log = []          # one row per step for the wrangling log
@@ -89,6 +92,26 @@ check("15 extra copies removed", extra.sum())
 df = df[~extra].reset_index(drop=True)
 record(15, f"Dropped {f(extra.sum())} extra exact copies (identical in all 13 columns), kept one of each",
        "A copy would count one race twice in a runner's history and in the race ranks", n, len(df))
+
+# ---------------------------------------------------------------- step 28: split rows (right after step 15)
+SPLIT_EXTRA = ["Taipei 24hr Ultra Marathon - 100mi (TPE)", "Taipei 48hr Ultra Marathon - 100mi (TPE)",
+               "6 Days UMF - 100 Miles (ITA)", "6 Days UMF - 100mi (ITA)",
+               "6 Days UMF Summer Edition - 100 miles (ITA)", "6 Days UMF Winter Edition - 100 mi (ITA)"]
+low = df["Event name"].str.lower()
+split = ((low.str.contains("split", regex=False) & ~low.str.contains("cloudsplitter|wood splitter", regex=True))
+         | df["Event name"].isin(SPLIT_EXTRA))
+d = (df["Event distance/length"].astype("string").str.strip().str.lower().str.replace(" ", "", regex=False)
+     .str.replace(r"(?<=\d)k$", "km", regex=True).str.extract(r"^(\d+(?:\.\d+)?)(km|mi)$"))
+d_mi = d[0].astype(float).where(d[1] == "mi", d[0].astype(float) * KM_TO_MILES)
+check("28 split rows removed", split.sum())
+check("28 split 100-mile rows", (split & d_mi.between(99, 101)).sum())
+n = len(df)
+df = df[~split].reset_index(drop=True)
+removed_28 = n - len(df)
+record(28, f"Removed {f(removed_28)} split rows: times taken partway through a longer timed race (event name "
+           "contains 'split', except Cloudsplitter 100 and the Wood Splitter races, plus 2 Taipei and 4 '6 Days UMF' names)",
+       "Not races of their own; most split runners also have the full timed race, so keeping them double-counts "
+       "events in runners' histories", n, len(df))
 
 # ---------------------------------------------------------------- step 1: rename
 n = len(df)
@@ -150,6 +173,13 @@ check("9 zero times", zero.sum())
 df.loc[zero, "finish_hours"] = pd.NA
 record(9, f"Marked {f(zero.sum())} zero finish times missing; rows kept",
        "0:00:00 h is not a real finish; the race still counts in the runner's history", len(df), len(df))
+
+# ---------------------------------------------------------------- step 29: 100-mile times under 11 hours
+too_fast = df["distance_mi"].between(99, 101) & (df["finish_hours"] < 11)
+check("29 100-mile times under 11 hours", too_fast.sum())
+df.loc[too_fast, "finish_hours"] = pd.NA
+record(29, f"Marked {f(too_fast.sum())} 100-mile finish times under 11 hours missing; rows kept",
+       "Faster than the fastest 100 miles ever run (about 11 hours); no maximum set", len(df), len(df))
 
 # ---------------------------------------------------------------- step 10: time + km
 time_km = df["performance_raw"].astype("string").str.strip().str.fullmatch(r"\d+:\d{2}:\d{2} km").fillna(False).astype(bool)
@@ -236,7 +266,7 @@ df["prior_ultras"] = earlier_years(df.groupby(keys).size())
 df["prior_100s"] = earlier_years(is100.groupby(keys).sum())
 pct_sum = earlier_years(df["race_pct"].fillna(0).groupby(keys).sum())
 pct_n = earlier_years(df["race_pct"].notna().groupby(keys).sum())
-df["avg_past_pct"] = (pct_sum / pct_n).where(pct_n > 0)
+df["avg_past_pct"] = (pct_sum / pct_n).where(pct_n > 0).round(10)   # rounding removes tiny computer error, e.g. 1.0000000000000002 (approved 2026-12-06)
 final = is100 & ~shared
 check("21 final rows with 0 prior ultras", (final & (df["prior_ultras"] == 0)).sum())
 check("22 final rows with 0 prior 100s", (final & (df["prior_100s"] == 0)).sum())
@@ -246,7 +276,7 @@ record(21, "Created prior_ultras: the runner's ultras in earlier calendar years,
 record(22, "Created prior_100s: same rule, 100-mile rows only", "Driver", len(df), len(df))
 record(23, "Created race_pct: rank of finish time within race_id (0 to 1, smaller = faster), distance races only",
        "Place in the race; timed races not ranked (runners may stop early by choice)", len(df), len(df))
-record(24, "Created avg_past_pct: mean race_pct over earlier calendar years; missing when none; not imputed",
+record(24, "Created avg_past_pct: mean race_pct over earlier calendar years, rounded to 10 decimal places; missing when none; not imputed",
        "Driver; first-timers have no past placing", len(df), len(df))
 
 # ---------------------------------------------------------------- steps 25-26
@@ -273,8 +303,8 @@ if problems:
 
 # ---------------------------------------------------------------- accounting
 removed = N_RAW - len(out)
-by_step = {15: extra.sum(), 27: n - len(out)}
-print(f"\nAccounting: raw {f(N_RAW)} - step 15 {f(by_step[15])} - step 27 {f(by_step[27])} = {f(N_RAW - sum(by_step.values()))}; "
+by_step = {15: extra.sum(), 28: removed_28, 27: n - len(out)}
+print(f"\nAccounting: raw {f(N_RAW)} - step 15 {f(by_step[15])} - step 28 {f(by_step[28])} - step 27 {f(by_step[27])} = {f(N_RAW - sum(by_step.values()))}; "
       f"processed file {f(len(out))}; {'MATCH' if N_RAW - sum(by_step.values()) == len(out) else 'DOES NOT MATCH'}")
 
 # ---------------------------------------------------------------- write
@@ -287,7 +317,7 @@ print(f"Wrote {OUT.relative_to(ROOT)}: {f(len(out))} rows, {len(cols)} columns, 
 
 lines = ["# Wrangling log", "",
          f"Written by {SCRIPT} (course Prompt 5.3); rerun the script instead of editing. Steps are listed in the "
-         "order they are applied (exact copies first, 100-mile rows kept last). Raw file: "
+         "order they are applied (exact copies first, then split rows, 100-mile rows kept last). Raw file: "
          f"{f(N_RAW)} rows; processed file: {f(len(out))} rows.", "",
          "| Step | What changed | Why | Rows before | Rows after | Script |", "|---|---|---|---|---|---|"]
 lines += ["| " + " | ".join(str(x).replace("|", "/") for x in row) + " |" for row in log]

@@ -1361,3 +1361,308 @@ What the AI did:
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 46 - December 6, 2026 - Part 5: stop before each new sub-step
+
+My prompt (word for word): make sure to stop before the beginning every every new substep so i can formulate the prmopt
+
+What the AI did:
+
+* Agreed to stop at the end of each course sub-step and wait for my prompt, and saved that as a standing rule in its memory. No other files changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 47 - December 6, 2026 - Part 5: will the processed file stay under 50 MB?
+
+My prompt (word for word): do you anticipate the file getting larger than 50MB or we should be able to keep it under
+
+What the AI did:
+
+* Answered: the remaining course steps should not change the processed file, so it should stay at 47.7 MB; named ways to shrink it if columns are ever added. No other files changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 48 - December 6, 2026 - Part 5: Prompt 5.4, generate the codebook
+
+My prompt (course Prompt 5.4, word for word): okContext: The processed data are in data/processed. The publisher's data dictionary is in data/raw.
+
+Ask: Write documentation/codebook.md with one row per variable in the processed data: name, plain-English label, type, units, allowed values or range, share missing, the raw column or columns it comes from, how it was transformed, and notes.
+
+Constraints: Take each definition from the publisher's data dictionary and say where. Where the dictionary is silent, write UNDOCUMENTED and leave the label for me. Compute the ranges and missing shares from the processed file; do not copy them from the dictionary.
+
+Verify: Confirm that the number of rows in the codebook equals the number of columns in the processed file, and list any variable whose observed values fall outside its stated range.
+
+While the AI worked, I also sent two screenshots from the course page: the example codebook rows (hotel reservations) and the Gotcha for this prompt.
+
+What the AI did:
+
+* Wrote scripts/14_codebook.py (read only). Labels, units, allowed ranges and transformations are written by hand in the script; type is set by hand so a category is never described as an amount; observed values and missing shares are computed from the processed file. It writes documentation/codebook.md (22 rows, laid out like the course example, plus a definition-source column) and prints the two checks.
+* Definitions: 4 columns are defined, at least in part, by the publisher's data card (athlete_id, event_dates, event_name, distance_raw); 6 are UNDOCUMENTED with the label left for me (year, n_finishers_stated, performance_raw, country, gender, birth_year), with the secondary source quoted in the notes; the 12 variables we created are defined by our cleaning plan, with the step number.
+* Tested it on the 8-row made-up file from the script 13 test: 22 rows, MATCH, nothing outside range.
+
+Files changed: scripts/14_codebook.py (new), documentation/prompt_log.md
+
+My predictions (in my words):
+
+* 1. Will the codebook rows match the file's columns?yes
+* 2. Will any variable fall outside its stated range? If so, which one? (Hint: `finish_hours` only has to be more than 0, `age` must be 10–90, and `year` must be 1798–2022.)no
+* 3. What do you think the fastest and slowest 100-mile finish times in the file are, in hours? 20-48
+* (One off-the-record question sent with these predictions is not logged.)
+
+Results (December 6, 2026): the script ran without errors and wrote documentation/codebook.md.
+* Prediction 1: codebook rows 22; columns in the processed file 22; MATCH.
+* Prediction 2: one variable is outside its stated range: avg_past_pct, 3 rows with the value 1.0000000000000002 (stated range: more than 0, up to 1).
+* Prediction 3: finish_hours runs from 5.70 to 136.91 hours (median 27.73), in 190,824 rows.
+* Other observed values: prior_ultras 0 to 1,455 (median 9); prior_100s 0 to 168 (median 1); age 10 to 90 (median 43), missing 2,670 of 190,824 (1.40%); avg_past_pct missing 13,462 of 190,824 (7.05%); top_half 1 in 94,311 rows, 0 in 96,513; female 1 in 36,500 rows, 0 in 154,324; years 1870 to 2022.
+
+Notes:
+
+
+ENTRY 49 - December 6, 2026 - Part 5: are 22 columns too many?
+
+My prompt (word for word): is 22 too much ?
+
+What the AI did:
+
+* Explained which of the 22 columns the analysis uses (2 targets, 7 drivers) and which are identifiers or the trail back to the raw text; gave its view, labelled as its own, that 22 is fine. No other files changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 50 - December 6, 2026 - Part 5: boundaries, rounding fix, and the UNDOCUMENTED labels
+
+My prompts (word for word): so I'm assuming we need to set boundaries by stating what the min and max should be and yes we can rerun and fix the rounding error as long as its logged in the codebook
+
+(sent while the AI worked) what do i have to do with the lebels that say undocumented in plain englsih
+
+What the AI did:
+
+* Changed scripts/13_clean.py: step 24 now rounds avg_past_pct to 10 decimal places (my approval), and its wrangling log line says so. Changed scripts/14_codebook.py: the codebook's transformation and notes for avg_past_pct record the rounding and why; whole numbers now print without scientific notation. Neither has been rerun yet.
+* Wrote scripts/15_check_extremes.py (read only): counts finish times under and over possible boundaries, shows the fastest and slowest rows next to their race's median, lists whole races that look too fast or too slow, and shows how high prior_ultras goes. Tested on the 8-row made-up file.
+* Explained what I need to do with the 6 UNDOCUMENTED labels.
+
+Files changed: scripts/13_clean.py, scripts/14_codebook.py, scripts/15_check_extremes.py (new), documentation/prompt_log.md
+
+My predictions (in my words):
+
+* Predictions: how many rows do you think are under 11 hours? How many are over 48 hours?50 or less and how many over 48 hours maybe 100-300?
+
+My labels for the UNDOCUMENTED columns (word for word):
+
+year: the year of the race
+n_finishers_started: the number of participants who started the race
+performance_raw: the time it took the athlete to finish the race
+country: the athletes origin
+gender: Male or female
+birth_year: the athlete's birth year
+
+* The AI put five labels into scripts/14_codebook.py as "UNDOCUMENTED by the publisher. Justin's label: ...", and held the n_finishers label for my check, because the column is n_finishers_stated (the race's stated number of finishers), not starters.
+
+Results (December 6, 2026; scripts/15_check_extremes.py ran without errors on 190,824 rows):
+* Under 11 hours: 4 rows (under 12: 22; under 14: 375). Over 48 hours: 4,488 rows (2.35%); over 60: 1,096; over 72: 180; over 96: 5; over 120: 3.
+* finish_hours percentiles: 0.01% 11.97 h; 1% 15.80 h; median 27.73 h; 99% 56.39 h; 99.99% 79.13 h.
+* Fastest row: 5.70 h in Borås Ultra Marathon 100 mile (SWE) 2015, where the race median is 25.88 h. Four of the ten fastest rows are in "Pigtails Challenge 100 Km (USA)" 2015, labelled 100mi.
+* Slowest rows: 136.91, 127.71, 103.60 and 97.21 h in "Across the Years, 6 days - 100mi Split (USA)" 2019, and 126.04 h in "EMU 6 Day World Trophy - 100mi Split (HUN)" 2021.
+* 49 races (135 rows) have a median under 15 hours; most are named "100mi Split" inside 24-hour track races. 46 races (6,018 rows) have a median over 48 hours, e.g. La Misión 160 Kms (ARG), The Barkley Marathons, Yukon Arctic Ultra.
+* prior_ultras: median 9; 99% 136; maximum 1,455; 12 rows from 2 IDs have more than 500.
+* Afterward the AI searched the processed file's text (no calculation): about 7,360 rows from about 240 event names contain the word "split".
+
+Notes:
+
+
+ENTRY 51 - December 6, 2026 - Part 5: label fixes and the extremes results
+
+My prompt (word for word): done and you can change it to stated and nationality
+
+What the AI did:
+
+* Changed two labels in scripts/14_codebook.py: n_finishers_stated is now "the number of finishers the race stated"; country is now "the athletes nationality".
+* Read the extremes results (logged in Entry 50) and searched the processed file for the word "split". Explained what "100mi Split" rows are and the choices for boundaries.
+
+Files changed: scripts/14_codebook.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 52 - December 6, 2026 - Part 5: count the 100-mile split rows exactly
+
+My prompt (word for word): count them first
+
+(Before this, I asked one question off the record; not logged.)
+
+What the AI did:
+
+* Wrote scripts/16_check_splits.py (read only). It counts rows whose event name has a split word (split, zwischenzeit, intermediate, en route), lists every event name it caught so I can check each one, lists timed-race names without a split word as possible misses, compares finish times with and without the split rows, and checks the full raw data for split runners who also have the whole timed race on the same dates (which would count one event twice in prior_ultras).
+* Tested it on 4 made-up rows (not the data): it caught the 2 splits, flagged 1 possible miss, and found the 1 runner with the full timed race on the same dates.
+
+Files changed: scripts/16_check_splits.py (new), documentation/prompt_log.md
+
+My predictions (in my words):
+
+* 1. Exact split rows: more or fewer than my rough 7,360? same
+* 2. Once splits are removed, will most of the over-48-hour rows disappear, or will most of them stay? most will stay but a lot will go, i was back and forth on this prediction but with 190,000 rows, there has to be terribly hard courses and inexperienced people in the mix where over 48 hrs is still "Normal" relatively
+* 3. Of the split runners, will most, some, or few also have the full timed race on the same dates?not sure
+
+Results (December 6, 2026; scripts/16_check_splits.py ran without errors):
+* Prediction 1: 7,360 rows (3.86%) have the word "split" in the event name, in 469 races and 244 event names; no rows use zwischenzeit, intermediate or en route. One caught name is not a split: "Cloudsplitter 100 - 100 Mile Run (USA)", 308 rows, so the true split count is 7,052.
+* Possible misses (timed-race names without "split"): 256 rows in 9 names, e.g. Taipei 24hr Ultra Marathon - 100mi (TPE) 99 rows, Taipei 48hr Ultra Marathon - 100mi (TPE) 88, 6 Days UMF - 100 Miles (ITA) 19, 36 Hours of Jack 100 Mile (USA) 13.
+* Prediction 2: without the 7,360 rows, over 48 hours goes from 4,488 to 4,346 (most stay); over 96 hours from 5 to 0; maximum from 136.91 to 82.43 hours; minimum stays 5.70 hours; under 11 hours stays 4.
+* Prediction 3: 6,481 of 7,354 split runner-date pairs (88%) also have another, non-split race on the same dates in the full data (for example Canberra 48hr (AUS) with Canberra 48hr Race - 100mi Split).
+
+Notes:
+
+
+ENTRY 53 - December 6, 2026 - Part 5: web search on the possible missed splits
+
+My prompt (word for word): can you internet search these and see if you can get the answer to our curiosity (with a screenshot of the "Possible misses" list: Taipei 24hr / 48hr - 100mi; 6 Days UMF - 100 Miles; 36 Hours of Jack 100 Mile; 24 Hours of Utah - 100 mile race)
+
+What the AI did:
+
+* Ran 5 web searches (no personal details sent). Found: the Soochow/Taipei 24h race lists a 100-mile split (ultrarunning.com; DUV lists a 2009 "100 mile split" edition), so the Taipei 24hr/48hr "100mi" rows are very likely splits. 36 Hours of Jack (Carthage, Missouri) has a real 100-mile race with a 36-hour limit. 24 Hours of Utah (Moab) has a real 100-mile race of 6-mile laps with a 30-hour limit. 6 Days UMF: nothing found; the only UMF event found is a 6/12/24-hour festival in Venice, so it stays unresolved.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 54 - December 6, 2026 - Part 5: remove split rows, 11-hour minimum
+
+My prompt (word for word): remove splits, taipei as splits and 6 days we don't know so we'll treat as split
+
+My answers to the AI's follow-up questions: minimum finish time: "11 hours (Recommended)"; maximum: "No maximum (Recommended)"; rows under the minimum: "Keep row, mark time missing (Recommended)".
+
+What the AI did:
+
+* Added two steps to the cleaning plan and the cleaning script. Step 28 (right after step 15): remove split rows from ALL rows (event name contains "split", except Cloudsplitter 100, plus the 2 Taipei and 4 "6 Days UMF" names), so they leave the analysis file and the runners' histories. Step 29 (right after step 9): 100-mile finish times under 11 hours are marked missing; rows kept. No maximum.
+* Changed scripts/12_cleaning_plan_counts.py (counts and plan rows for steps 28 and 29; it also prints any split name where "split" does not follow a distance or time, for me to check), scripts/13_clean.py (the two steps, the accounting, and all expected counts reset until script 12 is rerun), scripts/14_codebook.py (finish_hours range 11 or more; notes on steps 28 and 29; race_pct description corrected to "divided by the number of ranked finishers") and documentation/cleaning_talking_points.md.
+* Tested scripts 13 and 14 on 16 made-up rows: the split and the Taipei row were removed, Cloudsplitter kept, the 9-hour time marked missing, prior_ultras no longer counted the split, and the accounting matched (16 - 1 - 2 - 3 = 10).
+
+Files changed: scripts/12_cleaning_plan_counts.py, scripts/13_clean.py, scripts/14_codebook.py, documentation/cleaning_talking_points.md, documentation/prompt_log.md
+
+My predictions (in my words):
+
+* 1. How many rows will the final file have? It's 190,824 now. around 180,000 because 190,000 minus 7360 and the 2 other timed races we decided to drop 
+* 2. Splits get removed from all distances, not just 100 miles (for example "50km split" inside 24-hour races). Will the all-distance split count be bigger or smaller than 10,000? greater than 10,000
+
+My questions with them (word for word): Just ran script 12
+
+ranked finishers in race vs race size?
+is this because of survivorship bias?
+
+Results (December 6, 2026, script 12, first lines while it was still running):
+* Prediction 2: 190,392 split rows in all distances, in 1,984 event names.
+* Names where "split" does not follow a distance or time include 3 real races caught by mistake: "Wood Splitter Winter Solstice Challenge 9 Hour (USA)" 40 rows, "Wood Splitter Summer Solstice Challenge (USA)" 24, "Wood Splitter Winter Solstice Challenge 4 Hour (USA)" 1. The rest are splits written another way (e.g. "6d Split", "50K Split", "50m Split").
+
+* Rest of the script 12 run (with Wood Splitter still counted as splits): final file 183,544 rows = 183,641 100-mile rows after steps 15 and 28, minus 97 shared-ID rows (prediction 1); 100-mile split rows 7,280; 100-mile times under 11 hours 4; top half 49.5% (90,791 of 183,540); women 34,771, men 148,773; 3,789 100-mile races.
+
+Notes:
+
+
+ENTRY 55 - December 6, 2026 - Part 5: is Wood Splitter a split?
+
+My prompt (word for word): but it says wood splitter 9 hr which you can look up and see if this is a distance or timed race, script 12 is done now
+
+What the AI did:
+
+* Web search (no personal details sent): the Wood Splitter Winter Solstice is a timed race in Mount Vernon, Ohio: runners loop a 1.5-mile farm course from sunrise to sunset (9 hours), with a 4-hour option. It is a race of its own; "splitter" is only part of its name.
+* Kept the Wood Splitter races out of step 28, like Cloudsplitter, in scripts/12_cleaning_plan_counts.py and scripts/13_clean.py, and in the talking points. Logged the rest of the script 12 run in Entry 54. Script 12 needs one more run.
+
+Files changed: scripts/12_cleaning_plan_counts.py, scripts/13_clean.py, documentation/cleaning_talking_points.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 56 - December 6, 2026 - Part 5: keep the source links; script 12 rerun
+
+My prompt (word for word): make sure to keep the links for the source when we look up wood splitter and stuff just to cover citing our sources at the end 
+
+Done
+
+What the AI did:
+
+* Wrote documentation/sources.md: every outside source used so far (Kaggle pages, the Frontiers paper, DUV pages, and the race pages checked for steps 28 and 29), each with the date read and what it was used for; notes that the 11-hour minimum still needs a citable source. Saved a standing rule to keep this file up to date.
+* Read the script 12 rerun and put its counts into scripts/13_clean.py.
+
+Results (December 6, 2026, script 12 rerun with Wood Splitter kept):
+* Split rows removed in all distances: 190,327 (was 190,392 with Wood Splitter); 100-mile split rows 7,280.
+* Final file 183,544 rows; 100-mile rows after steps 15 and 28: 183,641; 4 times under 11 hours; top half 49.5% (90,791 of 183,540); women 34,771, men 148,773; 80,227 races in all, 3,789 100-mile races.
+
+Files changed: documentation/sources.md (new), scripts/13_clean.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 57 - December 6, 2026 - Part 5: a source for the 11-hour minimum
+
+My prompt (word for word): (a screenshot of the Wikipedia article on Aleksandr Sorokin) https://en.wikipedia.org/wiki/Aleksandr_Sorokin
+
+What the AI did:
+
+* Added the page to documentation/sources.md as the source for step 29: the fastest 100 miles ever run is 10 hours 51 minutes 39 seconds (10.86 hours), per the article.
+* Pointed out that an 11-hour minimum and a 10.86-hour minimum catch the same 4 rows in this file (5.70, 9.48, 10.44 and 10.63 hours; the next fastest is 11.20 hours, a split already removed in step 28), and asked whether to keep 11 hours or use the record itself.
+
+Files changed: documentation/sources.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 58 - December 6, 2026 - Part 5: minimum stays at 11 hours
+
+My prompt (word for word): Keep 11 hours
+
+What the AI did:
+
+* Kept the step 29 minimum at 11 hours (a round number just above the 10.86-hour world record); no scripts changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 59 - December 6, 2026 - Part 5: rerun of the cleaning script (steps 28 and 29 added)
+
+My prompt and predictions (word for word): i believe it will pass every check and i believe the codebook will show variables outside the range if were talking about the range we just set with boundaries because there are definitely values outside the limits we set, if you are referring to something else be specific and brief 
+
+Script 13 done
+
+Results (December 6, 2026): script 13 passed every check and wrote the files.
+* Accounting: raw 7,461,195 - 50 exact copies (step 15) - 190,327 split rows (step 28) - 7,087,274 rows not kept (step 27) = 183,544; processed file 183,544 rows; MATCH.
+* data/processed/hundred_mile_finishes.csv: 183,544 rows, 22 columns, 44.6 MB. documentation/wrangling_log.md: 29 steps.
+
+What the AI did:
+
+* Read the output, and explained that the codebook check reads the cleaned file, where the boundaries have already been applied.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 60 - December 6, 2026 - Part 5: codebook rebuilt on the final file
+
+My prompt and prediction (word for word): ok so the codebook checking the cleaned file i now know i see this because we were on the verify section of 5.4 so i believe that none should be outside the range 
+
+Done
+
+Results (December 6, 2026, scripts/14_codebook.py):
+* Codebook rows 22; columns in the processed file 22; MATCH.
+* Variables outside their stated range: none.
+* UNDOCUMENTED labels still left for me: none (all six now carry my labels).
+* finish_hours 11.23 to 82.43 hours (median 27.91), missing 4 of 183,544; age 10 to 90 (median 43), missing 2,577 (1.40%); avg_past_pct missing 12,914 (7.04%); top_half 1 in 90,791 rows, 0 in 92,749; prior_ultras 0 to 1,454 (median 9).
+
+What the AI did:
+
+* Read the output and the codebook, then committed and pushed Parts 5.3-5.4 to GitHub after listing files over 50 MB (only the two raw files, which stay off GitHub).
+
+Files changed: documentation/prompt_log.md (plus the commit of all Part 5.3-5.4 files)
+
+Notes:

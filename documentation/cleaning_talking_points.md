@@ -2,7 +2,7 @@
 
 Plain-language notes on all 27 cleaning steps, so I can explain each one. Counts come from scripts/12_cleaning_plan_counts.py (documentation/cleaning_plan.md, run 2026-12-06). These are the planned steps, not yet carried out; the cleaning script (Prompt 5.3) will confirm the final counts, and documentation/wrangling_log.md will record rows before and after each step.
 
-Decisions (Justin, 2026-12-06): option A (the recommendation) on steps 1-12, 15 and 17-27; steps 13 and 14 add a same-runner fill (approved); step 16 option D. Leftover missing ages stay missing (no multiple imputation). All 27 steps are decided.
+Decisions (Justin, 2026-12-06): option A (the recommendation) on steps 1-12, 15 and 17-27; steps 13 and 14 add a same-runner fill (approved); step 16 option D; steps 28 (remove split rows) and 29 (11-hour minimum) added after checking the extremes. Leftover missing ages stay missing (no multiple imputation). All 27 steps are decided.
 
 ## The big picture (30-second version)
 
@@ -74,6 +74,18 @@ Decisions (Justin, 2026-12-06): option A (the recommendation) on steps 1-12, 15 
 **Step 14. Impossible ages** (decision: A, plus same-runner fill)
 - Age under 10 or over 90, including birth year 1193 and runners "born" after the race. 326 rows in all, 1 in 100-mile rows.
 - The impossible birth year is marked missing, then the same-runner fill from step 13 is tried.
+
+## Added after the first clean (steps 28 and 29)
+
+**Step 28. Remove split rows** (decision: A, remove from ALL rows, right after step 15)
+- A split is a time taken partway through a longer timed race: for example, the moment a runner passed 100 miles during a 24-hour or 6-day race. It is not a race of its own.
+- Found by the event name: about 7,052 100-mile rows say "split" (the 308 rows of "Cloudsplitter 100", a real race, are kept; so are the "Wood Splitter" 4- and 9-hour timed races in Ohio, whose name only happens to contain "split"). Two Taipei names were treated as splits after a web search showed that race has 100-mile splits; four "6 Days UMF" names could not be confirmed, so I treated them as splits too. The final count comes from the rerun.
+- Why from all rows: 88% of 100-mile split runners also have the full timed race on the same dates, so keeping the split counted one event twice in prior_ultras.
+- Effect: the 137-hour "finishes" (100 miles inside a 6-day race) disappear; the slowest time left is about 82 hours in a real mountain race.
+
+**Step 29. 100-mile finish times under 11 hours** (decision: A, keep the row, mark the time missing)
+- The fastest 100 miles ever run is about 11 hours, so a faster time is an error. 4 rows, e.g. 5.70 hours in a race whose median runner took 25.88 hours.
+- No maximum: after step 28, long times come from real, hard races (La Misión, Barkley, Yukon Arctic).
 
 ## Duplicates
 
