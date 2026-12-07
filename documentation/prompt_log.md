@@ -1120,3 +1120,244 @@ Results (December 6, 2026): the script ran without errors and rewrote documentat
 * Gender and age category: no other spellings
 
 Notes:
+
+
+ENTRY 36 - December 6, 2026 - Part 5: Prompt 5.2, propose a cleaning plan
+
+My prompt (course Prompt 5.2): Context: You have audited the raw data. My descriptive problem statement is: Descriptive: The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the fastest finishers and in the top half, it would let them plan how many ultras they should do and what their avg prior placement should be in order to have the lowest finish time in the 100 mile and/or being in the top half of the placers of the race . The variables that matter most are [outcome: Finish time in hours for a 100-mile race (numeric target),Top half of their race, yes or no (classification target) Main drivers:Age at the race, Number of prior ultras, Number of prior 100-milers, Average past race percentile (your past placing), gender, year of the race and race size (number of finishers) Ask: Propose a numbered cleaning plan as a table: the problem, the evidence, at least two ways to handle it, the one you recommend and why, and how many rows or values each option would affect. Include steps to rename columns clearly, set types, and create any new variables my analysis needs. Constraints: Do not carry out any step. For missing or implausible values, always include the option of keeping the row and marking the value as missing, next to the option of dropping the row. Verify: Add a last column, "My decision," left blank for me to fill in.
+
+(Before this prompt, I asked off the record which outcome and drivers to paste; not logged.)
+
+What the AI did:
+
+* Wrote scripts/12_cleaning_plan_counts.py (report only). It proposes a 27-step cleaning plan (renaming, types, problem fixes and the new variables my analysis needs), counts the rows or values each option would affect, and writes the plan to documentation/cleaning_plan.md with a blank "My decision" column. Every missing or implausible value step has a keep-and-mark-missing option next to a drop option. No step is carried out.
+* Tested the distance reading on a made-up list of 9 values (not the data); fixed the spelling count so stage-race text is not counted. The AI did not run the script on the data; I run it.
+
+Files changed: scripts/12_cleaning_plan_counts.py (new)
+
+My predictions (in my words):
+
+* 1. After the spelling fix, will the number of 100-mile rows go up, down, or stay at 190,858? I believe it will stay around the same due to my previous prediction I overestimated how many mistakes in grammar there would be
+* 2. What will the earliest year of the 100-mile rows be? somewhere in 1800's
+* 3. Out of about 190,000 100-mile rows, how many will have no earlier ranked race, so their average past percentile is missing: under 50,000, 50,000–100,000, or over 100,000? lets go with 50,000 or less since 100 mile races are mainly for people with previous races
+
+Results (December 6, 2026): the script ran without errors and wrote documentation/cleaning_plan.md (27 steps, "My decision" column blank).
+* Prediction 1: 100-mile rows (99 to 101 miles, after the spelling fix): 190,922, up 64 from 190,858. Rows labelled exactly "100mi": 173,884.
+* Prediction 2: earliest year of the 100-mile rows: 1870 (latest 2022).
+* Prediction 3: 100-mile rows with no earlier ranked race: 13,298 under step 23 option A; 12,397 under option B.
+* Other counts: 4,265 100-mile races (84,134 races in all). 100-mile rows with 0 prior ultras: 12,387; with 0 prior 100-milers: 83,990. Top half share: 49.4% (94,355 of 190,922). Gender in 100-mile rows: F 36,505, M 154,417. 100-mile rows with an age: 188,076 of 190,922.
+* Problems inside the 100-mile rows: missing birth year 2,845; impossible age 1; extra exact copies 1; same Athlete ID twice in one race 97; zero times 0; time + "km" 0; gender X 0.
+* Counts in all rows: distance spellings changed 4,047 (the audit's 4,223 also counted stage-race text); zero finish times 236 (the audit's 263 also counted zero distances); time + "km" 1,126 (the audit's 1,161 counted every value that is neither a time nor a distance); extra exact copies 50 (the audit's 96 counted both copies); impossible ages 326 (271 + 55 in the audit).
+
+Notes:
+
+
+ENTRY 37 - December 6, 2026 - Part 5: my decisions on the cleaning plan (Prompt 5.2, continued)
+
+My prompts (word for word, in the order sent):
+
+First message (I interrupted it and rewrote it): i choose to take the recommendations on the stipulation that you bulletize and provide a brief summary for me to speak on for my presentation because this data cleaning step is going to need to be explained by me in depth. I understand all 27 issues and read the table to choose but i need to be able to speak to all 27 corrections because this is my project which i will build off in future and i need to be able to have the knowledge of what we cleaned in the data, i know this will also go in our "Wrangling log"? as well i believe not the provenance but the wrangling. lastly, i need the paste here portion for the prompt
+
+Second message: i choose to take the recommendations up to 13. for 14, should we not ponder the idea of imputation, i understand leaving things as missing but we did worko on data cleaninig and provenance in class and we were instructed to consider imputation of the many methods like mean, regression, multiple imputation for cleaning/missing values. 
+others that you can execute on recommedations: 15,17,18,19(im assuming it is changing prior races from races starting from prior year and making it include previous races also in the year as the race in the current observation ), 
+
+For 16, would keeping them and listing as a limitation really be the recommended one? im assuming we need to clean the data before narrowing our lense into 100-miler because some of the values are calculated from the big data pool
+
+I also demand that you bulletize and provide a brief summary for me to speak on for my presentation because this data cleaning step is going to need to be explained by me in depth. I understand all 27 issues and read the table to choose but i need to be able to speak to all 27 corrections because this is my project which i will build off in future and i need to be able to have the knowledge of what we cleaned in the data, i know this will also go in our "Wrangling log"? as well i believe not the provenance but the wrangling. lastly, i need the paste here portion for the prompt 5.3
+
+dont do anything or respond beside with ok or but and one sentence iam going to send you what i have and reveiw 20-27 still but i dont want to lose what i wrote so far
+
+Third message: recommended use: 20, 22, with 23 i feel like not using roughly 500,000 races just because they are timed races may be missing out on history but in the same respect does it tell us the time and the distance because if it does then it kind of does give us the same data as prior placing if it doesnt tell us time and distance then longer doesnt necessarily mean better if they took 4x as long as someone who ran half the distance (100 mile in a 23 hr period and 50 miles in a 23 hr period) let me know if you need more clarificaiton. #24 kind of speaks to my imputation piece, we'll revisit and we'll bulletize what still needs a decision after we discuss imputation, #25,26,27
+
+for 21 it seems to compell me that there are data points that we don't know which race is before or after another race in some instancers and this is the case for using only prior races from prior years and not the same calendar year, if i am correct in what im saying, you can use the recommended for 21 and the other problem # this applies to.
+
+What the AI did:
+
+* Replied "OK" to the second message and waited.
+* Wrote documentation/cleaning_talking_points.md: bullet talking points on all 27 steps with the counts from cleaning_plan.md, and my decisions so far (option A on 1-13, 15, 17-22, 25-27; 14, 16, 23 and 24 still open).
+* Answered my questions on step 19 (it is about event dates that cross New Year, not about prior races), step 21, step 16, step 23 (timed races) and imputation (steps 13, 14, 24), with the options still to decide. Carried out no cleaning step.
+
+Files changed: documentation/cleaning_talking_points.md (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 38 - December 6, 2026 - Part 5: more decisions on the cleaning plan
+
+My prompt (word for word; one sentence I marked off the record is left out): so 19 you can do A, 21 holds the same rule for 22-24 like you said so we're good, step 16 i need all 4 options laid out and what you recommend plainly. step 23 lets just keep out timed races, my coahc did a 24hr race and ended at 19 and still got 1st place so i don't want to use timed races, too many factors. 
+
+for imputation, why would multiple imputation be not allowed you're just using a method of imputation. [off-the-record sentence not logged] i approve of the same runner fill i believe that is a very good use of the data. for step 24 leave it as missing because it is truly not a factor 
+
+Clear up the couple questions i have and we can move on to the prompt for 5.3 and everything else
+
+What the AI did:
+
+* Updated documentation/cleaning_talking_points.md with my decisions: step 19 A, steps 21-24 A (timed races not ranked; avg_past_pct left missing), same-runner fill added to steps 13 and 14.
+* Laid out the four options for step 16 with the AI's recommendation, and explained why multiple imputation needed my decision (my CLAUDE.md model rule), not that it is forbidden. Carried out no cleaning step.
+
+Files changed: documentation/cleaning_talking_points.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 39 - December 6, 2026 - Part 5: step 16 decision and a check on multiple imputation
+
+My prompt (word for word): 16D so is multiple imputation good for what i was asking to use it for? could we peel back the onion and ask me a question or two to make sure i understand what im asking in regard to using multiple imputation because youre saying i "Could" use it but if it's not a scenario that would be a good reason to use it then i dont want to use it for that particular situation
+
+What the AI did:
+
+* Recorded step 16 option D in documentation/cleaning_talking_points.md.
+* Asked me two questions about my missing ages before giving its view on multiple imputation. Carried out no cleaning step.
+
+My answers (word for word): the hole isnt very large no
+
+case A would be good for multiple imputation because just like a NHIS case study more females and short participants didnt answer their weight in the survey it was MAR missing at random because of the data we had from other columns, vice a different situation MNAR because they top-coded peoples BMI and weight because of how high they were it was going to reveal their identitity in a anonymous survey
+
+* The AI then gave its view, labelled as its own: multiple imputation is not worth it for the leftover missing ages (small share; complete rows lose little), and asked me to decide.
+
+Files changed: documentation/cleaning_talking_points.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 40 - December 6, 2026 - Part 5: last cleaning decision; plan script updated
+
+My prompt (word for word): Leave them missing
+
+What the AI did:
+
+* Recorded the decision: ages the same-runner fill cannot recover stay missing; no multiple imputation. All 27 steps are now decided.
+* Updated scripts/12_cleaning_plan_counts.py (still report only): it writes every decision into the "My decision" column; adds option C (same-runner fill) to steps 13 and 14, option D to steps 13 (multiple imputation, not chosen) and 16 (chosen); counts everything after the exact copies are removed (step 15 first), as the cleaning script will; and counts steps 20-27 on the final file (100-mile rows minus the shared-ID rows).
+* Tested the same-runner fill on a made-up table of 11 rows (not the data): it filled the two rows it should and left the three it should not.
+* Updated documentation/cleaning_talking_points.md.
+
+Files changed: scripts/12_cleaning_plan_counts.py, documentation/cleaning_talking_points.md, documentation/prompt_log.md
+
+My predictions (in my words):
+
+* 1. Of the 588,161 rows with no birth year, how many will the same-runner fill recover: under 50,000, 50,000–200,000, or over 200,000? under 50,000
+* 2. How many rows will the final 100-mile file have? (Hint: 190,922 minus the copies and the shared-ID rows.)more than 180,000
+
+Results (December 6, 2026; the script ran without errors and rewrote documentation/cleaning_plan.md with my decisions; every count is now after the 50 exact copies are removed):
+* Prediction 1: the same-runner fill recovers 25,526 of 588,136 missing birth years (169 of them in the final 100-mile file), plus 8 of the 326 impossible ones.
+* Prediction 2: the final 100-mile file has 190,824 rows = 190,921 100-mile rows after step 15, minus 97 shared-ID rows.
+* Final-file rows with an age: 188,154 of 190,824; still missing 2,670.
+* Other counts that changed after removing the copies: 100-mile rows 190,921; shared-ID rows 34,605; rows in races where the counted size differs from the stated number of finishers 83,203 (was 10,917; 141 of them 100-mile rows).
+* This run still ranked stage-race times in step 23; the AI then changed script 12 to rank distance races only, as the plan says, so steps 23 to 25 need one more run.
+
+Notes:
+
+
+ENTRY 41 - December 6, 2026 - Part 5: paste text for Prompt 5.3
+
+My prompt (word for word): no i need a pasteable decision for every row so i can send you a prompt
+
+What the AI did:
+
+* Gave me a block listing my decision on each of the 27 cleaning steps, to paste into course Prompt 5.3. No files changed except this log.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 42 - December 6, 2026 - Part 5: Prompt 5.3, carry out the approved plan
+
+My prompt (course Prompt 5.3, word for word): Context: Here is the cleaning plan with my decision on every row: 1. Rename columns to short names: A
+2. Drop Athlete club: A
+3. Drop Athlete average speed: A
+4. Drop Athlete age category: A
+5. Standardize distance spellings (trim, lower case, "k" = "km"): A
+6. Create distance_mi and race_kind (distance / timed / other): A
+7. 100-mile rows = 99 to 101 miles after step 5: A
+8. Create finish_hours from the time, distance races only: A
+9. Zero finish times: keep the rows, mark finish time missing: A
+10. Performance written as time + "km": keep the rows, mark missing: A
+11. Upper-case country codes: A
+12. Gender X: keep the rows, mark gender missing: A
+13. Missing birth year: C, keep the rows; same-runner fill (copy the birth year from the same Athlete ID's other rows only when they agree on one value and the age is 10 to 90); leftover ages stay missing; no multiple imputation
+14. Impossible ages (under 10 or over 90): C, mark birth year missing, then the same-runner fill from step 13
+15. Exact copies: A, drop the extra copies, keep one of each; done FIRST
+16. Same Athlete ID twice in one race: D, keep all rows while race size, ranks and histories are built; leave them out of the final 100-mile file
+17. race_size = rows counted in the race: A
+18. race_id = event name + event dates + standardized distance: A
+19. Dates across New Year: A, use Year of event (start year)
+20. age = year - birth_year (after steps 13-14): A
+21. prior_ultras: A, all rows, earlier calendar years only
+22. prior_100s: A, same rule, 100-mile rows only
+23. race_pct: A, rank finish time within race_id, distance races only (timed races not ranked)
+24. avg_past_pct: A, keep the rows, missing when no earlier ranked race; not imputed
+25. top_half = 1 if race_pct <= 0.5, else 0: A
+26. female = 1 for F, 0 for M, missing otherwise: A
+27. Keep the 100-mile rows (minus step 16's shared-ID rows) and save data/processed/hundred_mile_finishes.csv: A
+
+Ask: Write the cleaning script. It reads the raw file, applies only the steps I approved, in order, and writes the result to data/processed. After each step it reports rows before and after. Add one row per step to documentation/wrangling_log.md. Run it.
+
+Constraints: No step that is not in the approved plan. No silent changes: if a step affects a different number of rows than the plan predicted, stop and tell me.
+
+Verify: Show the accounting: rows in the raw file, minus rows removed at each step, equals rows in the processed file.Full table with counts: documentation/cleaning_plan.md. My decisions:
+
+What the AI did:
+
+* Wrote scripts/13_clean.py. It reads the raw file, applies the 27 approved steps (exact copies first, the 100-mile rows kept last), prints rows before and after each step, and compares each step's count with the plan's count. If any count differs, it stops and writes nothing. Otherwise it writes data/processed/hundred_mile_finishes.csv (22 columns), rewrites documentation/wrangling_log.md with one row per step, and prints the row accounting.
+* Found that script 12 had ranked stage-race times in step 23, not only distance races as the plan says; changed script 12 to rank distance races only, so it needs one more run before the counts for steps 24 and 25 are final.
+* Tested script 13 on a made-up file of 11 rows (not the data): copy removed, spellings fixed, birth years filled, ranks and histories correct, accounting matched (11 - 1 - 2 = 8).
+* Per my CLAUDE.md rule, the AI did not run it on the data; I run it.
+
+Files changed: scripts/13_clean.py (new), scripts/12_cleaning_plan_counts.py, documentation/prompt_log.md
+
+Script 12 rerun (December 6, 2026; ranks distance races only): distance races with a time 6,839,768; final-file rows with no earlier ranked race 13,294 -> 13,462; top half unchanged at 49.4% (94,311 of 190,824); all other counts unchanged. The AI put the step 24 and 25 counts into script 13.
+
+My predictions (in my words):
+
+* Will script 13 pass every check, or stop somewhere? i predict there to be an error of some sort where we will have to rerun at least once
+
+Results (December 6, 2026): script 13 ran without errors and passed every check on the first run.
+* Rows: raw 7,461,195 - 50 exact copies (step 15) - 7,270,321 rows not kept (step 27) = 190,824; processed file 190,824 rows; accounting MATCH.
+* Wrote data/processed/hundred_mile_finishes.csv (190,824 rows, 22 columns, 47.7 MB) and documentation/wrangling_log.md (27 steps).
+* Step counts all matched the plan: 4,047 spellings fixed; 236 zero times and 1,126 time + km values marked missing; 6 country codes; 46 gender X; 326 impossible birth years marked missing (8 refilled); 25,526 of 588,136 missing birth years filled; 84,134 races; 34,605 shared-ID rows (97 of them 100-mile rows left out); 83,203 rows where race size differs from the stated number.
+
+Notes:
+
+
+ENTRY 43 - December 6, 2026 - Part 5: plain explanation of the race-size change
+
+My prompt (word for word): A fact worth knowing: after the 50 exact copies are removed, the number of rows in races whose counted size no longer matches the stated number of finishers jumps from 10,917 to 83,203 (141 of them in 100-mile rows). That means the race's own finisher count included the copy. So some of those "copies" may be real separate finishers who happen to look identical. Your decision stands; I'm only reporting it.
+
+Dumb this down
+
+What the AI did:
+
+* Explained in plain words why removing the 50 exact copies makes more races' counted size differ from their stated number of finishers. No files changed except this log.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 44 - December 6, 2026 - Part 5: what a stage race is
+
+My prompt (word for word): what is stage_race? what are you talking about with step 24-25 
+
+i predict there to be an error of some sort where we will have to rerun at least once
+
+What the AI did:
+
+* Explained what a stage race is and why ranking only distance races changed the step 24 count but not step 25. Logged my prediction for script 13 in Entry 42. No other files changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 45 - December 6, 2026 - Part 5: is the cleaning record concise?
+
+My prompt (word for word): one sentence is this cleaning logged in language that is concise and not too lengthy? i will need to go back and intelligently be able to recall these steps, and tell the story of how we cleaned the raw data
+
+What the AI did:
+
+* Answered in one sentence: the wrangling log (written by script 13) gives one short row per step with counts, and documentation/cleaning_talking_points.md is the plain-language story. No other files changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
