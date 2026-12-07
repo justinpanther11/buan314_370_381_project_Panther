@@ -1755,3 +1755,145 @@ What the AI did:
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 66 - December 6, 2026 - Part 6: Prompt 6.1, plan the exploration
+
+My prompt (course Prompt 6.1, word for word): Context: My descriptive problem statement is: Descriptive: The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the fastest finishers and in the top half, it would let them plan how many ultras they should do and what their avg prior placement should be in order to have the lowest finish time in the 100 mile and/or being in the top half of the placers of the race. The processed data and codebook are in this project.
+
+Ask: Propose 10 to 12 sub-questions that together answer the statement. Save them as a table in documentation/eda_plan.md with these columns: sub-question, variables involved, the summary or comparison that would answer it, the chart form that would show it, "what I expect" and "what I found."
+
+Constraints: Every sub-question must trace to words in my problem statement. Cover one-variable, two-variable and three-variable questions, and time or place if available. Run no analysis. Leave the last two columns blank.
+
+Verify: For each sub-question, name the part of the problem statement it serves.
+
+I also sent a screenshot of the course page for Part 6 (what the exploration must cover, items 1 to 6).
+
+What the AI did:
+
+* Wrote documentation/eda_plan.md: 12 sub-questions (4 one-variable, 2 numeric-by-numeric, 1 numeric-by-category, 1 category-by-category, 1 three-variable, 1 time and place, 1 missing and unusual values, 1 correlation matrix), each with variables, summary, chart form, and blank "What I expect" and "What I found" columns.
+* Listed, for each sub-question, the words of the problem statement it serves.
+* Listed points for me to check: the statement's population (190,858) and row key differ from the cleaned file (183,544 rows; key athlete_id + race_id); prior_100s, female and race_size are not in the statement; race country would be read from event_name; band edges are proposals.
+* Ran no analysis.
+
+Files changed: documentation/eda_plan.md (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 67 - December 6, 2026 - Part 6: update the descriptive statement
+
+My prompt (word for word): use 183,544 and athlete_id + race_id in the statement
+
+What the AI did:
+
+* In the descriptive statement only, replaced "one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858)" with "one row being an athlete_id+race_id (2 variables-composite key) and the population is race finishes (183,544)". The rest of the statement is unchanged. "3 variables" became "2 variables" to match the new key.
+* Changed in documentation/proposal.md and documentation/My own words for the descriptive, predic,prescrip.txt. The predictive and prescriptive statements were left as they were (they still say 190,858 and the 3-variable key).
+* Marked the point as resolved in documentation/eda_plan.md.
+
+Files changed: documentation/proposal.md, documentation/My own words for the descriptive, predic,prescrip.txt, documentation/eda_plan.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 68 - December 6, 2026 - Part 6: update the predictive and prescriptive statements too
+
+My prompt (word for word): update all 3 now
+
+What the AI did:
+
+* Made the same replacement in the predictive and prescriptive statements: "one row being an athlete_id+race_id (2 variables-composite key) and the population is race finishes (183,544)". All three statements now match the cleaned file.
+* Changed in documentation/proposal.md and documentation/My own words for the descriptive, predic,prescrip.txt; updated the resolved note in documentation/eda_plan.md.
+* Left the viability scorecard in proposal.md as it was (it records 190,858 100-mile rows at Part 2, before cleaning).
+
+Files changed: documentation/proposal.md, documentation/My own words for the descriptive, predic,prescrip.txt, documentation/eda_plan.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 69 - December 6, 2026 - Part 6: is the own-words file updated?
+
+My prompt (word for word): so this is updated?: [pasted the text of my own-words file, with a new line "Row count after cleaning: 183,544" and the three statements still saying "athlete_id+event name+event dates (3 variables-composite key)" and "(190,858)"]
+
+What the AI did:
+
+* Found that the own-words file had been saved from my editor at 22:27 with the old statements plus my new "Row count after cleaning" line, which replaced the AI's change from Entries 67-68.
+* Applied the replacement again to all three statements, keeping my new line. documentation/proposal.md was not affected (all three statements there already updated).
+
+Files changed: documentation/My own words for the descriptive, predic,prescrip.txt, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 70 - December 6, 2026 - Part 6: "What I expect" for the EDA plan (all sub-questions, one entry)
+
+The AI asks one short question at a time; each answer is written into the "What I expect" column of documentation/eda_plan.md with a short label (Shape:, Median:, ...). My prompts below are word for word, in order. (Entries 70 to 82 were first written one per answer, then merged into this entry at my request, before any of them was committed.)
+
+My prompts (word for word):
+
+* start with question 1
+* top half=1? why? is that because it would be from .5 to 1 ?
+  So finish_hours will be a histogram and top_half is a bar split into two parts.
+
+  I feel like the questions are spread out too much like maybe you're giving me too much in the beginning and you should let me try to answer but then if i need help answering i cant reach out but still one question at a time
+* there will be a right skew
+* around 28 hours
+* between 20 and 36 hours
+* i think very slow times will be unusual because we put a floor on 11 hours but no ceiling on max time
+* 49.5%
+* right skew, a few much older runners
+* 46
+  Try again
+* between 29 and 61
+* 40-49
+* it will be heavy on the lower side closer to 1-6 and then dilluting after that so maybe left skew(if that depicts what im describing)
+* change it to right skew
+* around 4
+* should we wait and make it all one entry
+* no like all the answers for these questions goes into one entry
+* around 11%
+* around 300(which i believe we put a cap on prior ultras to rule out multiple runners using the same athlete_id)
+* keep around 300 and remove the reason
+* it would have a bell curve and the avgs would pull towarss the center with having more and more priuor races to strnegthen the mean to be close to the median?
+* yes record it, above .5
+* around 5-10%
+* as you raise the hours it takes it would make avg past placement worse(which should be a higher number) so if it takes less hrs it would make avg past placement lower too (better) so its a positive relationship
+* strong above .6
+* (December 7) i expect the line to bend if there is an outlier that is more than 1.5x IQR
+* i believe finish time will fall as priors go up and will not level off
+* modertae
+* my previous answer i claimed that older runners would be in the higher percentage of the top half so i will keep the same position and i will say older by about 3 yrs
+* top half box plot will be slightly older and bottom slightly younger butwill be close to a mixed assortment of ages
+* rise steadily across the groups
+* 0 would be 5% and probably 18% or less since it uncommon to see people with 50+ prior ultras, at first i said 10% or less but bumped to 18%
+* 0 would be 35% and 50+ would be 65-70% then
+* it will hold in every age group
+* bigger drop for older age groups but only 2 yrs over the median
+* go down over the decades, better tech, GPS based devices, efficient fueling, etc
+* go up over the decades. It was probably more attractive to younger athletes in past and increasingly became more inclusive to older population
+* USA, and slower in mountain countries like France and faster in flat countries. USA has such diverse landscapes and elevation so speed may differ but USA will have the most 100 mile finishes
+* slower
+* about the same
+* a little but just because prior ultras naturally will have more "older" runners. and the extremely high # of prior ultras i predict to have a high % of top half race percentages.
+* avg past placement and fininsh time '
+* age and finish time since its is really between age and avg past placement and i believe avg past placement is going to more strongly correlate
+* negative and moderate
+
+(Off-record parts are not logged: a side question added to my "between 20 and 36 hours" message, and a question about mean and median before the question 2 shape answer.)
+
+What the AI did:
+
+* First gave a refresher and five guiding questions for question 1; after my feedback, switched to one short question at a time with help only when I ask (saved as a working rule).
+* Explained that top_half = 1 when race_pct is from 0 up to 0.5 (small = faster), not from 0.5 to 1.
+* Explained that a skew is named after the side of the long tail, so the question 3 shape I described is a right skew; recorded it with "left" changed to "right" as I asked.
+* Recorded in "What I expect": question 1 complete (shape, median, spread, unusual values, top half); question 2 complete (shape, median, spread, band with the most finishers); question 3 complete (shape, median, share with 0 prior ultras, highest).
+* Corrected a point in my question 3 answer: there is no cap on prior_ultras; step 16 only left out the 97 100-mile rows where one athlete_id appears twice in the same race. Recorded "around 300" without the reason, as I asked.
+* Question 4: after an off-record guided step, confirmed that averaging several races pulls values toward the center (closer to a bell curve); recorded my shape answer word for word (without the question mark) and my middle "above .5".
+* Question 8: my first answer (5% and 18%) described how many finishers are in each group, not the top-half share inside the group; the AI pointed out the two readings and, off the record, explained the difference. Only my second answer (35% and 65-70%) is recorded in the plan.
+* Short study notes on request or alongside the questions: a smoother follows the typical value, so a few outliers barely move it (question 5); avg_past_pct comes from earlier years, so it can lead finish time but not the reverse (question 5); box plots, explained off the record (question 7).
+* All 12 sub-questions now have "What I expect" filled in (December 7, 2026). "What I found" is still blank; no analysis run.
+* Merged Entries 70 to 82 into this one entry at my request.
+
+Files changed: documentation/eda_plan.md, documentation/prompt_log.md
+
+Notes:
