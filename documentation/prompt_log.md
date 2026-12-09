@@ -2009,3 +2009,151 @@ What the AI did:
 Files changed: documentation/prompt_log.md (plus the commit of scripts/18_explore.py and output/tables)
 
 Notes:
+
+
+ENTRY 77 - December 7, 2026 - Part 6: Prompt 6.3, challenge my interpretation (sub-question 7)
+
+My prompt (course Prompt 6.3, word for word): Context: For sub-question [7] the table is in output/tables. My interpretation is: Top half younger: mean 41.3 (89,821) vs 44.4 (91,142), −3.1 yrs. I believe this happened because I was under the impression that as you age, I used my experience of knowing that hamstring muscle fibers become thicker and older people tend to participate in endurance sport that it would correlate with a higher percentile of top-half finishers
+
+Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+
+Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+
+Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+What the AI did:
+
+* Gave three alternative explanations for the age gap in table q07, each with one check on the data: (1) a third variable, experience (older runners have more prior ultras, and the 50+ prior-ultras group has a lower top-half share); check: the age gap within each prior-ultras group. (2) a third variable, gender; check: the age gap separately for men and women. (3) how rows came to be in the data (finishers only: slower younger runners may drop out and leave the data, while older runners may finish near the cutoff); check: the share of older runners in each tenth of race_pct, especially the slowest tenth.
+* Said why the other suggested causes are weaker, using numbers already in the tables: small groups (both groups have about 90,000 rows), extreme values (the median gap is also -3 years), measurement (age can be up to 1 year off; 2,577 rows missing age).
+* Verify: listed the words that claim more than the table shows. Ran no check.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 78 - December 7, 2026 - Part 6: Prompt 6.3 again for sub-question 7, and check 1
+
+My prompt (word for word): we can do the 1st check and also
+
+Context: For sub-question [7] the table is in output/tables. My interpretation is: [Top half younger: mean 41.3 (89,821) vs 44.4 (91,142), −3.1 yrs. My interpretation as to why my answer was flipped was based on my presumption that more age would make the ruuners better but some things like Physical acuity and ability will dominate ].
+
+Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+
+Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+
+Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+(An off-record question about this interpretation and about my instructor's comment is not logged.)
+
+What the AI did:
+
+* Gave three alternative explanations, each with one check: (1) experience (prior ultras) as a third variable; (2) gender as a third variable; (3) finishers only (how rows came to be in the data). Noted that "ability" can be partly seen in the data through average past placement.
+* Verify: listed the words that claim more than the table shows.
+* For check 1 (which I asked for), wrote scripts/19_check_q7_experience.py: the Q7 age gap (top half minus not) within each prior-ultras group, with rows behind every mean and median, small groups flagged; saves output/tables/q07_check1_age_gap_by_prior_ultras.csv. Not run by the AI; explained and asked for my prediction first.
+
+Files changed: scripts/19_check_q7_experience.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 79 - December 9, 2026 - Part 6: prediction for check 1 (sub-question 7)
+
+My prediction (word for word): slightly smaller age gap based off the the presumption that LESS younger people have MORE prior ultras
+
+(Off-record questions before it, about the checks, are not logged.)
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 80 - December 9, 2026 - Part 6: check 1 results (sub-question 7)
+
+My prompt (word for word): done
+
+Results (December 9, 2026, scripts/19_check_q7_experience.py; output/tables/q07_check1_age_gap_by_prior_ultras.csv). Gap = mean age of top half minus mean age of the rest:
+* All finishers: -3.12 years (89,821 top half vs 91,142 not).
+* 0 prior ultras: -1.40 (4,256 vs 6,542); 1-4: -2.28 (20,174 vs 23,142); 5-9: -3.21 (19,081 vs 18,771); 10-24: -3.79 (27,200 vs 23,799); 25-49: -4.57 (12,535 vs 11,397); 50+: -5.07 (6,575 vs 7,491).
+* Median gaps: -2, -2, -3, -4, -5, -6 years in the same order. No group under 30 rows.
+* The gap is negative in every group; it is smaller than -3.12 in the 0 and 1-4 groups and larger in the 5-9 to 50+ groups.
+
+What the AI did:
+
+* Read the saved table and reported the numbers; no interpretation.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 81 - December 9, 2026 - Part 6: my reading of check 1 (sub-question 7)
+
+My prompt (word for word): so based off the data, my interpretation is that it does not explain the age gap
+
+What the AI did:
+
+* Recorded my interpretation here. Stated what the table shows next to it, without judging it: the gap stays negative in all six experience groups (from -1.40 to -5.07 years), so experience does not remove it; the table does not say whether experience accounts for none of it or part of it.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 82 - December 9, 2026 - Part 6: check 2 for sub-question 7 (gender)
+
+My prompt (word for word): run check 2
+
+What the AI did:
+
+* Wrote scripts/20_check_q7_gender.py: (a) mean and median age and top-half share for men and for women; (b) the Q7 age gap (top half minus not) within each gender, with rows behind every number and small groups flagged. Saves output/tables/q07_check2a_age_and_top_half_by_gender.csv and q07_check2b_age_gap_by_gender.csv. Not run by the AI; explained and asked for my prediction first.
+
+Files changed: scripts/20_check_q7_gender.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 83 - December 9, 2026 - Part 6: predictions for check 2 (sub-question 7)
+
+My predictions (word for word):
+1. Who do you expect to be older on average, men or women? And who has the higher top-half share? i think men will be older and a higher top half share
+2. Inside each gender, will top-half runners still be about 3 years younger, or will the gap shrink? i think the gap will be about the same with some slight disparity
+
+(An off-record question about limitations is not logged.)
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 84 - December 9, 2026 - Part 6: check 2 results (sub-question 7)
+
+My prompt (word for word): done
+
+Results (December 9, 2026, scripts/20_check_q7_gender.py; output/tables/q07_check2a_age_and_top_half_by_gender.csv, q07_check2b_age_gap_by_gender.csv):
+* Men: 146,558 rows, mean age 43.08 (median 43), top half 52.22% (76,534). Women: 34,405 rows, mean age 42.01 (median 42), top half 38.62% (13,287). All: 180,963 rows, mean age 42.88, top half 49.64%.
+* Age gap (top half minus not): men -3.37 years (76,534 vs 70,024; median gap -4); women -2.69 (13,287 vs 21,118; median gap -3); all -3.12. No group under 30 rows.
+* Predictions: 1 (men older and higher top-half share): men mean 43.08 vs women 42.01; men 52.22% vs women 38.62%. 2 (gap about the same with slight disparity): -3.37 men, -2.69 women.
+
+What the AI did:
+
+* Read the saved tables and reported the numbers; no interpretation.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 85 - December 9, 2026 - Part 6: my reading of check 2, and sub-question 7 as a limitation
+
+My prompt (word for word): ok so the difference is .7 between men and women i interpret that as very similar to where it does not exaplin the age gap, if I am completely off, please redirect my thought but that is my interpretation and we will label it as a limitation and move onto the next subquesiton i had flipped based on assumption
+
+What the AI did:
+
+* Answered that the reading is not off, and added one point to watch: the main evidence is that the gap stays about 3 years within both genders, more than the 0.7-year difference between them.
+* Created documentation/limitations.md, which collects the limitations found so far (finishers only, shared IDs, definitions over time) and adds sub-question 7 as item 4, with the numbers from checks 1 and 2 and my readings in my own words.
+* Listed the remaining sub-questions where my expectation was flipped (10, 8, 6, 11) for my next Prompt 6.3.
+
+Files changed: documentation/limitations.md (new), documentation/prompt_log.md
+
+Notes:

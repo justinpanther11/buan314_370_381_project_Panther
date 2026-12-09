@@ -1,0 +1,4 @@
+Gender,"Rows, top half","Mean age, top half","Median age, top half","Rows, not top half","Mean age, not top half","Median age, not top half",Gap in mean age (top minus not),Gap in median age (top minus not),Small group
+All finishers,89821,41.31,41.0,91142,44.43,44.0,-3.12,-3.0,
+M,76534,41.47,41.0,70024,44.84,45.0,-3.37,-4.0,
+F,13287,40.36,40.0,21118,43.05,43.0,-2.69,-3.0,
