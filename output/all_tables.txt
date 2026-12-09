@@ -1,0 +1,424 @@
+Processed data: 183,544 rows, 22 columns
+
+            Column    Type  Rows with a value  Rows missing                                                                                            Example
+        athlete_id   int64             183544             0                                                                                               1034
+           race_id     str             183544             0 Extreme North Dakota Sandhills Ultra Run Experience (END-SURE) 100M (USA) | 24.-25.03.2018 | 100mi
+              year   int64             183544             0                                                                                               2018
+       event_dates     str             183544             0                                                                                     24.-25.03.2018
+        event_name     str             183544             0                          Extreme North Dakota Sandhills Ultra Run Experience (END-SURE) 100M (USA)
+      distance_raw     str             183544             0                                                                                              100mi
+       distance_mi float64             183544             0                                                                                              100.0
+         race_kind     str             183544             0                                                                                           distance
+n_finishers_stated   int64             183544             0                                                                                                  3
+         race_size   int64             183544             0                                                                                                  3
+   performance_raw     str             183544             0                                                                                         30:27:00 h
+      finish_hours float64             183540             4                                                                                              30.45
+          race_pct float64             183540             4                                                                                 0.3333333333333333
+          top_half float64             183540             4                                                                                                1.0
+           country     str             183544             0                                                                                                USA
+            gender     str             183544             0                                                                                                  M
+            female   int64             183544             0                                                                                                  0
+        birth_year float64             180967          2577                                                                                             1991.0
+               age float64             180967          2577                                                                                               27.0
+      prior_ultras float64             183544             0                                                                                                8.0
+        prior_100s float64             183544             0                                                                                                5.0
+      avg_past_pct float64             170630         12914                                                                                       0.5241762818
+
+
+=== q01a_finish_hours  (output/tables/q01a_finish_hours.csv)
+                                       Statistic  Finish time in hours (numeric target)  Rows behind it
+                               Rows with a value                            183540.0000          183544
+                                    Rows missing                                 4.0000          183544
+                               Share missing (%)                                 0.0022          183544
+                                            Mean                                28.7229          183540
+                              Standard deviation                                 7.3081          183540
+                                         Minimum                                11.2333          183540
+                            First quartile (25%)                                23.8042          183540
+                                          Median                                27.9068          183540
+                            Third quartile (75%)                                31.3712          183540
+                                         Maximum                                82.4333          183540
+                IQR (third minus first quartile)                                 7.5670          183540
+Skew (0 = symmetric, positive = long right tail)                                 1.6893          183540
+        Lower fence (first quartile - 1.5 x IQR)                                12.4536          183540
+        Upper fence (third quartile + 1.5 x IQR)                                42.7217          183540
+            Unusual values below the lower fence                                23.0000          183540
+            Unusual values above the upper fence                              9337.0000          183540
+
+
+=== q01b_top_half  (output/tables/q01b_top_half.csv)
+Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)  Rows  Share (%)  Rows behind the share
+                                                         1 (top half) 90791    49.4666                 183540
+                                                     0 (not top half) 92749    50.5334                 183540
+
+
+=== q02a_age  (output/tables/q02a_age.csv)
+                                       Statistic  Age in the race year: year minus birth year  Rows behind it
+                               Rows with a value                                  180967.0000          183544
+                                    Rows missing                                    2577.0000          183544
+                               Share missing (%)                                       1.4040          183544
+                                            Mean                                      42.8798          180967
+                              Standard deviation                                       9.1483          180967
+                                         Minimum                                      10.0000          180967
+                            First quartile (25%)                                      36.0000          180967
+                                          Median                                      43.0000          180967
+                            Third quartile (75%)                                      49.0000          180967
+                                         Maximum                                      90.0000          180967
+                IQR (third minus first quartile)                                      13.0000          180967
+Skew (0 = symmetric, positive = long right tail)                                       0.1896          180967
+        Lower fence (first quartile - 1.5 x IQR)                                      16.5000          180967
+        Upper fence (third quartile + 1.5 x IQR)                                      68.5000          180967
+            Unusual values below the lower fence                                      38.0000          180967
+            Unusual values above the upper fence                                     698.0000          180967
+
+
+=== q02b_age_groups  (output/tables/q02b_age_groups.csv)
+Age (group)  Rows  Share of rows with an age (%)  Rows behind the share  Small group
+   under 30 12293                         6.7930                 180967          NaN
+      30-39 54342                        30.0287                 180967          NaN
+      40-49 71634                        39.5840                 180967          NaN
+      50-59 35507                        19.6207                 180967          NaN
+        60+  7191                         3.9737                 180967          NaN
+
+
+=== q03a_prior_ultras  (output/tables/q03a_prior_ultras.csv)
+                                       Statistic  Number of ultras the runner finished in earlier calendar years, any distance  Rows behind it
+                               Rows with a value                                                                   183544.0000          183544
+                                    Rows missing                                                                        0.0000          183544
+                               Share missing (%)                                                                        0.0000          183544
+                                            Mean                                                                       17.6686          183544
+                              Standard deviation                                                                       28.4378          183544
+                                         Minimum                                                                        0.0000          183544
+                            First quartile (25%)                                                                        3.0000          183544
+                                          Median                                                                        9.0000          183544
+                            Third quartile (75%)                                                                       21.0000          183544
+                                         Maximum                                                                     1454.0000          183544
+                IQR (third minus first quartile)                                                                       18.0000          183544
+Skew (0 = symmetric, positive = long right tail)                                                                        9.2879          183544
+        Lower fence (first quartile - 1.5 x IQR)                                                                      -24.0000          183544
+        Upper fence (third quartile + 1.5 x IQR)                                                                       48.0000          183544
+            Unusual values below the lower fence                                                                        0.0000          183544
+            Unusual values above the upper fence                                                                    14546.0000          183544
+                        Rows with 0 prior ultras                                                                    11986.0000          183544
+                   Share with 0 prior ultras (%)                                                                        6.5303          183544
+                                 99th percentile                                                                      130.0000          183544
+                               99.9th percentile                                                                      277.0000          183544
+
+
+=== q03b_prior_ultra_groups  (output/tables/q03b_prior_ultra_groups.csv)
+Prior ultras (group)  Rows  Share of all rows (%)  Rows behind the share  Small group
+                   0 11986                 6.5303                 183544          NaN
+                 1-4 44259                24.1136                 183544          NaN
+                 5-9 38111                20.7640                 183544          NaN
+               10-24 51141                27.8631                 183544          NaN
+               25-49 23962                13.0552                 183544          NaN
+                 50+ 14085                 7.6739                 183544          NaN
+
+
+=== q04_avg_past_placement  (output/tables/q04_avg_past_placement.csv)
+                                       Statistic  Average race_pct over the runner's ranked races in earlier calendar years  Rows behind it
+                               Rows with a value                                                                170630.0000          183544
+                                    Rows missing                                                                 12914.0000          183544
+                               Share missing (%)                                                                     7.0359          183544
+                                            Mean                                                                     0.4444          170630
+                              Standard deviation                                                                     0.2198          170630
+                                         Minimum                                                                     0.0018          170630
+                            First quartile (25%)                                                                     0.2709          170630
+                                          Median                                                                     0.4386          170630
+                            Third quartile (75%)                                                                     0.6071          170630
+                                         Maximum                                                                     1.0000          170630
+                IQR (third minus first quartile)                                                                     0.3362          170630
+Skew (0 = symmetric, positive = long right tail)                                                                     0.1493          170630
+        Lower fence (first quartile - 1.5 x IQR)                                                                    -0.2333          170630
+        Upper fence (third quartile + 1.5 x IQR)                                                                     1.1114          170630
+            Unusual values below the lower fence                                                                     0.0000          170630
+            Unusual values above the upper fence                                                                     0.0000          170630
+
+
+=== q05a_correlation  (output/tables/q05a_correlation.csv)
+            Measure                                                                Variable 1                            Variable 2  Value  Rows behind it
+Pearson correlation Average race_pct over the runner's ranked races in earlier calendar years Finish time in hours (numeric target) 0.3132          170627
+
+
+=== q05b_finish_by_avg_past_tenth  (output/tables/q05b_finish_by_avg_past_tenth.csv)
+Average past placement (tenth)  Rows in group  Rows with Finish time in hours (numeric target)  Median: Finish time in hours (numeric target)  Mean: Finish time in hours (numeric target)  Small group
+                       0.0-0.1           8859                                             8858                                        22.1649                                      23.0115          NaN
+                       0.1-0.2          17778                                            17778                                        24.2386                                      25.3594          NaN
+                       0.2-0.3          22759                                            22759                                        26.3089                                      26.9907          NaN
+                       0.3-0.4          25600                                            25599                                        27.3728                                      28.1026          NaN
+                       0.4-0.5          26688                                            26688                                        28.1378                                      28.9902          NaN
+                       0.5-0.6          24654                                            24654                                        28.6912                                      29.8833          NaN
+                       0.6-0.7          20051                                            20051                                        29.0106                                      30.4928          NaN
+                       0.7-0.8          14064                                            14063                                        29.2411                                      31.1117          NaN
+                       0.8-0.9           7557                                             7557                                        29.4589                                      31.7068          NaN
+                       0.9-1.0           2620                                             2620                                        29.6035                                      32.8180          NaN
+
+
+=== q06a_correlation  (output/tables/q06a_correlation.csv)
+            Measure                                                                   Variable 1                            Variable 2   Value  Rows behind it
+Pearson correlation Number of ultras the runner finished in earlier calendar years, any distance Finish time in hours (numeric target) -0.0525          183540
+
+
+=== q06b_finish_by_prior_ultras  (output/tables/q06b_finish_by_prior_ultras.csv)
+Prior ultras (group)  Rows in group  Rows with Finish time in hours (numeric target)  Median: Finish time in hours (numeric target)  Mean: Finish time in hours (numeric target)  Small group
+                   0          11986                                            11985                                        28.5883                                      31.1020          NaN
+                 1-4          44259                                            44259                                        28.1667                                      29.3706          NaN
+                 5-9          38111                                            38109                                        27.9625                                      28.8321          NaN
+               10-24          51141                                            51141                                        27.6656                                      28.1758          NaN
+               25-49          23962                                            23961                                        27.6178                                      27.7986          NaN
+                 50+          14085                                            14085                                        27.8183                                      27.9261          NaN
+
+
+=== q07_age_by_top_half  (output/tables/q07_age_by_top_half.csv)
+Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)  Rows with an age  Mean: Age in the race year: year minus birth year  Standard deviation  First quartile  Median: Age in the race year: year minus birth year  Third quartile  IQR  Small group
+                                                         1 (top half)             89821                                            41.3097              8.3865            35.0                                                 41.0            47.0 12.0          NaN
+                                                     0 (not top half)             91142                                            44.4273              9.5934            38.0                                                 44.0            51.0 13.0          NaN
+                                      Difference (top half minus not)            180963                                            -3.1175                 NaN             NaN                                                 -3.0             NaN  NaN          NaN
+
+
+=== q07_check1_age_gap_by_prior_ultras  (output/tables/q07_check1_age_gap_by_prior_ultras.csv)
+Prior ultras (group)  Rows, top half  Mean age, top half  Median age, top half  Rows, not top half  Mean age, not top half  Median age, not top half  Gap in mean age (top minus not)  Gap in median age (top minus not)  Small group
+       All finishers           89821               41.31                  41.0               91142                   44.43                      44.0                            -3.12                               -3.0          NaN
+                   0            4256               36.61                  36.0                6542                   38.01                      38.0                            -1.40                               -2.0          NaN
+                 1-4           20174               38.33                  38.0               23142                   40.61                      40.0                            -2.28                               -2.0          NaN
+                 5-9           19081               40.03                  40.0               18771                   43.24                      43.0                            -3.21                               -3.0          NaN
+               10-24           27200               41.97                  42.0               23799                   45.77                      46.0                            -3.79                               -4.0          NaN
+               25-49           12535               44.41                  44.0               11397                   48.99                      49.0                            -4.57                               -5.0          NaN
+                 50+            6575               48.54                  48.0                7491                   53.61                      54.0                            -5.07                               -6.0          NaN
+
+
+=== q07_check2a_age_and_top_half_by_gender  (output/tables/q07_check2a_age_and_top_half_by_gender.csv)
+       Gender   Rows  Mean age  Median age  Rows in the top half  Share in the top half (%)
+All finishers 180963     42.88        43.0                 89821                      49.64
+            M 146558     43.08        43.0                 76534                      52.22
+            F  34405     42.01        42.0                 13287                      38.62
+
+
+=== q07_check2b_age_gap_by_gender  (output/tables/q07_check2b_age_gap_by_gender.csv)
+       Gender  Rows, top half  Mean age, top half  Median age, top half  Rows, not top half  Mean age, not top half  Median age, not top half  Gap in mean age (top minus not)  Gap in median age (top minus not)  Small group
+All finishers           89821               41.31                  41.0               91142                   44.43                      44.0                            -3.12                               -3.0          NaN
+            M           76534               41.47                  41.0               70024                   44.84                      45.0                            -3.37                               -4.0          NaN
+            F           13287               40.36                  40.0               21118                   43.05                      43.0                            -2.69                               -3.0          NaN
+
+
+=== q08_top_half_by_prior_ultras  (output/tables/q08_top_half_by_prior_ultras.csv)
+Prior ultras (group)  Rows (top half known)  Rows in the top half  Share in the top half (%): Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)  Small group
+                   0                  11985                  4649                                                                                           38.7902          NaN
+                 1-4                  44259                 20552                                                                                           46.4358          NaN
+                 5-9                  38109                 19191                                                                                           50.3582          NaN
+               10-24                  51141                 27265                                                                                           53.3134          NaN
+               25-49                  23961                 12550                                                                                           52.3768          NaN
+                 50+                  14085                  6584                                                                                           46.7448          NaN
+
+
+=== q09_finish_by_age_and_prior_ultras  (output/tables/q09_finish_by_age_and_prior_ultras.csv)
+Age (group) Prior ultras (group)  Rows in group  Rows with Finish time in hours (numeric target)  Median: Finish time in hours (numeric target)  Mean: Finish time in hours (numeric target)  Small group
+   under 30                    0           2100                                             2100                                        28.3824                                      29.4796          NaN
+   under 30                  1-4           5150                                             5150                                        27.5335                                      27.9747          NaN
+   under 30                  5-9           2572                                             2572                                        26.6006                                      27.0397          NaN
+   under 30                10-24           1875                                             1875                                        25.7683                                      26.0998          NaN
+   under 30                25-49            500                                              500                                        25.1149                                      25.5012          NaN
+   under 30                  50+             96                                               96                                        26.4126                                      26.4140          NaN
+      30-39                    0           4385                                             4384                                        28.2839                                      29.9957          NaN
+      30-39                  1-4          16834                                            16834                                        27.8638                                      28.7180          NaN
+      30-39                  5-9          13003                                            13003                                        27.4464                                      27.9633          NaN
+      30-39                10-24          14320                                            14320                                        26.7136                                      27.0429          NaN
+      30-39                25-49           4544                                             4543                                        26.2500                                      26.3617          NaN
+      30-39                  50+           1256                                             1256                                        25.6342                                      26.0872          NaN
+      40-49                    0           3311                                             3311                                        28.6222                                      30.9886          NaN
+      40-49                  1-4          15887                                            15887                                        28.2881                                      29.6722          NaN
+      40-49                  5-9          15742                                            15740                                        28.1583                                      29.2040          NaN
+      40-49                10-24          22110                                            22110                                        27.7247                                      28.3001          NaN
+      40-49                25-49           9977                                             9977                                        27.4292                                      27.5740          NaN
+      40-49                  50+           4607                                             4607                                        26.8378                                      26.9096          NaN
+      50-59                    0            896                                              896                                        28.8468                                      32.4411          NaN
+      50-59                  1-4           4905                                             4905                                        28.7281                                      30.8927          NaN
+      50-59                  5-9           5859                                             5859                                        28.6383                                      30.1677          NaN
+      50-59                10-24          11080                                            11080                                        28.4122                                      29.4163          NaN
+      50-59                25-49           7326                                             7326                                        28.1699                                      28.6901          NaN
+      50-59                  50+           5441                                             5441                                        28.1761                                      28.4371          NaN
+        60+                    0            107                                              107                                        28.9889                                      32.2398          NaN
+        60+                  1-4            540                                              540                                        28.9047                                      31.0049          NaN
+        60+                  5-9            678                                              678                                        28.9815                                      30.9841          NaN
+        60+                10-24           1614                                             1614                                        28.9058                                      30.2894          NaN
+        60+                25-49           1586                                             1586                                        28.9568                                      29.9030          NaN
+        60+                  50+           2666                                             2666                                        28.8535                                      29.5587          NaN
+
+
+=== q10_check1_same_events_by_decade  (output/tables/q10_check1_same_events_by_decade.csv)
+Decade  Events in this table  Finishers recorded (rows)  Races  Median finishers per race  Rows with a finish time  Fast end: 10th percentile (h)  Median (h)  Slow end: 90th percentile (h)  Small group
+ 1980s                     8                       4387     59                       56.0                     4387                          19.08       23.67                          29.41          NaN
+ 1990s                    21                      11573    142                       63.5                    11573                          20.51       26.34                          31.27          NaN
+ 2000s                    21                      16175    201                       65.0                    16175                          21.26       27.33                          33.29          NaN
+ 2010s                    21                      26031    197                      114.0                    26031                          21.59       27.87                          33.99          NaN
+ 2020s                    19                       5044     38                      113.5                     5044                          22.28       28.54                          34.57          NaN
+
+
+=== q10_check3_fast_end_and_finishers_by_decade  (output/tables/q10_check3_fast_end_and_finishers_by_decade.csv)
+Decade  Finishers recorded (rows)  Races  Median finishers per race  Rows with a finish time  Fast end: 10th percentile (h)  Median (h)  Slow end: 90th percentile (h)              Small group
+ 1870s                          3      3                        1.0                        3                          19.44       21.64                          23.39 FLAG: fewer than 30 rows
+ 1930s                          6      1                        6.0                        6                          17.14       19.90                          21.94 FLAG: fewer than 30 rows
+ 1950s                          7      3                        3.0                        7                          12.33       13.29                          15.22 FLAG: fewer than 30 rows
+ 1960s                         51      5                        9.0                       51                          13.72       18.40                          23.45                      NaN
+ 1970s                        398     42                        3.5                      398                          14.58       20.98                          27.08                      NaN
+ 1980s                       5291    150                       14.0                     5291                          17.87       23.30                          29.29                      NaN
+ 1990s                      12233    181                       50.0                    12233                          20.34       26.08                          31.29                      NaN
+ 2000s                      23244    501                       27.0                    23244                          21.21       27.24                          33.25                      NaN
+ 2010s                     106235   2147                       22.0                   106231                          21.59       28.20                          37.82                      NaN
+ 2020s                      36076    756                       19.5                    36076                          21.82       28.78                          40.32                      NaN
+
+
+=== q10a_by_decade  (output/tables/q10a_by_decade.csv)
+Decade   Rows  Rows with Finish time in hours (numeric target)  Median: Finish time in hours (numeric target)  Rows with Age in the race year: year minus birth year  Median: Age in the race year: year minus birth year              Small group
+ 1870s      3                                                3                                        21.6375                                                      3                                                 29.0 FLAG: fewer than 30 rows
+ 1930s      6                                                6                                        19.9000                                                      3                                                 47.0 FLAG: fewer than 30 rows
+ 1950s      7                                                7                                        13.2939                                                      6                                                 38.0 FLAG: fewer than 30 rows
+ 1960s     51                                               51                                        18.3986                                                     39                                                 37.0                      NaN
+ 1970s    398                                              398                                        20.9799                                                    358                                                 35.0                      NaN
+ 1980s   5291                                             5291                                        23.2978                                                   5129                                                 39.0                      NaN
+ 1990s  12233                                            12233                                        26.0808                                                  12122                                                 43.0                      NaN
+ 2000s  23244                                            23244                                        27.2368                                                  23118                                                 44.0                      NaN
+ 2010s 106235                                           106231                                        28.2031                                                 104458                                                 42.0                      NaN
+ 2020s  36076                                            36076                                        28.7818                                                  35731                                                 43.0                      NaN
+
+
+=== q10b_by_race_country  (output/tables/q10b_by_race_country.csv)
+Race country (from the event name)  Rows in group  Rows with Finish time in hours (numeric target)  Median: Finish time in hours (numeric target)  Mean: Finish time in hours (numeric target)              Small group  Share of all rows (%)
+                               USA         123449                                           123446                                        27.7104                                      27.4834                      NaN                67.2585
+                               GBR          10987                                            10987                                        25.9508                                      26.5964                      NaN                 5.9860
+                               FRA           8908                                             8908                                        43.5503                                      44.1210                      NaN                 4.8533
+                               RSA           5743                                             5743                                        22.4842                                      22.7608                      NaN                 3.1290
+                               JPN           4495                                             4495                                        32.1625                                      32.8013                      NaN                 2.4490
+                               GER           3870                                             3870                                        24.3779                                      24.7632                      NaN                 2.1085
+                               CAN           3148                                             3148                                        27.7219                                      28.0828                      NaN                 1.7151
+                               AUS           2390                                             2390                                        27.9807                                      28.2453                      NaN                 1.3021
+                               SWE           2069                                             2068                                        24.5700                                      24.8350                      NaN                 1.1273
+                               CHN           1733                                             1733                                        39.8236                                      39.4163                      NaN                 0.9442
+                               ARG           1686                                             1686                                        49.5669                                      49.4912                      NaN                 0.9186
+                               ESP           1594                                             1594                                        36.6489                                      35.8793                      NaN                 0.8685
+                               PHI           1539                                             1539                                        31.4183                                      32.3501                      NaN                 0.8385
+                               GRE           1319                                             1319                                        34.2903                                      33.7093                      NaN                 0.7186
+                               NZL           1190                                             1190                                        29.7874                                      29.8048                      NaN                 0.6483
+                               BEL            877                                              877                                        27.3000                                      27.2990                      NaN                 0.4778
+                               DEN            843                                              843                                        21.9597                                      22.0391                      NaN                 0.4593
+                               POL            738                                              738                                        25.9833                                      26.9134                      NaN                 0.4021
+                               HKG            612                                              612                                        36.8000                                      36.0901                      NaN                 0.3334
+                               ITA            572                                              572                                        32.6485                                      33.5130                      NaN                 0.3116
+                               NED            447                                              447                                        22.2258                                      22.0930                      NaN                 0.2435
+                               NOR            433                                              433                                        27.7606                                      28.4600                      NaN                 0.2359
+                               KOR            374                                              374                                        25.4250                                      24.9749                      NaN                 0.2038
+                               IRL            368                                              368                                        23.1525                                      23.4879                      NaN                 0.2005
+                               FIN            362                                              362                                        28.8624                                      28.2006                      NaN                 0.1972
+                               THA            343                                              343                                        40.8997                                      38.7593                      NaN                 0.1869
+                               HUN            332                                              332                                        20.7308                                      22.1455                      NaN                 0.1809
+                               TPE            280                                              280                                        21.6961                                      22.6859                      NaN                 0.1526
+                               CRO            279                                              279                                        33.8392                                      34.3311                      NaN                 0.1520
+                               IND            258                                              258                                        31.1083                                      31.9914                      NaN                 0.1406
+                               MAS            234                                              234                                        37.5419                                      38.3987                      NaN                 0.1275
+                               CHI            225                                              225                                        32.2072                                      32.1736                      NaN                 0.1226
+                               RUS            211                                              211                                        23.5836                                      23.8435                      NaN                 0.1150
+                               LUX            202                                              202                                        33.1500                                      32.4824                      NaN                 0.1101
+                               SUI            197                                              197                                        34.9647                                      34.1119                      NaN                 0.1073
+                               SGP            157                                              157                                        29.6403                                      28.7778                      NaN                 0.0855
+                               MEX            128                                              128                                        30.0250                                      29.8897                      NaN                 0.0697
+                               SLO            125                                              125                                        33.2953                                      33.1869                      NaN                 0.0681
+                               BUL            116                                              116                                        43.9093                                      42.6373                      NaN                 0.0632
+                               POR            116                                              116                                        36.2035                                      35.2286                      NaN                 0.0632
+                               CZE            103                                              103                                        21.9589                                      21.8707                      NaN                 0.0561
+                               COL             97                                               97                                        40.9144                                      40.9498                      NaN                 0.0528
+                               VIE             95                                               95                                        41.1533                                      39.5964                      NaN                 0.0518
+                               TUR             91                                               91                                        26.7014                                      26.3683                      NaN                 0.0496
+                               AUT             61                                               61                                        40.9378                                      39.5946                      NaN                 0.0332
+                               BRA             56                                               56                                        27.7275                                      29.0626                      NaN                 0.0305
+                               ISR             22                                               22                                        21.9135                                      22.6142 FLAG: fewer than 30 rows                 0.0120
+                               PER             15                                               15                                        22.9144                                      23.6513 FLAG: fewer than 30 rows                 0.0082
+                               ROU             15                                               15                                        28.6508                                      28.5062 FLAG: fewer than 30 rows                 0.0082
+                               SRB             11                                               11                                        39.1864                                      35.6386 FLAG: fewer than 30 rows                 0.0060
+                               CRC              8                                                8                                        26.2286                                      25.6122 FLAG: fewer than 30 rows                 0.0044
+                               GUA              7                                                7                                        34.1114                                      32.0107 FLAG: fewer than 30 rows                 0.0038
+                               INA              7                                                7                                        47.2369                                      39.3655 FLAG: fewer than 30 rows                 0.0038
+                               ISL              7                                                7                                        26.1297                                      26.5993 FLAG: fewer than 30 rows                 0.0038
+
+
+=== q11a_missing_vs_not  (output/tables/q11a_missing_vs_not.csv)
+                                                                 Variable       Group   Rows  Rows with Finish time in hours (numeric target)  Median: Finish time in hours (numeric target)  Mean: Finish time in hours (numeric target)  Rows (top half known)  Share in the top half (%)  Small group
+Average race_pct over the runner's ranked races in earlier calendar years     missing  12914                                            12913                                        28.4953                                      30.8586                  12913                    38.8833          NaN
+Average race_pct over the runner's ranked races in earlier calendar years not missing 170630                                           170627                                        27.8631                                      28.5612                 170627                    50.2675          NaN
+                              Age in the race year: year minus birth year     missing   2577                                             2577                                        30.2611                                      35.2113                   2577                    37.6407          NaN
+                              Age in the race year: year minus birth year not missing 180967                                           180963                                        27.8831                                      28.6305                 180963                    49.6350          NaN
+
+
+=== q11b_unusual_values  (output/tables/q11b_unusual_values.csv)
+                                                                    Variable  Lower fence  Upper fence  Rows outside
+                                       Finish time in hours (numeric target)      12.4536      42.7217          9360
+                                 Age in the race year: year minus birth year      16.5000      68.5000           736
+Number of ultras the runner finished in earlier calendar years, any distance     -24.0000      48.0000         14546
+   Average race_pct over the runner's ranked races in earlier calendar years      -0.2333       1.1114             0
+                                                             Any of the four          NaN          NaN         23895
+
+
+=== q11c_questions_5_to_8_without_unusual  (output/tables/q11c_questions_5_to_8_without_unusual.csv)
+             Rows used                                                                                                                                 Measure   Value  Rows behind it  Small group
+              All rows    Q5 correlation: Average race_pct over the runner's ranked races in earlier calendar years with Finish time in hours (numeric target)  0.3132          170627          NaN
+              All rows Q6 correlation: Number of ultras the runner finished in earlier calendar years, any distance with Finish time in hours (numeric target) -0.0525          183540          NaN
+              All rows                                                                                                 Q7 mean age, top half minus not (years) -3.1175          180963          NaN
+              All rows                                                                                            Q8 share in the top half (%), prior ultras 0 38.7902           11985          NaN
+              All rows                                                                                          Q8 share in the top half (%), prior ultras 1-4 46.4358           44259          NaN
+              All rows                                                                                          Q8 share in the top half (%), prior ultras 5-9 50.3582           38109          NaN
+              All rows                                                                                        Q8 share in the top half (%), prior ultras 10-24 53.3134           51141          NaN
+              All rows                                                                                        Q8 share in the top half (%), prior ultras 25-49 52.3768           23961          NaN
+              All rows                                                                                          Q8 share in the top half (%), prior ultras 50+ 46.7448           14085          NaN
+Without unusual values    Q5 correlation: Average race_pct over the runner's ranked races in earlier calendar years with Finish time in hours (numeric target)  0.3192          148178          NaN
+Without unusual values Q6 correlation: Number of ultras the runner finished in earlier calendar years, any distance with Finish time in hours (numeric target) -0.0396          159645          NaN
+Without unusual values                                                                                                 Q7 mean age, top half minus not (years) -2.7714          157706          NaN
+Without unusual values                                                                                            Q8 share in the top half (%), prior ultras 0 40.7747           10585          NaN
+Without unusual values                                                                                          Q8 share in the top half (%), prior ultras 1-4 48.1169           41208          NaN
+Without unusual values                                                                                          Q8 share in the top half (%), prior ultras 5-9 52.0956           36051          NaN
+Without unusual values                                                                                        Q8 share in the top half (%), prior ultras 10-24 54.7510           49084          NaN
+Without unusual values                                                                                        Q8 share in the top half (%), prior ultras 25-49 53.7395           22717          NaN
+
+
+=== q11d_question_9_without_unusual  (output/tables/q11d_question_9_without_unusual.csv)
+Age (group) Prior ultras (group)  Rows in group  Rows with Finish time in hours (numeric target)  Median: Finish time in hours (numeric target)  Mean: Finish time in hours (numeric target)  Small group
+   under 30                    0           1938                                             1938                                        27.9760                                      27.5926          NaN
+   under 30                  1-4           4941                                             4941                                        27.3222                                      27.1555          NaN
+   under 30                  5-9           2504                                             2504                                        26.3340                                      26.5212          NaN
+   under 30                10-24           1839                                             1839                                        25.6667                                      25.7649          NaN
+   under 30                25-49            492                                              492                                        25.0535                                      25.2594          NaN
+      30-39                    0           3995                                             3994                                        27.7674                                      27.6040          NaN
+      30-39                  1-4          15923                                            15923                                        27.5325                                      27.4788          NaN
+      30-39                  5-9          12514                                            12514                                        27.2158                                      27.1912          NaN
+      30-39                10-24          13991                                            13991                                        26.5511                                      26.5666          NaN
+      30-39                25-49           4398                                             4397                                        26.0708                                      25.9950          NaN
+      40-49                    0           2969                                             2969                                        28.1769                                      28.1359          NaN
+      40-49                  1-4          14706                                            14706                                        27.8506                                      27.9789          NaN
+      40-49                  5-9          14792                                            14790                                        27.8017                                      27.9745          NaN
+      40-49                10-24          21251                                            21251                                        27.4856                                      27.5267          NaN
+      40-49                25-49           9544                                             9544                                        27.2581                                      27.0830          NaN
+      50-59                    0            768                                              768                                        28.2751                                      28.2295          NaN
+      50-59                  1-4           4443                                             4443                                        28.2981                                      28.6272          NaN
+      50-59                  5-9           5418                                             5418                                        28.3000                                      28.5697          NaN
+      50-59                10-24          10468                                            10468                                        28.1571                                      28.2828          NaN
+      50-59                25-49           6907                                             6907                                        27.9494                                      27.9841          NaN
+        60+                    0             92                                               92                                        28.4564                                      28.5180          NaN
+        60+                  1-4            470                                              470                                        28.6733                                      28.9740          NaN
+        60+                  5-9            599                                              599                                        28.7569                                      29.4725          NaN
+        60+                10-24           1398                                             1398                                        28.6668                                      28.9986          NaN
+        60+                25-49           1350                                             1350                                        28.6925                                      28.9980          NaN
+
+
+=== q12a_correlation_matrix  (output/tables/q12a_correlation_matrix.csv)
+                                                         Pearson correlation  Finish time in hours (numeric target)  Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)  Age in the race year: year minus birth year  Number of ultras the runner finished in earlier calendar years, any distance  Average race_pct over the runner's ranked races in earlier calendar years
+                                       Finish time in hours (numeric target)                                 1.0000                                                                -0.4180                                       0.0991                                                                       -0.0525                                                                     0.3132
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)                                -0.4180                                                                 1.0000                                      -0.1704                                                                       -0.0019                                                                    -0.5147
+                                 Age in the race year: year minus birth year                                 0.0991                                                                -0.1704                                       1.0000                                                                        0.3171                                                                     0.2083
+Number of ultras the runner finished in earlier calendar years, any distance                                -0.0525                                                                -0.0019                                       0.3171                                                                        1.0000                                                                    -0.0099
+   Average race_pct over the runner's ranked races in earlier calendar years                                 0.3132                                                                -0.5147                                       0.2083                                                                       -0.0099                                                                     1.0000
+
+
+=== q12b_correlation_counts  (output/tables/q12b_correlation_counts.csv)
+                                                Rows behind each correlation  Finish time in hours (numeric target)  Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)  Age in the race year: year minus birth year  Number of ultras the runner finished in earlier calendar years, any distance  Average race_pct over the runner's ranked races in earlier calendar years
+                                       Finish time in hours (numeric target)                                 183540                                                                 183540                                       180963                                                                        183540                                                                     170627
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)                                 183540                                                                 183540                                       180963                                                                        183540                                                                     170627
+                                 Age in the race year: year minus birth year                                 180963                                                                 180963                                       180967                                                                        180967                                                                     169265
+Number of ultras the runner finished in earlier calendar years, any distance                                 183540                                                                 183540                                       180967                                                                        183544                                                                     170630
+   Average race_pct over the runner's ranked races in earlier calendar years                                 170627                                                                 170627                                       169265                                                                        170630                                                                     170630

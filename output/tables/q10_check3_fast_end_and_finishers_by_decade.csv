@@ -1,0 +1,11 @@
+Decade,Finishers recorded (rows),Races,Median finishers per race,Rows with a finish time,Fast end: 10th percentile (h),Median (h),Slow end: 90th percentile (h),Small group
+1870s,3,3,1.0,3,19.44,21.64,23.39,FLAG: fewer than 30 rows
+1930s,6,1,6.0,6,17.14,19.9,21.94,FLAG: fewer than 30 rows
+1950s,7,3,3.0,7,12.33,13.29,15.22,FLAG: fewer than 30 rows
+1960s,51,5,9.0,51,13.72,18.4,23.45,
+1970s,398,42,3.5,398,14.58,20.98,27.08,
+1980s,5291,150,14.0,5291,17.87,23.3,29.29,
+1990s,12233,181,50.0,12233,20.34,26.08,31.29,
+2000s,23244,501,27.0,23244,21.21,27.24,33.25,
+2010s,106235,2147,22.0,106231,21.59,28.2,37.82,
+2020s,36076,756,19.5,36076,21.82,28.78,40.32,

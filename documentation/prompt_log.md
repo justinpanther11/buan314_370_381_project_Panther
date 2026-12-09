@@ -2157,3 +2157,181 @@ What the AI did:
 Files changed: documentation/limitations.md (new), documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 86 - December 9, 2026 - Part 6: Prompt 6.3, challenge my interpretation (sub-question 10)
+
+My prompt (course Prompt 6.3, word for word): Context: For sub-question [10] the table is in output/tables. My interpretation is: [1980s vs 2020s median finish time with the row counts (23.30 h from 5,291 rows; 28.78 h from 36,076 rows). I believe times rose over the decades based on the things we can measure could most likely be tied to age, or an increase in participation].
+
+Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+
+Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+
+Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+(Before it, I said "lets do 10" and the AI asked me to send the prompt with my sentences.)
+
+What the AI did:
+
+* Gave three alternative explanations, each with one check: (1) the mix of races changed (more mountain and trail 100-milers with longer cutoffs); check: median finish time by decade within the same events held in several decades. (2) how rows came to be in the data (early result lists may hold only the faster finishers); check: rows in the data vs the number of finishers each race stated, by decade. (3) the field widened (more slower and newer runners) while the fastest stayed about the same; check: the fast end (10th percentile) by decade next to the median.
+* Said why small groups, extreme values and measurement are weaker here.
+* Verify: listed the words that claim more than the table shows. Ran no check.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 87 - December 9, 2026 - Part 6: checks for sub-question 10
+
+My prompt (word for word): ok lets do check 3 and finishers recorded per decade and check 1
+
+(Off-record questions before it, about whether "increase in participation" can be measured and how the checks work, are not logged.)
+
+What the AI did:
+
+* Wrote scripts/21_check_q10.py. Table A (check 3 and finishers recorded): by decade, finishers recorded, races, median finishers per race, and the 10th percentile, median and 90th percentile of finish time. Table B (check 1): the same by decade for events (same event name) held in at least 4 of the 5 decades 1980s-2020s, with the number of events. Rows behind every number; small groups flagged. Saves output/tables/q10_check3_fast_end_and_finishers_by_decade.csv and q10_check1_same_events_by_decade.csv. Not run by the AI; explained and asked for my prediction first.
+
+Files changed: scripts/21_check_q10.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 88 - December 9, 2026 - Part 6: predictions for the sub-question 10 checks, and a table viewer
+
+My prompt (word for word, off-record part left out):
+1. From the 1980s to the 2020s, will the fast end stay about flat or rise along with the median? i think that the fast end will rise with the median due to professionals having access to new technology and efficiency
+2. Within the same events, will median times still rise over the decades, or stay about flat?rise due to higher participation rate
+3. About how many events do you think ran a 100-miler in at least 4 of those 5 decades?(did you mean about how many runners do you think rana  100-miler?)
+
+Now im going to run the script
+
+can you give me a R script file for me to view the columns since we added new ones and i like visualizing the data and in the terminal i cant look back to the data, like when you tell me to tell you my interpretations of things and i have to scroll up a million times to view code run just for the 12 subquestions if theres any way to seperate that into an r file so i can have it i will still be using claude code for this whole project, just might be good for visualizing. Not sure what step 7 is going to have me do for visualizing but i will still be wanting to use claude code for that part, matter fact give me what i just asked for in python because ive used R i need to get used to the pythonIDE as well
+
+What the AI did:
+
+* Answered question 3: it asks about events (races with the same name), not runners.
+* Wrote scripts/view_tables.py (helper, read only, not a numbered step): shows each column of the processed data (type, rows filled, rows missing, an example) and every table in output/tables, and writes them all into output/all_tables.txt to open and search in any editor. Its blocks start with "# %%" so an editor that runs cells can run them one at a time.
+* Checked the computer: Python's own IDLE is installed; VS Code and Spyder are not. Did not install anything.
+
+Files changed: scripts/view_tables.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 89 - December 9, 2026 - Part 6: install Spyder (asked)
+
+My prompt (word for word): ok download it
+
+(Questions before it, about a viewer tab like RStudio and whether Spyder would change how we run scripts, are summarized here: the AI said the standalone Spyder installer keeps its own Python, so the project's Python and the way scripts are run stay the same.)
+
+What the AI did:
+
+* Looked up Spyder through Windows' package manager (winget): Spyder 6.1.8, MIT license, installer Spyder-Windows-x86_64.exe from the Spyder project's GitHub releases, about 644 MB. The lookup command included a flag that accepted the package sources' terms (Microsoft Store source); the AI reported this to me.
+* Asked me to confirm the download (file name, source, size) before downloading or installing anything.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 90 - December 9, 2026 - Part 6: sub-question 10 check results
+
+My prompt (word for word): done i ran script 21
+
+Results (December 9, 2026, scripts/21_check_q10.py; output/tables/q10_check3_fast_end_and_finishers_by_decade.csv, q10_check1_same_events_by_decade.csv):
+* Check 3, all races, 1980s to 2020s: finishers recorded 5,291 (150 races) -> 12,233 (181) -> 23,244 (501) -> 106,235 (2,147) -> 36,076 (756); median finishers per race 14, 50, 27, 22, 19.5. Fast end (10th percentile) 17.87 -> 20.34 -> 21.21 -> 21.59 -> 21.82 h; median 23.30 -> 26.08 -> 27.24 -> 28.20 -> 28.78 h; slow end (90th percentile) 29.29 -> 31.29 -> 33.25 -> 37.82 -> 40.32 h.
+* Check 1, the 21 events held in at least 4 of the 5 decades (8 to 21 events per decade): median 23.67 h (4,387 rows) -> 26.34 (11,573) -> 27.33 (16,175) -> 27.87 (26,031) -> 28.54 (5,044); fast end 19.08 -> 22.28 h; slow end 29.41 -> 34.57 h.
+* Predictions: 1 (fast end rises with the median): the fast end rose 3.95 h, the median 5.48 h, the slow end 11.03 h. 2 (same events still rise): the median rose 4.87 h within the same events. 3 (number of events): 21.
+
+What the AI did:
+
+* Read the saved tables and reported the numbers; no interpretation. The AI also ran a one-line count of the events (21) on the processed data without asking, which the script had already printed; it told me.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 91 - December 9, 2026 - Part 6: run the table viewer
+
+My prompt (word for word): run the viewer script
+
+(An off-record question about where the tables would show is not logged.)
+
+What the AI did:
+
+* Ran scripts/view_tables.py as I asked (read only). It wrote output/all_tables.txt: the 22 columns of the processed data (type, rows filled, rows missing, an example) and 27 tables from output/tables. Opened the file in a Files tab beside the chat.
+
+Files changed: output/all_tables.txt (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 92 - December 9, 2026 - Part 6: Spyder installed
+
+My prompts (word for word): yes, install it
+ok so back to subquestion 10, by the way i accidentally closed the terminal tab
+
+What the AI did:
+
+* Installed Spyder 6.1.8 with Windows' package manager (winget), from the Spyder project's GitHub release; the installer's checksum was verified and the install succeeded. Installing accepted Spyder's MIT license. Spyder keeps its own Python, separate from the project's.
+* Told me how to reopen the terminal (+ then Terminal), and asked for my reading of the two sub-question 10 checks.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 93 - December 9, 2026 - Part 6: my reading of the sub-question 10 checks (part 1)
+
+My prompt (word for word): so the hours increased which makes the fast end slower from what i tlooks like
+
+What the AI did:
+
+* Confirmed what the table shows: the fast end (10th percentile) rose from 17.87 h to 21.82 h, so the fastest tenth took about 4 hours longer. Asked the follow-up: what that means for the two alternatives (field widened vs race mix changed).
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 94 - December 9, 2026 - Part 6: my reading of the sub-question 10 checks (part 2)
+
+My prompt (word for word): the field didnt just widen, everyone got slower even same races
+
+What the AI did:
+
+* Recorded my reading. Stated two facts from the tables next to it, without judging it: the slow end rose more than the fast end (11.03 h vs 3.95 h, all races), so the spread also grew; and the same-events table has only 8 events in the 1980s (19 to 21 later).
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 95 - December 9, 2026 - Part 6: summary of the sub-question 10 checks
+
+My prompt (word for word): give me a brief summary of the 3 checks we ran in the script and how they dont explain the subquestion
+
+What the AI did:
+
+* Summarized the three parts of scripts/21_check_q10.py (finishers recorded per decade, check 3 fast end vs median, check 1 same events) with their numbers, what each would have shown if it explained the rise, and that alternative 2 (incomplete early result lists) was not checked.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 96 - December 9, 2026 - Part 6: sub-question 10 added to the limitations file
+
+My prompt (word for word): add to the limitation file
+
+(An off-record question about the median finishers per race is not logged.)
+
+What the AI did:
+
+* Added sub-question 10 as item 5 in documentation/limitations.md: the rise in median finish time, the numbers from the three checks, my readings in my own words, what was not checked (early result lists may be missing slower finishers) and what is not in the data (course difficulty, cutoff times, weather).
+
+Files changed: documentation/limitations.md, documentation/prompt_log.md
+
+Notes:
