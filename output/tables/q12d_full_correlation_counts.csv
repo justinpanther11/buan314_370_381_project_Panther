@@ -1,0 +1,14 @@
+Rows behind each correlation,Finish time in hours (numeric target),"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Place in the race as a share of finishers by finish time (small = faster),Age in the race year: year minus birth year,the athlete's birth year,"1 = female (F), 0 = male (M)","Number of ultras the runner finished in earlier calendar years, any distance",Number of 100-mile races the runner finished in earlier calendar years,Average race_pct over the runner's ranked races in earlier calendar years,the year of the race,Number of rows (finishers) in the race in the full data,the number of finishers the race stated,Race distance in miles
+Finish time in hours (numeric target),183540,183540,183540,180963,180963,183540,183540,183540,170627,183540,183540,183540,183540
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",183540,183540,183540,180963,180963,183540,183540,183540,170627,183540,183540,183540,183540
+Place in the race as a share of finishers by finish time (small = faster),183540,183540,183540,180963,180963,183540,183540,183540,170627,183540,183540,183540,183540
+Age in the race year: year minus birth year,180963,180963,180963,180967,180967,180967,180967,180967,169265,180967,180967,180967,180967
+the athlete's birth year,180963,180963,180963,180967,180967,180967,180967,180967,169265,180967,180967,180967,180967
+"1 = female (F), 0 = male (M)",183540,183540,183540,180967,180967,183544,183544,183544,170630,183544,183544,183544,183544
+"Number of ultras the runner finished in earlier calendar years, any distance",183540,183540,183540,180967,180967,183544,183544,183544,170630,183544,183544,183544,183544
+Number of 100-mile races the runner finished in earlier calendar years,183540,183540,183540,180967,180967,183544,183544,183544,170630,183544,183544,183544,183544
+Average race_pct over the runner's ranked races in earlier calendar years,170627,170627,170627,169265,169265,170630,170630,170630,170630,170630,170630,170630,170630
+the year of the race,183540,183540,183540,180967,180967,183544,183544,183544,170630,183544,183544,183544,183544
+Number of rows (finishers) in the race in the full data,183540,183540,183540,180967,180967,183544,183544,183544,170630,183544,183544,183544,183544
+the number of finishers the race stated,183540,183540,183540,180967,180967,183544,183544,183544,170630,183544,183544,183544,183544
+Race distance in miles,183540,183540,183540,180967,180967,183544,183544,183544,170630,183544,183544,183544,183544

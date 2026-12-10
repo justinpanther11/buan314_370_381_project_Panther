@@ -1,0 +1,18 @@
+Variable 1,Variable 2,Correlation,Rows behind it,One is built from the other
+Number of rows (finishers) in the race in the full data,the number of finishers the race stated,1.0,183544,yes
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Place in the race as a share of finishers by finish time (small = faster),-0.8656,183540,yes
+Age in the race year: year minus birth year,the athlete's birth year,-0.7062,180967,yes
+"Number of ultras the runner finished in earlier calendar years, any distance",Number of 100-mile races the runner finished in earlier calendar years,0.6953,183544,yes
+the athlete's birth year,the year of the race,0.6762,180967,yes
+Place in the race as a share of finishers by finish time (small = faster),Average race_pct over the runner's ranked races in earlier calendar years,0.6117,170627,
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Average race_pct over the runner's ranked races in earlier calendar years,-0.5147,170627,
+Finish time in hours (numeric target),Place in the race as a share of finishers by finish time (small = faster),0.4923,183540,
+Finish time in hours (numeric target),Number of rows (finishers) in the race in the full data,0.4523,183540,
+Finish time in hours (numeric target),the number of finishers the race stated,0.4523,183540,
+Finish time in hours (numeric target),"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",-0.418,183540,
+Age in the race year: year minus birth year,"Number of ultras the runner finished in earlier calendar years, any distance",0.3171,180967,
+Finish time in hours (numeric target),Average race_pct over the runner's ranked races in earlier calendar years,0.3132,170627,
+Age in the race year: year minus birth year,Number of 100-mile races the runner finished in earlier calendar years,0.2904,180967,
+the athlete's birth year,Number of 100-mile races the runner finished in earlier calendar years,-0.2096,180967,
+Age in the race year: year minus birth year,Average race_pct over the runner's ranked races in earlier calendar years,0.2083,169265,
+Place in the race as a share of finishers by finish time (small = faster),Age in the race year: year minus birth year,0.2034,180963,

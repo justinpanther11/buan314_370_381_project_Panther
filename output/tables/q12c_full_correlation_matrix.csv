@@ -1,0 +1,14 @@
+Pearson correlation,Finish time in hours (numeric target),"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Place in the race as a share of finishers by finish time (small = faster),Age in the race year: year minus birth year,the athlete's birth year,"1 = female (F), 0 = male (M)","Number of ultras the runner finished in earlier calendar years, any distance",Number of 100-mile races the runner finished in earlier calendar years,Average race_pct over the runner's ranked races in earlier calendar years,the year of the race,Number of rows (finishers) in the race in the full data,the number of finishers the race stated,Race distance in miles
+Finish time in hours (numeric target),1.0,-0.418,0.4923,0.0991,0.0523,0.0147,-0.0525,-0.044,0.3132,0.1726,0.4523,0.4523,-0.1232
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",-0.418,1.0,-0.8656,-0.1704,0.1251,-0.1062,-0.0019,-0.0018,-0.5147,0.0009,0.0053,0.0053,0.0003
+Place in the race as a share of finishers by finish time (small = faster),0.4923,-0.8656,1.0,0.2034,-0.1501,0.1255,-0.0001,0.0035,0.6117,-0.0021,-0.0171,-0.0171,-0.0003
+Age in the race year: year minus birth year,0.0991,-0.1704,0.2034,1.0,-0.7062,-0.0459,0.3171,0.2904,0.2083,0.0441,-0.0048,-0.0048,0.0009
+the athlete's birth year,0.0523,0.1251,-0.1501,-0.7062,1.0,0.0806,-0.1778,-0.2096,-0.1677,0.6762,0.0706,0.0706,-0.0444
+"1 = female (F), 0 = male (M)",0.0147,-0.1062,0.1255,-0.0459,0.0806,1.0,-0.0026,-0.0135,0.1968,0.0671,-0.0395,-0.0395,0.0182
+"Number of ultras the runner finished in earlier calendar years, any distance",-0.0525,-0.0019,-0.0001,0.3171,-0.1778,-0.0026,1.0,0.6953,-0.0099,0.0803,-0.0627,-0.0627,0.028
+Number of 100-mile races the runner finished in earlier calendar years,-0.044,-0.0018,0.0035,0.2904,-0.2096,-0.0135,0.6953,1.0,0.0061,0.0076,-0.0831,-0.0831,0.0388
+Average race_pct over the runner's ranked races in earlier calendar years,0.3132,-0.5147,0.6117,0.2083,-0.1677,0.1968,-0.0099,0.0061,1.0,-0.0194,-0.0254,-0.0254,0.005
+the year of the race,0.1726,0.0009,-0.0021,0.0441,0.6762,0.0671,0.0803,0.0076,-0.0194,1.0,0.0898,0.0898,-0.0629
+Number of rows (finishers) in the race in the full data,0.4523,0.0053,-0.0171,-0.0048,0.0706,-0.0395,-0.0627,-0.0831,-0.0254,0.0898,1.0,1.0,-0.0299
+the number of finishers the race stated,0.4523,0.0053,-0.0171,-0.0048,0.0706,-0.0395,-0.0627,-0.0831,-0.0254,0.0898,1.0,1.0,-0.0299
+Race distance in miles,-0.1232,0.0003,-0.0003,0.0009,-0.0444,0.0182,0.028,0.0388,0.005,-0.0629,-0.0299,-0.0299,1.0

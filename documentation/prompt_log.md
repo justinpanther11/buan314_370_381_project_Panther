@@ -2335,3 +2335,74 @@ What the AI did:
 Files changed: documentation/limitations.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 97 - December 9, 2026 - Part 6: done with Prompt 6.3
+
+My prompts (word for word): lets do subquestion 8 next
+nevermind done with subquestions
+
+What the AI did:
+
+* Committed and pushed the sub-question 10 work (commit 8507e6c) after listing files over 50 MB. Stopped Prompt 6.3 at sub-questions 7 and 10, as I decided; sub-questions 8, 6 and 11 were not challenged. Waiting for my next course prompt.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 98 - December 9, 2026 - Part 6: Prompt 6.4, the correlation matrix
+
+My prompt (course Prompt 6.4, word for word): Context: The processed data and codebook are complete. My numeric target is [finish_hours]. My yes-or-no target is [top_half], coded 1 for [top half] and 0 otherwise.
+
+Ask: Add to the exploration script the correlation matrix of every numeric variable in the processed data, including my yes-or-no target and any other two-category variable coded 0 and 1. Save it in output/tables. Draw it as a heat map with the value printed in each cell and save that in output/figures. Then list the pairs with a correlation of 0.2 or more in absolute value, strongest first.
+
+Constraints: Use the codebook labels on the heat map and a color scale centered on zero, so positive and negative are told apart. Record in the codebook how each 0 and 1 variable is coded. State the number of rows used. No causal wording.
+
+Verify: Compare this matrix with the one from Prompt 2.3. List any correlation that changed by more than 0.05 after cleaning, and the cleaning step responsible.
+
+(Off-record questions before it, about what to put in the blanks, are not logged.)
+
+What the AI did:
+
+* Added a Prompt 6.4 section to scripts/18_explore.py: the Pearson correlation matrix of the 13 numeric variables (finish_hours, top_half, race_pct, age, birth_year, female, prior_ultras, prior_100s, avg_past_pct, year, race_size, n_finishers_stated, distance_mi; athlete_id left out as an identifier), each pair on the rows where both values are present. Saves q12c (matrix), q12d (rows behind each pair), q12e (pairs at 0.2 or more, strongest first, marking pairs where one variable is built from the other) and output/figures/q12_correlation_heatmap.png (codebook labels, value in each cell, blue-white-red scale centered on 0). Prints the range of rows used and the rows with all 13 values.
+* Codebook: top_half (0 = not in top half, 1 = top half) and female (0 = male (M), 1 = female (F)) already record their coding in the codebook; no change needed.
+* For Verify, wrote scripts/22_compare_with_screen.py: rebuilds the last Prompt 2.3 screen (script 06 rules, raw file, 100-mile rows) for every pair of the 10 variables both have, compares with the processed file, and lists every change over 0.05. Saves output/tables/q12f_change_since_screen.csv. The cleaning step responsible is to be named after the run.
+* Tested script 18 on the made-up 400-row file in the scratch folder (tables and heat map drawn). Neither script was run on the real data by the AI.
+
+Files changed: scripts/18_explore.py, scripts/22_compare_with_screen.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 99 - December 9, 2026 - Part 6: predictions for the correlation matrix
+
+My predictions (word for word):
+1. Which variable do you expect to be most strongly related to finish_hours? And to top_half? avg past placement
+2. Not counting the "built from each other" pairs, how many pairs do you think will reach 0.2 or more? 3
+3. Will any correlation change by more than 0.05 after cleaning? If so, which variable do you suspect?yes and age
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 100 - December 9, 2026 - Part 6: correlation matrix results
+
+My prompt (word for word): done
+
+Results (December 9, 2026, scripts/18_explore.py and scripts/22_compare_with_screen.py):
+* Rows used: pairwise, 169,265 to 183,544 rows per pair; 169,262 rows have all 13 values.
+* Pairs at 0.2 or more: 17, of which 5 are built from each other (race_size with n_finishers_stated 1.00; top_half with race_pct -0.87; age with birth_year -0.71; prior_ultras with prior_100s 0.70; birth_year with year 0.68). The other 12, strongest first: race_pct with avg_past_pct 0.61 (170,627 rows); top_half with avg_past_pct -0.51 (170,627); finish_hours with race_pct 0.49 (183,540); finish_hours with race_size 0.45 and with n_finishers_stated 0.45 (183,540); finish_hours with top_half -0.42 (183,540); age with prior_ultras 0.32 (180,967); finish_hours with avg_past_pct 0.31 (170,627); age with prior_100s 0.29 (180,967); birth_year with prior_100s -0.21 (180,967); age with avg_past_pct 0.21 (169,265); race_pct with age 0.20 (180,963).
+* Strongest with finish_hours, other than the targets and race_pct: race_size 0.45; then avg_past_pct 0.31. Strongest with top_half, other than race_pct and finish_hours: avg_past_pct -0.51; then age -0.17.
+* Verify: 45 pairs compared with the Prompt 2.3 screen (190,858 rows before, 183,544 after). Changed by more than 0.05: none. Largest change: age with prior_ultras, 0.3434 to 0.3171 (-0.026).
+* Predictions: 1 (avg past placement strongest for both): top_half yes (-0.51); finish_hours: race_size 0.45 is stronger than avg_past_pct 0.31. 2 (3 pairs): 12. 3 (yes, age): no change over 0.05; the largest change involves age (-0.026).
+
+What the AI did:
+
+* Read the saved tables and the heat map and reported the numbers. No step is responsible for a change over 0.05 because there is none; for the largest change (age with prior_ultras), the steps that touch both variables are 14 and 13 (impossible birth years set missing, then the same-runner fill) and 28 (split rows removed from prior ultras); which one moved it was not tested.
+* Committed and pushed after listing files over 50 MB.
+
+Files changed: documentation/prompt_log.md (plus the commit of scripts 18 and 22, output/tables and output/figures)
+
+Notes:

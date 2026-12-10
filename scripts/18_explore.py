@@ -272,4 +272,67 @@ counts.index = counts.columns = [LABEL[v] for v in VARS]
 save(corr.reset_index().rename(columns={"index": "Pearson correlation"}), "q12a_correlation_matrix")
 save(counts.reset_index().rename(columns={"index": "Rows behind each correlation"}), "q12b_correlation_counts")
 
+# ---------------------------------------------------------------- Prompt 6.4: full correlation matrix
+# Every numeric variable in the processed file, including the yes/no target top_half (1 = top half)
+# and female (1 = F, 0 = M). athlete_id is left out: it is an identifier, not an amount.
+# Pearson correlation, pairwise: each pair uses the rows where both values are present.
+import textwrap                                         # noqa: E402  (used only for the heat-map labels)
+
+import matplotlib                                       # noqa: E402
+matplotlib.use("Agg")                                   # draw to a file, no window
+import matplotlib.pyplot as plt                         # noqa: E402
+
+FIG = ROOT / "output" / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
+ALL = ["finish_hours", "top_half", "race_pct", "age", "birth_year", "female", "prior_ultras", "prior_100s",
+       "avg_past_pct", "year", "race_size", "n_finishers_stated", "distance_mi"]
+# pairs where one variable is built from the other (so a strong correlation is expected by construction)
+BUILT = {frozenset(p) for p in [("top_half", "race_pct"), ("age", "birth_year"), ("age", "year"),
+                                ("birth_year", "year"), ("prior_ultras", "prior_100s"),
+                                ("race_size", "n_finishers_stated")]}
+
+full = df[ALL].corr()
+known_all = df[ALL].notna().astype(int)
+full_n = known_all.T @ known_all
+complete = len(df[ALL].dropna())
+names = [LABEL[v] for v in ALL]
+
+t = full.copy()
+t.index, t.columns = names, names
+save(t.reset_index().rename(columns={"index": "Pearson correlation"}), "q12c_full_correlation_matrix")
+t = full_n.copy()
+t.index, t.columns = names, names
+save(t.reset_index().rename(columns={"index": "Rows behind each correlation"}), "q12d_full_correlation_counts")
+print(f"   Rows used: each pair uses the rows where both values are present, from {int(full_n.values.min()):,} "
+      f"to {int(full_n.values.max()):,} rows; {complete:,} rows have all {len(ALL)} values.")
+
+pairs = []
+for i, a in enumerate(ALL):
+    for b in ALL[i + 1:]:
+        r = full.loc[a, b]
+        if abs(r) >= 0.2:
+            pairs.append({"Variable 1": LABEL[a], "Variable 2": LABEL[b], "Correlation": r,
+                          "Size (absolute value)": abs(r), "Rows behind it": int(full_n.loc[a, b]),
+                          "One is built from the other": "yes" if frozenset((a, b)) in BUILT else ""})
+pairs = pd.DataFrame(pairs).sort_values("Size (absolute value)", ascending=False).drop(columns="Size (absolute value)")
+save(pairs, "q12e_pairs_0.2_or_more")
+
+# heat map: value printed in each cell; color scale centered on zero (blue = negative, red = positive)
+fig, ax = plt.subplots(figsize=(17, 14))
+im = ax.imshow(full.values, cmap="RdBu_r", vmin=-1, vmax=1)
+wrapped = [textwrap.fill(n, 30) for n in names]
+ax.set_xticks(range(len(ALL)), wrapped, rotation=90, fontsize=8)
+ax.set_yticks(range(len(ALL)), wrapped, fontsize=8)
+for i in range(len(ALL)):
+    for j in range(len(ALL)):
+        v = full.values[i, j]
+        ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8, color="white" if abs(v) > 0.6 else "black")
+fig.colorbar(im, ax=ax, fraction=0.04, label="Pearson correlation (0 = no straight-line relationship)")
+ax.set_title(f"Correlations among the numeric variables, 100-mile finishes "
+             f"(pairwise; {int(full_n.values.min()):,} to {int(full_n.values.max()):,} rows per pair)", fontsize=11)
+fig.tight_layout()
+fig.savefig(FIG / "q12_correlation_heatmap.png", dpi=150)
+plt.close(fig)
+print("   Heat map saved to output/figures/q12_correlation_heatmap.png")
+
 print(f"\nDone: {len(list(OUT.glob('q*.csv')))} tables in output/tables")
