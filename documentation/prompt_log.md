@@ -2495,3 +2495,115 @@ Q10 add that
 Files changed: documentation/eda_plan.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 102 - December 13, 2026 - Part 7: Prompt 7.1, one style and one palette
+
+My prompt (course Prompt 7.1, word for word, sent with two screenshots of the course's minimum requirements, figure standards and the four questions to ask of every figure): Context: All figures in my project must look like one family, in the LaTeX report and in the HTML report. The categorical variables I will color by are [lets do gender, avg past placement and age to start].
+
+Ask: Create one script that defines the figure style for the project and a fixed color for every category of those variables. Every later figure script will load it. Also save the colors in a small file the HTML report can use, so the two reports match.
+
+Constraints: White background, light gridlines, text large enough for a slide. Colors must be distinguishable under the common forms of color-vision deficiency. A category keeps its color everywhere.
+
+Verify: Save a sample figure showing every category in its color, and tell me how you checked the palette for color-vision deficiency.
+
+(An off-record question during the work is not logged.)
+
+My later message: you can download node i give permission
+
+What the AI did:
+
+* Wrote scripts/project_style.py. It sets one look for every figure (white background, light gray gridlines, no top or right border, 12-14 pt text, 6.5 inches wide by default) and one fixed color for every category:
+  - Gender (2 categories, unordered): Female orange #cf550d, Male violet #6a4ce2.
+  - Age group (5 groups, ordered, the groups from scripts/18_explore.py): one green, light for under 30 to dark for 60+.
+  - Average past placement in tenths (10 groups, the tenths from scripts/18_explore.py): two-sided, blue for 0.0-0.5 (better than the middle) and red for 0.5-1.0 (worse), darker farther from 0.5.
+  - Gray #a3a3a3 for a missing value in any variable.
+* Running the script prints a color-vision check for every color set, saves the colors in output/palette.json for the HTML report, and saves the sample figure output/figures/style_sample.png and .pdf (every category with normal vision and as seen with red-weak, green-weak and blue-weak vision).
+* The color-vision check uses the Machado, Oliveira and Fernandes (2009) simulation and the thresholds of the dataviz skill's validator, rewritten in Python because Node was not installed. The colors were chosen with that check in the scratch folder (no project data used).
+* With my permission, started installing Node.js LTS (version 26.15.0, from nodejs.org through winget) to run the original validator as a second check.
+* Checked that the script compiles. The AI did not run it.
+
+Files changed: scripts/project_style.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 103 - December 13, 2026 - Part 7: predictions for the style script
+
+My predictions (word for word):
+1. all pass 2. yes 3. yes it will look like 5 steps
+
+The questions: 1. Will all three color sets print PASS, or will one FAIL? 2. In the red-weak and green-weak columns, will Female (orange) and Male (violet) still look clearly different? 3. In the green-weak column, will the five age greens still look like five steps from light to dark?
+
+My message: yes install node / then ill run code
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 104 - December 13, 2026 - Part 7: style script results
+
+My message: done
+
+Results (from my run of scripts/project_style.py):
+* Gender, Female vs Male: difference 33.7 with normal vision, 30.9 for red- or green-weak vision, 28.8 for blue-weak vision (need 8 for red/green-weak and 15 for normal). PASS.
+* Age groups: lightness 0.76 > 0.67 > 0.58 > 0.49 > 0.40, smallest step 0.09 (need 0.06), lightest green vs white 2.04:1 (need 2.0), smallest neighbour difference under any deficiency 8.7 (need 6). PASS.
+* Average past placement: blue side lightness 0.77 to 0.42, smallest step 0.08, lightest 2.06:1; red side lightness 0.77 to 0.42, smallest step 0.08, lightest 2.16:1; smallest neighbour difference under any deficiency 7.5 (need 6). PASS.
+* Missing gray #a3a3a3: contrast vs white 2.52:1. "All color sets pass."
+* Saved output/palette.json, output/figures/style_sample.png and output/figures/style_sample.pdf.
+* Prediction 1 (all pass): all three color sets passed. Prediction 2 (Female and Male still clearly different for red- and green-weak vision): difference 30.9 (target 8); in the sample figure they show as olive and blue. Prediction 3 (age still five steps for green-weak vision): smallest neighbour difference 8.7; in the sample figure the five steps run from light tan to dark olive.
+
+Second check by the AI:
+* Node.js 26.15.0 was installed. The dataviz skill's original validator (validate_palette.js) passed gender (all 5 checks, all pairs), the age ramp and both placement arms (ordered-ramp checks), with the same numbers as the Python check.
+* The script does not compare the missing gray with the category colors. The AI checked it: the gray #a3a3a3 vs placement 0.5-0.6 differs by only 3.1 for red-weak vision (need 6). No other gray clears both the 6 difference and visibility on white (tested #c8c8c8: 7.7 but 1.67:1; #7a7a7a: 5.1).
+
+Files changed: documentation/prompt_log.md (output/palette.json and output/figures/style_sample.png and .pdf from my run)
+
+Notes:
+
+
+ENTRY 105 - December 13, 2026 - Part 7: stripes for missing values
+
+My choice (word for word): Gray with stripes
+
+What the AI did:
+* scripts/project_style.py: missing values keep the gray #a3a3a3 and are always drawn with diagonal white stripes (MISSING_HATCH = "///", stripe width 1.5). Added missing_style(), which later figure scripts use for any bar or area of missing values.
+* check_palette() now also prints the category closest to the missing gray, under normal and the three deficient visions, and whether stripes are needed.
+* output/palette.json will also hold "missing_pattern": "diagonal white stripes", so the HTML report draws the same stripes.
+* The sample figure draws the missing swatch with stripes.
+* Checked that the script compiles. The AI did not run it.
+
+Files changed: scripts/project_style.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 106 - December 13, 2026 - Part 7: predictions for the rerun with stripes
+
+My predictions (word for word):
+1. 0.5-0.6 red-weak 2. stripes needed and used 3. yes
+
+The questions: 1. Which category will the new line name as closest to the missing gray, and under which kind of vision? 2. Will that line say "stripes needed and used" or "no stripes needed"? 3. Will the three color sets still print PASS?
+
+(An off-record question with these predictions is not logged.)
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 107 - December 13, 2026 - Part 7: rerun results with stripes
+
+My message: done
+
+Results (from my run of scripts/project_style.py):
+* Gender, age groups and average past placement: the same numbers as Entry 104, all PASS. "All color sets pass."
+* Missing gray #a3a3a3: contrast vs white 2.52:1; closest category 0.5-0.6 (protan vision), difference 3.1; "stripes needed and used (///)".
+* The sample figure shows the Missing swatch with diagonal white stripes in all four columns.
+* Saved output/palette.json, output/figures/style_sample.png and output/figures/style_sample.pdf.
+* Prediction 1 (0.5-0.6, red-weak): the closest was 0.5-0.6 under protan (red-weak) vision. Prediction 2 (stripes needed and used): the line said "stripes needed and used". Prediction 3 (still PASS): all three color sets passed.
+
+Files changed: documentation/prompt_log.md (output/palette.json and output/figures/style_sample.png and .pdf from my run)
+
+Notes:
