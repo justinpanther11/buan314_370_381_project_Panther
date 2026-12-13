@@ -2406,3 +2406,92 @@ What the AI did:
 Files changed: documentation/prompt_log.md (plus the commit of scripts 18 and 22, output/tables and output/figures)
 
 Notes:
+
+
+ENTRY 101 - December 9, 2026 - Part 6: "What I found" for the EDA plan (all sub-questions, one entry)
+
+For each sub-question the AI shows the result; I write what I found; at my request the AI judges whether it meets the course Gotcha (a number, a comparison, the rows behind it); my final words go into the "What I found" column of documentation/eda_plan.md. My prompts below are word for word, in order. (The request to start and a question about the Gotcha were off the record.)
+
+My prompts (word for word):
+
+* i want you to judge how i answer this so i can accurately write my findings:
+
+  the median is 27.91 H, it has a right skew of 1.69 and the top-half is 49.47, which means that the top-half finishers are 49.47%(still not too sure why this is not 50%) its 49.47% of what
+* the median is 27.91hrs, it has a right skew of 1.69(i believe the max something can skew is at or right below 2) with 9337 slow outliers above 42.72hrs (outlier being 1.5x the IQR) and 23 fast outliers below 12.45 hrs,the top half is 49.47% of the finishers with a finish time. Half of the finishers ran between 23.8 and 31.37 hrs.
+* drop the parenthetical, add 183,540 finishers with a finish time, of whom 90,791 were in the top half. if you want me to add a substantial comparison, please add what my prediction was so that i can compare it to, we discuss multiple prompts and write code i would have to scroll up this chat very far to see what i wrote
+* this matched my predictions closely, median 28 and 49.5%. Quick question before we move on, what would the proper comparison look like if my findings were not what I expect
+* (December 13) I expected the median to be about 46, i guessed a larger spread 29 to 61, and most finishers 40-49.  The data showed The median was 43, mean 42.88, middle 50% are 36-49; skew 0.19. (n = 180,967), spread smaller than I expected, might not be too sure how the spread works, finishing age was as expected, and median i guessed was older by 3 years which has been allgined with the other predictions ive had to up to this point."
+* I expected the median to be about 46, i guessed a larger spread 29 to 61, and most finishers 40-49.  The data showed The median was 43, mean 42.88, middle 50% are 36-49; skew 0.19. (n = 180,967), spread smaller than I expected, might not be too sure how the spread works, finishing age was as expected most finishers at 40-49 being the largest group 39.6% of finishers, and median i guessed was older by 3 years which has been aligned with the other predictions ive had to up to this point. The skew on the other hand is almost symmetric, I predicted there to be a right skew because of my predictions for older finishers. My prediction could been from the presumption that older finishers are a higher % of finishers because they have more developed training and before any effect of body breakdown from age they could've right skewed this but this is untrue and that could be because of the advantages of both age groups that the results is fairly symmetrical"
+
+What the AI did:
+
+* Question 1: judged each draft against the Gotcha; explained that 49.47% is the share of the 183,540 finishers with a time, and why it is below 50% (in a race with an odd number of finishers the middle runner's race_pct is just above 0.5); corrected that skew has no maximum of 2 (prior ultras has 9.29). Made the two edits I asked for (dropped the parenthetical; added the counts), showed my question 1 predictions, and recorded my final text in "What I found" for question 1.
+* Explained the general form of a comparison when a finding differs from the expectation.
+* Question 2: judged the first draft (shape not compared; "as expected" vague; explained that the middle 50% is a narrower idea than "most" runners). Recorded my second draft in "What I found" for question 2 (the closing quotation mark I typed left off).
+* Question 3: judged the first draft (the median is not pulled by high values, the mean is: mean 17.67 vs median 9; my shape description was a right skew, not a mix-up; the highest value, 1,454, was missing). Recorded my second draft in "What I found" for question 3 (quotation mark left off; the off-record part of the message not logged).
+
+My prompts for question 3 (word for word, off-record parts left out):
+
+* "I expected the median to be about 4; it was 9 (n =183,544), about 5 more than I expected. I was going to put 8 but hesitated and thought because not that many people run ultras the median could be lower but with the higher number of ultras my interpretation is that the high # is moving the median, not the same as corrupting a mean from a couple high#'s but I just did not expect the amount of # of ultras to be that high. I expected right skew and my reasoning sounds like a left skew so i couldve mixed the two. 0 prior ultras i predicted 11% it was 6.53% and that doesnt seem that far off I expected it to be higher due to how many utlras are held yearly but this comes from people staying in the sport i presume
+* "I expected the median to be about 4; it was 9 (n =183,544), about 5 more than I expected. I was going to put 8 but hesitated and thought because not that many people run ultras the median could be lower but with the higher number of ultras my interpretation is that the median being 9 and mean is 17.67 almost double is being the higher # of ultras in the data is pulling the mean up while keep the median lower but I just did not expect the amount of # of ultras to be that high. 0 prior ultras i predicted 11% it was 6.53% and that doesnt seem that far off I expected it to be higher due to how many utlras are held yearly but this comes from people staying in the sport i presume. i expecred the highed # of prior ultras to be 300, even from the people i follow closely in social media i dont know anyone who has ran 1454 ultras but that is our highest value, and that could be data combining runners
+* could you give me the frame of the i epxected and the data shows so this process goes faster i still have to write my interpreatations and edit the work
+* do this for every question as they come
+
+(From question 4 on, the AI gives a frame with my predictions and the numbers filled in, and blanks for my comparison and interpretation.)
+
+* every question for the part im on
+* [I sent back all nine frames; only question 4 was filled in. My question 4 text, word for word:] I expected a bell curve with the mean close to the median; the data showed a skew of 0.15, with mean 0.4444 and median 0.4386 (n = 170,630).that is close to what i predicted. I expected the middle above .5; the median was 0.4386, about 0.06 below .5. because less than .5 means your placing was in the top 50% so i assumed that if avg past placing is going to affect top half performance and finish time then it would have to be below .5, with it just being .6 of a difference I'm not too worried that my presumptions and understand of the correlation is too far off. I expected 5–10% missing; 7.04% (12,914 of 183,544) were missing. This almost seems close to the % of people that don't have prior ultras which is worthy of note
+
+* The AI gave frames for questions 4 to 12 at once, recorded my question 4 text in "What I found", and pointed out: ".6 of a difference" reads as 0.6 where the gap is 0.06; and the closeness of the two shares is built in, because a runner with 0 prior ultras has no earlier ranked race and so no average past placement (11,986 rows with 0 prior ultras vs 12,914 missing).
+* fix .6
+* Changed ".6 of a difference" to ".06 of a difference" in my question 4 text, as I asked.
+* [Questions 5 to 12 filled in, sent once and then sent again after I interrupted; the second, complete version, word for word:]
+
+  Q5: average past placement vs finish time
+
+  I expected a strong positive relationship (above .6); the correlation was 0.31 (n = 170,627), positive but moderate. I interpreted it this high because when deciding what to do for this project I could've sworn that the R^2 was higher since we created this column to make up for some of the less strongly correlated organic columns, nonetheless I interpret this identically with the results, there is a positive relationship with avg past placing and your finishing time, if you're reliably in the higher % of finishers, you are going to have a good comparative finish time. Median finish time rose from 22.16 h for the best tenth of past placement (n = 8,858) to 29.60 h for the worst (n = 2,620). It climbed steeply up to the 0.4–0.5 tenth (28.14 h) and then flattened. I expected the line to bend only because of outliers; (not sure)
+
+  Q6: prior ultras vs finish time
+
+  I expected finish time to fall as prior ultras rose, without leveling off, with a moderate relationship; the correlation was −0.05 (n = 183,540). Median finish time went from 28.59 h with 0 prior ultras (n = 11,985) to 27.62 h with 25–49 (n = 23,961), then 27.82 h with 50+ (n = 14,085), about 1 hour across all groups. So it seems that the times are very similar with there being a slightly longer finish time between 0 prior ultras and 50+ this could be due to people not trying to place and they're running their own race when they've this long the result could skew like that.
+
+  Q7: age by top half
+
+  I expected top-half finishers to be older by about 3 years; they were younger by 3.12 years (mean 41.31, n = 89,821, vs 44.43, n = 91,142). The size matched but the direction was the opposite. this was based on my presumption mentioned earlier about older runner having more training development but the contrast is that younger runners are going to have inheret advantages physically even if some of the racers' advantages aren't backed by technique and experience by time. The gap held in every prior-ultras group (−1.40 to −5.07 years) and for both men (−3.37) and women (−2.69). I expected a similar mix of ages in both groups; the middle 50% spans 12 vs 13 years. I did not think age was going to be a factor.
+
+  Q8: top-half share by prior ultras
+
+  I expected the top-half share to rise steadily, from 35% at 0 prior ultras to 65–70% at 50+. It rose from 38.79% at 0 (n = 11,985) to a peak of 53.31% at 10–24 (n = 51,141), then fell to 46.74% at 50+ (n = 14,085). I interpret this as runners that stay in ultra running long enough will eventually want to run races not to place in a certain placing but more to have fun. I did not predict the prior ultra group of 10-24 but that would be where I would have presumed the highest % of top-half runners would be.
+
+  Q9: prior ultras vs finish time within age groups
+
+  I expected the drop in finish time to hold in every age group and be bigger for older runners. It held in every group, but the drop from 0 to 50+ prior ultras was largest for 30–39 (2.65 h) and smallest for 60+ (0.14 h). Under 30: 1.97 h; 40–49: 1.78 h; 50–59: 0.67 h. The smallest group was 60+ with 0 prior ultras (n = 107). My interpretation is that at age 30-39 you are very adaptable at most body types, I know people that get 17 min 3-mile times and people of the same age that get 22-25 based on their level of commitment to that particular event they are training for. This explains the data to me for the highest drop in time. As you lose time due to running faster it is going to be harder and harder to drastically lower finish time.
+
+  Q10: decades and countries
+
+  I expected finish times to go down over the decades; the median rose from 23.30 h in the 1980s (n = 5,291) to 28.78 h in the 2020s (n = 36,076).I was not expecting this data point, I believed with technology and efficiency that this statistic would've almost certainly gone the other way, this could be due to new safety rules, new mandatory naps along the course or, if not mandatory, built in by coaching staff preparing people to take on these races. But napping may not be the whole reason as we don't have these stats but safety in the course in my opinion might hold some correlation and if we had that data I would be interested to run correlation. The fast end rose too (+3.95 h), and within the same 21 events the median rose 4.87 h. I expected age to go up; the median age went from 39 to 43. I expected the USA to have the most finishes; it had 123,449 (67.26%). I expected mountain countries like France to be slower; France's median was 43.55 h (n = 8,908) vs 27.71 h for the USA. mountain courses are terribly rocky and full of high terrain, USA has very runabe races not to underestimate the world famous difficult courses but mountainous courtries will have a higher median naturally .
+
+  Q11: missing and unusual values
+
+  I expected finishers missing an average past placement to be slower; their median was 28.50 h with 38.88% in the top half (n = 12,913), vs 27.86 h and 50.27% for the rest (n = 170,627). My interpretation is that I predicted correctly I was just not able to quantify. I expected finishers missing an age to be about the same; their median was 30.26 h with 37.64% in the top half (n = 2,577), vs 27.88 h and 49.64% (n = 180,963). it seems that age played a larger factor than those with missing avg past placement, my interpretation is both of these data points are MCAR unless we run a check to prove this I wont know, but these data points could be from a sample where the age was slower and the avg past placements were just faster, the avg past placements overall were more significant based on the whole data but it seems swapped here due to age missing is creating a slower average. I expected removing unusual values to change the results a little. 159,649 rows (86.98%) were left: the Q5 correlation went from 0.31 to 0.32, Q6 from −0.05 to −0.04, the Q7 gap from −3.12 to −2.77 years, and the 50+ prior-ultras group was removed entirely. it seems that the age comparison for Q7 was the farthest away from being symmetrical and this only helped it get closer which is a good thing to look at, the unusual values hold good data so it could be worth keeping in your data but if it is changing the result too much it may not be worth keeping.
+
+  Q12: correlation matrix
+
+  I expected the strongest pair to be average past placement and finish time; that pair was 0.31 (n = 170,627). The strongest pair not built from each other was average past placement and top half, −0.51 (n = 170,627). I expected age and finish time to be closest to 0; they were 0.10 (n = 180,963), and the closest was top half and prior ultras, −0.002 (n = 183,540). I expected top half and finish time to be negative and moderate; they were −0.42 (n = 183,540). Top half and finish time I knew would be negative due to the measurement of top half and finish time getting closer to zero means you're closer to first place or faster. My predictions weren't as strong due to not understanding the relationship between top half and prior ultras as much as the relationship between age and finish time, this was originally my base question before switching it to avg past placement and finish time. It makes sense that the relationship between top and half and prior ultras holds less correlation due to prior ultras not being an indicator if you were fast, slow or anything. This is also why our variable avg past placement was born.
+
+* The AI recorded questions 5 to 12 in "What I found" (my second version), and judged them against the Gotcha at my standing request.
+* q5 break it down more dumb it down
+* The AI explained the question 5 point in plainer words (the flattening is the overall pattern, not outliers).
+* use that sentence for q5
+Q6  fix for me
+Q11 what Missing at _ would suit this scenario maybe MAR?
+Q11 fix and replace what i said with shrinking the age gap
+Q10 add that
+* The AI made the four edits in "What I found": question 5 ends with the sentence it suggested; question 6 now says 50+ was slightly faster than 0 prior ultras (27.82 h vs 28.59 h) but slightly slower than 25-49 (27.62 h); question 11 says removing unusual values shrank the Q7 age gap from -3.12 to -2.77 years; question 10 says the age rise (39 to 43) matched my prediction. It answered the MAR question; the MCAR wording in question 11 is unchanged until I decide.
+* missing avg past placement is mostly looks like MAR due to runners with 0 prior ultras being 11,986 out of the 12,914. replace it
+* The AI replaced "my interpretation is both of these data points are MCAR unless we run a check to prove this I wont know," in question 11 with my sentence above.
+
+
+Files changed: documentation/eda_plan.md, documentation/prompt_log.md
+
+Notes:
