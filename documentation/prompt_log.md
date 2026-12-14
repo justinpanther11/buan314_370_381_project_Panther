@@ -2607,3 +2607,682 @@ Results (from my run of scripts/project_style.py):
 Files changed: documentation/prompt_log.md (output/palette.json and output/figures/style_sample.png and .pdf from my run)
 
 Notes:
+
+
+ENTRY 108 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 5
+
+My prompt (course Prompt 7.2, word for word): Context: Sub-question [5]: [Two at a time (numeric by numeric): do runners with a lower (faster) average past placement finish in fewer hours?]. The finding, in my words: [Median finish time rose from 22.16 h for the best tenth of past placement (n = 8,858) to 29.60 h for the worst (n = 2,620). It climbed steeply up to the 0.4–0.5 tenth (28.14 h) and then flattened.]. The comparison the reader should see first is [the best tenth (0.0–0.1) against the worst tenth (0.9–1.0)].
+
+Ask: Make a figure that shows [median finish_hours for each tenth of avg_past_pct] as a [bar chart]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+
+Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+
+Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+(Off-record questions before it, about what to put in the blanks, are not logged. The AI suggested the filled-in prompt off the record; the finding sentence is copied from my "What I found" for question 5.)
+
+What the AI did:
+
+* There was no figures script yet, so the AI wrote scripts/23_figures.py. It loads the project style (scripts/project_style.py), reads only data/processed/hundred_mile_finishes.csv, takes the labels and units from documentation/codebook.md, and cuts avg_past_pct into the same tenths as scripts/18_explore.py.
+* Figure 5: bar chart of median finish_hours for each tenth of avg_past_pct, bars in the fixed placement colors (blue for 0.0-0.5, red for 0.5-1.0), the y axis starting at 0. Only the best and worst tenths carry a value label (median and n), so the reader sees that comparison first. Title: my finding sentence. Caption: data source and the number of rows shown. Saved as output/figures/fig05_finish_by_avg_past_placement.png and .pdf, 6.5 inches wide.
+* The script prints the summary table behind the figure and saves it as output/tables/fig05_summary.csv.
+* Tested on the made-up file in the scratch folder. The AI did not run it on the real data.
+
+Files changed: scripts/23_figures.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 109 - December 13, 2026 - Part 7: predictions for figure 5
+
+My predictions (word for word):
+1. How many rows will the figure show in total? This is the "Total rows shown" line. how would i know this
+2. Will the printed medians match your Part 6 table exactly: 22.16 h for the best tenth and 29.60 h for the worst? yes
+3. Looking at the bars with a y-axis that starts at 0, will the rise from best to worst look large or small? small
+
+What the AI did:
+* Answered my question on prediction 1 with a hint: the figure keeps the finishers who have both a finish time and an average past placement, and my Part 6 numbers (183,544 rows, 12,914 missing an average past placement, 4 missing a finish time) are enough to estimate it.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 110 - December 13, 2026 - Part 7: prediction 1 for figure 5
+
+My prediction (word for word): ok so my prediction is 183544 minus the missing values because they wouldn't be able to provide any visual
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 111 - December 13, 2026 - Part 7: figure 5 results
+
+My message: done
+
+Results (from my run of scripts/23_figures.py):
+* Median finish hours by tenth of average past placement (rows): 0.0-0.1 22.16 (8,858); 0.1-0.2 24.24 (17,778); 0.2-0.3 26.31 (22,759); 0.3-0.4 27.37 (25,599); 0.4-0.5 28.14 (26,688); 0.5-0.6 28.69 (24,654); 0.6-0.7 29.01 (20,051); 0.7-0.8 29.24 (14,063); 0.8-0.9 29.46 (7,557); 0.9-1.0 29.60 (2,620).
+* Total rows shown: 170,627. Saved output/figures/fig05_finish_by_avg_past_placement.png and .pdf and output/tables/fig05_summary.csv.
+* Prediction 1 (183,544 minus the missing values): 183,544 - 12,914 rows missing an average past placement = 170,630; 3 of those have no finish time (the 4th row missing a finish time is also missing an average past placement), leaving 170,627.
+* Prediction 2 (medians match Part 6 exactly): 22.16 h and 29.60 h, and all ten medians match table q05b.
+* Prediction 3 (the rise looks small): with the axis from 0, the best-tenth bar is 75% of the height of the worst-tenth bar (22.16 / 29.60); the difference is 7.44 h.
+* The AI saw that the label over the first bar ("n = 8,858") runs into the second bar.
+
+Files changed: documentation/prompt_log.md (figure and table from my run)
+
+Notes:
+
+
+ENTRY 112 - December 13, 2026 - Part 7: fix the overlapping label in figure 5
+
+My choice (word for word): Fix it now
+
+What the AI did:
+* scripts/23_figures.py: the two value labels now sit above the taller of their bar and the neighbouring bar, lined up with the outer edge of their bar (the first label starts at the left edge of the 0.0-0.1 bar, the last ends at the right edge of the 0.9-1.0 bar), so neither runs into a bar.
+* Checked the layout in the scratch folder by drawing the figure from the saved table output/tables/fig05_summary.csv (the numbers from my run); the labels no longer touch any bar. The AI did not run the script on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 113 - December 13, 2026 - Part 7: figure 5 rerun after the label fix
+
+My message: done (no prediction given for the rerun)
+
+Results (from my run of scripts/23_figures.py):
+* The printed table is unchanged: the same ten medians and row counts as Entry 111; total rows shown 170,627.
+* The saved figure now has the "22.16 h / n = 8,858" label above the second bar, starting at the left edge of the first bar, and the "29.60 h / n = 2,620" label ending at the right edge of the last bar; neither touches a bar.
+
+Files changed: documentation/prompt_log.md (figure from my run)
+
+Notes:
+
+
+ENTRY 114 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 5
+
+(Decided before it, on record: I alternate 7.2 and 7.3 for each figure and commit and push only at the end of that cycle. My words: ok so we do 7.2 and 7.3 for a step and go back and forth a few times dont commit and push till end lets move on)
+
+My prompt (course Prompt 7.3, word for word; the AI filled in the template off the record from the screenshots I sent with Prompt 7.1): Context: Figure [5] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+
+Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
+
+Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss.
+
+Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
+
+Verify: After I choose which problems to fix, show the old and new versions side by side.
+
+What the AI did:
+
+* Looked at output/figures/fig05_finish_by_avg_past_placement.png and answered the four questions: axes (outcome on the vertical axis, ordered tenths on the horizontal axis, bars in order), color (repeats the tenths on the horizontal axis; adds only the better or worse than the middle split; no size, shape or panels), one panel (one series), types (tenths are an ordered category cut from a number; 0.5 is a meaningful cut, the other cuts are even tenths).
+* Listed five problems, most serious first: 1 the x-axis label uses the column name race_pct; 2 bars from 0 make the bend after 0.4-0.5 hard to see; 3 the first value label floats over the second bar; 4 the four-line title; 5 the tilted tick labels.
+* On another chart form (the AI's view): a dot-and-line chart on a zoomed axis would show the climb and the bend more easily; bars from 0 show the best-against-worst comparison more honestly.
+* Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 115 - December 13, 2026 - Part 7: the five fixes to figure 5
+
+My choice (word for word): Fix all five
+
+What the AI did (scripts/23_figures.py, figure 5 section):
+* Saved a copy of the old figure in the scratch folder for the side-by-side comparison.
+* Fix 1: x-axis label in plain words, built from the codebook definition of race_pct: "Average place in earlier races, as a share of finishers (near 0 = first, 1 = last), in tenths".
+* Fix 2: kept the bars from 0 and added two brackets above them with the rise in median finish time over the first five tenths (0.0-0.1 to 0.4-0.5) and over the last (0.4-0.5 to 0.9-1.0), computed from the rounded medians so they add up with the numbers shown.
+* Fix 3: each value label ("22.16 h, n = 8,858" and "29.60 h, n = 2,620") has a thin line pointing to its own bar.
+* Fix 4: the title keeps my words but is 12 pt and not bold (three lines instead of four).
+* Fix 5: tick labels are flat and read "0.0 to 0.1" on two lines instead of tilted "0.0-0.1".
+* No number changed: the table and the caption are the same as before.
+* Checked the layout in the scratch folder by drawing the figure from output/tables/fig05_summary.csv (the numbers from my run); fixed a label that touched the 0.3-0.4 bar. The AI did not run the script on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 116 - December 13, 2026 - New rule: predictions only when worth it
+
+My new rule (word for word, from a message otherwise off the record): if a prediction is worth a prediciton, mention it this is a new rule. if it isnt necessary for learning or for exam prep, we can move on
+
+What the AI did:
+* Updated the "Running code" rule in CLAUDE.md: the AI asks for a prediction only when it is worth it for learning or exam prep, says so when it is, and skips it for reruns that only redraw.
+* Did not ask for predictions on the figure 5 rerun (only the picture changes).
+
+Files changed: CLAUDE.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 117 - December 13, 2026 - Part 7: figure 5 after the fixes, side by side
+
+My message: done
+
+Results (from my run of scripts/23_figures.py):
+* The printed table is unchanged (same ten medians and rows; total rows shown 170,627).
+* The new figure shows the brackets +5.98 h (0.0-0.1 to 0.4-0.5) and +1.46 h (0.4-0.5 to 0.9-1.0), the plain-words x-axis label, flat tick labels, the lighter title and value labels with lines to their bars.
+
+What the AI did:
+* For Verify, put the old and new figure side by side in the scratch folder (fig05_before_after.png, not a project file) and showed it.
+
+Files changed: documentation/prompt_log.md (figure from my run)
+
+Notes:
+
+
+ENTRY 118 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 9
+
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record and I edited the finding): Context: Sub-question [9]: [Three at a time: does the link between prior ultras and finish time hold in every age band, or only overall?]. The finding, in my words: [It held in every group, but the drop from 0 to 50+ prior ultras was largest for 30–39 (2.65 h) and smallest for 60+ (0.14 h)., under 30: 1.97 h, 40–49: 1.78 h, 50–59: 0.67 h]. The comparison the reader should see first is [the 30–39 line against the 60+ line].
+
+Ask: Make a figure that shows [median finish_hours for each prior-ultras group (0, 1-4, 5-9, 10-24, 25-49, 50+), with one line per age group] as a [line chart with points]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+
+Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+
+Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+What the AI did:
+
+* Added a figure 9 section to scripts/23_figures.py: median finish_hours for each prior-ultras group (same groups as scripts/18_explore.py) with one line per age group (same groups), in the fixed age greens (light = under 30, dark = 60+). The 30-39 and 60+ lines are thicker and named at their right end with their drop from 0 to 50+, so the reader sees that comparison first; the other three are thinner and named in the legend. The y axis does not start at 0 (a line chart compares positions, not bar lengths). Title: my finding sentence as I wrote it. Caption: rows shown, the smallest group, the data source.
+* The script prints the table behind the figure (median and rows for each age group and prior-ultras group, plus the drop from 0 to 50+) and saves it as output/tables/fig09_summary.csv. Saves output/figures/fig09_finish_by_prior_ultras_and_age.png and .pdf, 6.5 inches wide.
+* No prediction asked: the numbers are the ones already in table q09 from Part 6.
+* Tested on the made-up file in the scratch folder, then checked the layout by drawing the figure from table q09 (moved the legend below the lines so it does not cover the under 30 line). The AI did not run it on the real data.
+* Found while checking: in table q09 the smallest group is under 30 with 50+ prior ultras (n = 96), not 60+ with 0 prior ultras (n = 107) as my "What I found" for question 9 says. The caption names the smallest group from the data. The title is my sentence exactly as written, including "(0.14 h)., under 30".
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 119 - December 13, 2026 - Part 7: two corrections for figure 9
+
+My message (word for word):
+1: fix the sentence
+2: correct the sentence
+
+What the AI did:
+* documentation/eda_plan.md, question 9 "What I found": "The smallest group was 60+ with 0 prior ultras (n = 107)." is now "The smallest group was under 30 with 50+ prior ultras (n = 96)." (table q09).
+* scripts/23_figures.py, figure 9 title: punctuation only, "(0.14 h)., under 30: 1.97 h, 40-49: 1.78 h, 50-59: 0.67 h" is now "(0.14 h); under 30: 1.97 h, 40-49: 1.78 h, 50-59: 0.67 h." The words and numbers are unchanged.
+
+Files changed: documentation/eda_plan.md, scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 120 - December 13, 2026 - Part 7: figure 9 results
+
+My message: done
+
+Results (from my run of scripts/23_figures.py):
+* Median finish hours (rows), prior ultras 0 / 1-4 / 5-9 / 10-24 / 25-49 / 50+, and the drop from 0 to 50+:
+  under 30: 28.38 (2,100) / 27.53 (5,150) / 26.60 (2,572) / 25.77 (1,875) / 25.11 (500) / 26.41 (96); drop 1.97 h
+  30-39: 28.28 (4,384) / 27.86 (16,834) / 27.45 (13,003) / 26.71 (14,320) / 26.25 (4,543) / 25.63 (1,256); drop 2.65 h
+  40-49: 28.62 (3,311) / 28.29 (15,887) / 28.16 (15,740) / 27.72 (22,110) / 27.43 (9,977) / 26.84 (4,607); drop 1.78 h
+  50-59: 28.85 (896) / 28.73 (4,905) / 28.64 (5,859) / 28.41 (11,080) / 28.17 (7,326) / 28.18 (5,441); drop 0.67 h
+  60+: 28.99 (107) / 28.90 (540) / 28.98 (678) / 28.91 (1,614) / 28.96 (1,586) / 28.85 (2,666); drop 0.14 h
+* Total rows shown: 180,963; smallest group: under 30 with 50+ prior ultras (n = 96). All numbers match table q09.
+* Saved output/figures/fig09_finish_by_prior_ultras_and_age.png and .pdf and output/tables/fig09_summary.csv. The title shows the corrected punctuation.
+
+Files changed: documentation/prompt_log.md (figure and table from my run)
+
+Notes:
+
+
+ENTRY 121 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 9
+
+My prompt (course Prompt 7.3, word for word): Context: Figure [9] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.].
+
+Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss.
+
+Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
+
+Verify: After I choose which problems to fix, show the old and new versions side by side.
+
+What the AI did:
+
+* Looked at output/figures/fig09_finish_by_prior_ultras_and_age.png and answered the four questions (the text of the four questions was not in this prompt; the AI used the course's four questions from the Figure 5 review): axes (outcome vertical, ordered prior-ultras groups horizontal, points joined by lines), color (age group, ordered greens; line thickness marks the two focus lines, not a variable; no shape), one panel with five overlaid lines, types (both groupings are ordered categories cut from numbers).
+* Listed five problems, most serious first: 1 the title starts with "It held" and does not say what held; 2 the y axis runs from 24 to 29 h, so the drops look larger than they are; 3 the under 30 upturn at 50+ rests on the smallest group (n = 96) and nothing on the chart says so; 4 the under 30 and 30-39 greens are close and the lines cross; 5 the prior-ultras groups are unequal in width (1-4 is 4 values, 10-24 is 15) but equally spaced, so a slope is not a change per race.
+* On another chart form (the AI's view): a dumbbell chart (one row per age group, a dot at 0 and a dot at 50+ prior ultras joined by a line) would make the 30-39 against 60+ comparison easier, because the length of each joining line is the drop; it would also be a new chart form. It would hide the groups in between, including the under 30 upturn.
+* Saved a copy of the old figure in the scratch folder for the side-by-side. Changed nothing in the project.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 122 - December 13, 2026 - Part 7: title ideas, line chart against dumbbell, fixes for problems 2 to 5
+
+My prompt (word for word): give me 3 suggestions to replace it held
+what chart do we currently have and compare that to a dumbell chart, just because youre critiquing it doesnt mean you have to make your mind up about which is bettee, a suggestion is respected so now run a comparison of the two charts, and give the recommendation on how to fix problem 2,3,4,5
+
+What the AI did:
+* Gave three ways to replace "It held" at the start of my figure 9 title (the rest of my sentence unchanged); the choice is mine.
+* Drew a dumbbell prototype of figure 9 from table q09 in the scratch folder (not a project file) and put it beside the current line chart: fig09_line_vs_dumbbell.png.
+* Compared the two charts on the intended comparison, the groups in between, and problems 2 to 5.
+* Recommended a fix for each of problems 2 to 5 for the line chart (labeled as the AI's recommendation). Changed nothing in the project.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 123 - December 13, 2026 - Part 7: figure 9 fixes and new age palette options
+
+My prompt (word for word): line chart + fixes and i don't believe the shades or sizes of green really do it for me, use a diferent color pallete and show me
+
+What the AI did:
+* scripts/23_figures.py, figure 9 (line chart kept):
+  - Fix 2: each line is named at its right end with its change from 0 to 50+ prior ultras in hours and as a percent of the 0-group median (for example 30-39: -2.65 h (-9.4%)); the caption says the vertical axis starts at 24 h, not 0.
+  - Fix 3: the smallest group (under 30 with 50+ prior ultras) is labeled n = 96 on the chart.
+  - Fix 4: every line is named at its right end; the legend is gone.
+  - Fix 5: the caption says each step is one prior-ultras group and the groups differ in width (1-4 is 4 races, 10-24 is 15).
+  - The title is unchanged ("It held ..."), waiting for my choice of wording.
+* Checked three replacement age palettes with the project color check (lightness steps, lightest color against white, color-vision differences between neighbours): viridis (purple to green), magma (purple to coral), cividis (navy to gold). Drew figure 9 in each from table q09 in the scratch folder (fig09_palette_options.png) and showed them. Nothing in scripts/project_style.py is changed until I choose.
+* The AI did not run the script on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 124 - December 13, 2026 - Part 7: new age palette
+
+My choice (word for word): A: viridis
+
+What the AI did:
+* scripts/project_style.py: the age-group colors are now viridis, light = young, dark = old: under 30 #5ec962 (green), 30-39 #1fa088 (teal), 40-49 #2c728e (blue), 50-59 #424086 (indigo), 60+ #440154 (purple). They replace the one-green scale everywhere (figures, palette.json for the HTML report, the sample figure) once the two scripts are rerun.
+* The AI did not run either script.
+
+Files changed: scripts/project_style.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 125 - December 13, 2026 - Part 7: reruns with the viridis age colors
+
+My message: done
+
+Results (from my runs):
+* scripts/project_style.py: age groups lightness 0.75 > 0.63 > 0.52 > 0.41 > 0.29, smallest step 0.11 (need 0.06), lightest vs white 2.10:1 (need 2.0), smallest neighbour difference under any deficiency 10.7 (need 6): PASS. Gender and average past placement unchanged, PASS. "All color sets pass." Saved output/palette.json and output/figures/style_sample.png and .pdf.
+* scripts/23_figures.py: figure 5 and figure 9 tables unchanged (170,627 and 180,963 rows). Figure 9 redrawn in the viridis colors with fixes 2 to 5.
+
+What the AI did:
+* For Verify, put the figure 9 from before the review beside the new one in the scratch folder (fig09_before_after.png, not a project file) and showed it.
+
+Files changed: documentation/prompt_log.md (palette, sample figure and figures from my runs)
+
+Notes:
+
+
+ENTRY 126 - December 13, 2026 - Part 7: figure 9 title wording
+
+My choice (word for word): a: the link held
+
+What the AI did:
+* scripts/23_figures.py: the figure 9 title now starts "The link between prior ultras and finish time held in every age group, but the drop from 0 to 50+ prior ultras was largest for 30-39 (2.65 h) ..." in place of "It held in every group, but ...". The rest of my sentence is unchanged.
+* The AI did not run the script.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 127 - December 13, 2026 - Part 7: medians or means for the figure 7 box plot
+
+My question (word for word): is it better to do something with the medians or means for this visual
+
+What the AI did:
+* Answered with the numbers from table q07_check2b: median age gaps are whole years (all -3, men -4, women -3) because ages are whole numbers; mean gaps are -3.12, -3.37 and -2.69. Recommended (the AI's view) keeping the box plot, which draws medians and quartiles, and marking the mean on each box so the picture and a mean-based title agree.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 128 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 7
+
+My message before the prompt (word for word): ok add the mean dot
+
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record): Context: Sub-question [7]: [Two at a time (numeric by category): did top-half finishers differ in age from the rest?]. The finding, in my words: [Top-half finishers were younger by 3.12 years (mean 41.31, n = 89,821, vs 44.43, n = 91,142), and the gap held for both men (−3.37) and women (−2.69).]. The comparison the reader should see first is [top half against not top half, within each gender].
+
+Ask: Make a figure that shows [age for top-half and not-top-half finishers, split by gender, with the mean marked as a dot on each box] as a [box plot]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+
+Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+
+Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+(An off-record question sent with the prompt is not logged.)
+
+What the AI did:
+
+* Added a figure 7 section to scripts/23_figures.py: box plots of age for top-half and not-top-half finishers in three groups (all finishers, men, women), with the mean as a white dot on each box. Color = gender (gray for all finishers, violet for men, orange for women, the fixed project colors); the top-half box is filled and the not-top-half box is white with a colored outline. Above each pair: the gap in mean age (top half minus not). Whiskers reach 1.5 x IQR; single points beyond them are not drawn (stated in the caption). Title: my finding sentence. Caption: rows shown and the data source.
+* The script prints the table behind the figure (rows, mean, 25th percentile, median, 75th percentile for each group) and saves it as output/tables/fig07_summary.csv. Saves output/figures/fig07_age_by_top_half_and_gender.png and .pdf, 6.5 inches wide.
+* No prediction asked: the means and counts are the ones already in table q07_check2b.
+* Tested on the made-up file in the scratch folder; shortened the labels above the pairs (they ran into each other) and moved the key for the dot and the median line into the caption (the legend covered a whisker). The AI did not run it on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 129 - December 13, 2026 - Part 7: figure 7 results
+
+My message: done
+
+Results (from my run of scripts/23_figures.py):
+* Age by group (rows, mean, 25th percentile, median, 75th percentile):
+  All finishers, top half: 89,821, 41.31, 35, 41, 47; not top half: 91,142, 44.43, 38, 44, 51
+  Men, top half: 76,534, 41.47, 35, 41, 47; not top half: 70,024, 44.84, 38, 45, 52
+  Women, top half: 13,287, 40.36, 35, 40, 46; not top half: 21,118, 43.05, 37, 43, 49
+* Gap in mean age (top half minus not): all -3.12, men -3.37, women -2.69. Total rows shown: 180,963 (men 146,558, women 34,405). All match table q07_check2b.
+* Saved output/figures/fig07_age_by_top_half_and_gender.png and .pdf and output/tables/fig07_summary.csv.
+* The AI saw that the "Men -3.37 years" label touches the top of the not-top-half whisker.
+
+Files changed: documentation/prompt_log.md (figure and table from my run)
+
+Notes:
+
+
+ENTRY 130 - December 13, 2026 - Part 7: fix the label in figure 7
+
+My message (word for word): ok fix the thing, not syncing up yet
+
+What the AI did:
+* scripts/23_figures.py, figure 7: the three labels above the pairs (group name and gap in mean age) now sit at one height, 2 years above the highest whisker of any box, so none touches a whisker. Checked on the made-up file in the scratch folder. Saved a copy of the current figure 7 in the scratch folder for the 7.3 side-by-side. The AI did not run the script on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 131 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 7
+
+My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template off the record): Context: Figure [7] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+
+Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
+
+Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss.
+
+Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
+
+Verify: After I choose which problems to fix, show the old and new versions side by side.
+
+What the AI did:
+
+* Looked at output/figures/fig07_age_by_top_half_and_gender.png (redrawn by my run after the label fix) and answered the four questions: axes (age on the vertical axis, top half or not on the horizontal axis within each group, boxes per category), color (gender: gray for all finishers, violet men, orange women; fill repeats top half; white dot = mean, line = median; no size), one panel with the groups side by side, types (age numeric, top half yes/no, gender unordered).
+* Listed five problems, most serious first: 1 the 3-year gap is a small shift on an axis from 17 to 73, so the eye goes to the long whiskers rather than the gap; 2 the numbers above the pairs do not say they are gaps in mean age; 3 in the filled boxes the mean dot covers the median line; 4 "All finishers" is 81% men (146,558 of 180,963), so it looks almost the same as Men and its gray could read as a third group; 5 the boxes do not show how many runners each holds (women: 13,287 top half against 21,118 not).
+* On another chart form (the AI's view): a dot plot of mean age (one row per group, a dot for top half and a dot for not top half, zoomed axis) would make the gap easier to see but would hide the spread and the overlap the boxes show.
+* Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 132 - December 13, 2026 - Part 7: figure 7 fixes and side-by-side
+
+My message (word for word): lets do a side by side of the charts with the fixes
+
+What the AI did:
+* scripts/23_figures.py, figure 7, all five fixes from the review: 1 a black line joins the two mean dots in each pair so the shift stands out; 2 each label reads "mean gap -3.37 years" (the name above in bold); 3 smaller mean dots so the median line shows; 4 a dashed line sets "All finishers" apart, and the caption says men are 81% of all finishers (146,558 of 180,963); 5 the number of runners is printed under each box, with an x-axis label from the codebook ("Finished in the top half of the race"). The boxes are now drawn from the printed table, which gains two columns: lower and upper whisker (lowest and highest age within 1.5 x IQR). Figures 5 and 9 unchanged.
+* Made a side-by-side in the scratch folder: the current saved figure, the fixed box plot (drawn from the saved table output/tables/fig07_summary.csv; whisker ends taken from the quartiles, which match the saved figure), and a dot plot of mean age as the alternative form (scratch only, not in the script). The AI did not run the script on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 133 - December 13, 2026 - Part 7: where the dot plot fits; figure 7 line removed
+
+My message (word for word): what is the best suited for the dot plot amongst the other charts weve made or if theres one more chart we have to make think about that too, report back to me and then we'll give the dot plot to the winner and then i think the black line on the box and whisker plot connecting the two boxes from the circles inside of the boxes makes that plot look too busy
+
+What the AI did:
+* Compared the sub-questions in documentation/eda_plan.md for a dot plot. Figures so far: 5 (bar), 7 (box), 9 (line) and the Part 6 heat map (12); two more are needed for six. Candidates named: sub-question 11 (missing vs not missing, median finish time and top-half share), sub-question 6 (median finish time by prior-ultras band, about 1 hour of change), sub-question 8 (top-half share by prior-ultras band). The AI's view, labeled as its own: 11 suits a dot plot best; 8 suits the planned bar chart.
+* scripts/23_figures.py, figure 7: removed the black line joining the two mean dots and its words in the caption. Checked from the saved table in the scratch folder. The AI did not run the script on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 134 - December 13, 2026 - Part 7: dot plot goes to sub-question 11
+
+My message (word for word): Sub-question 11
+
+What the AI did: Recorded the choice: the dot plot will be the figure for sub-question 11 (missing vs not missing). Nothing built yet; waiting for my Prompt 7.2.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 135 - December 13, 2026 - Part 7: figure 7 rerun after the fixes
+
+My message: done
+
+Results (from my run of scripts/23_figures.py): figure 7 redrawn with the review fixes and without the line joining the means. Table unchanged except two new columns, lower and upper whisker: all finishers 17 to 65 (top half) and 19 to 70 (not); men 17 to 65 and 17 to 73; women 19 to 62 and 19 to 67. Gaps in mean age -3.12, -3.37, -2.69; 180,963 rows. (An off-record request for the next prompt is not logged.)
+
+Files changed: documentation/prompt_log.md (figure and table from my run)
+
+Notes:
+
+
+ENTRY 136 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 11
+
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record): Context: Sub-question [11]: [Missing and unusual values: who is missing an average past placement or an age, and do the answers change when they are left out?]. The finding, in my words: [Finishers missing an average past placement were slower (median 28.50 h, 38.88% in the top half, n = 12,913, vs 27.86 h and 50.27%, n = 170,627), and finishers missing an age were slower still (median 30.26 h, 37.64% in the top half, n = 2,577, vs 27.88 h and 49.64%, n = 180,963).]. The comparison the reader should see first is [missing against not missing, for each of the two variables, on both finish time and the top-half share].
+
+Ask: Make a figure that shows [median finish time and top-half share for finishers missing a value against the rest, for average past placement and for age] as a [dot plot]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+
+Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+
+Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+What the AI did:
+
+* Added a figure 11 section to scripts/23_figures.py: a dot plot in two panels side by side (left: median finish time in hours; right: share in the top half, %), one row for average past placement (avg_past_pct) and one for age. In each row a gray dot with a dark edge = finishers missing that value (the project's missing-value gray) and a dark dot = the rest; a thin light line joins the pair. Each dot is labeled with its value and rows. The horizontal axes do not start at 0 (said in the caption). Title: my finding sentence. Caption: rows shown and the data source.
+* The script prints the table behind the figure (rows, median finish time, rows with top half known, share in the top half) and saves it as output/tables/fig11_summary.csv; same rules as table q11a (median over rows with a finish time, share over rows with top half known). Saves output/figures/fig11_missing_vs_not.png and .pdf, 6.5 inches wide.
+* No prediction asked: the numbers are the ones already in table q11a.
+* Tested on the made-up file and drawn from the saved table q11a in the scratch folder; fixed the left axis label (it read "in hours (hours)") and the space under the title. The AI did not run it on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 137 - December 13, 2026 - Part 7: figure 11 results
+
+My message: done
+
+Results (from my run of scripts/23_figures.py):
+* Average past placement: missing 12,913 rows, median 28.50 h, 38.88% in the top half; not missing 170,627 rows, 27.86 h, 50.27%.
+* Age: missing 2,577 rows, 30.26 h, 37.64%; not missing 180,963 rows, 27.88 h, 49.64%.
+* Total rows shown: 183,540 finishers with a finish time. All match table q11a.
+* Saved output/figures/fig11_missing_vs_not.png and .pdf and output/tables/fig11_summary.csv.
+(An off-record request for the next prompt is not logged.)
+
+Files changed: documentation/prompt_log.md (figure and table from my run)
+
+Notes:
+
+
+ENTRY 138 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 11
+
+My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template off the record): Context: Figure [11] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+
+Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
+
+Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss.
+
+Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
+
+Verify: After I choose which problems to fix, show the old and new versions side by side.
+
+What the AI did:
+
+* Looked at output/figures/fig11_missing_vs_not.png and answered the four questions: axes (the two outcomes on the horizontal axes, the variable checked on the vertical axis, points per category), color (gray = missing, dark = present; no size or shape), two panels because hours and percent are different units, types (outcomes numeric, variable checked unordered, missing yes/no).
+* Listed five problems, most serious first: 1 no line for all finishers, so the reader cannot tell whether the missing groups or the rest sit away from the overall figure; 2 each panel has its own zoomed scale, so gaps of different size look alike (0.64 h is about 2% of a finish time) and the 0 point is only in the caption; 3 the title repeats all eight numbers that are already on the dots and runs to four lines; 4 the groups overlap (a finisher can be missing both values) and "the rest" is a different group in each row, which the figure does not say; 5 the missing dots are plain gray without the stripes the project style uses for missing values.
+* On another chart form (the AI's view): bars would have to start at 0 and hide the 0.64 h gap; the dot plot suits it; with only eight numbers a small table would also work, but it is not a figure.
+* Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 139 - December 13, 2026 - Part 7: figure 11, all five fixes
+
+My message (word for word): Fix all five
+
+What the AI did:
+* scripts/23_figures.py, figure 11: 1 a dashed line for all finishers in each panel (median finish time and top-half share over all rows), labeled with its value; 2 each missing dot now shows the gap from the rest in plain units and as a share of the rest's value (for example +0.64 h, +2.3%), and each axis label says where the axis starts; 3 a shorter title in the AI's wording (mine to change): "Finishers missing an average past placement or an age were slower and less often in the top half than the rest; those missing an age were slowest (median 30.26 h, n = 2,577)."; 4 the script counts finishers missing both values and the caption says the rows overlap and that "the rest" differs by row; 5 the missing dots are gray with white stripes and a dark outline, the project's missing-value look. Labels now run inward from each dot so none leaves its panel; gaps are taken from the two-decimal values so they match the printed numbers. The script also prints the all-finisher figures and the count missing both. Figures 5, 7 and 9 unchanged.
+* Showed old and new side by side (preview drawn from the saved table q11a; the count missing both is a placeholder there until my run). The AI did not run the script on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 140 - December 13, 2026 - Part 7: figure 11 rerun after the fixes
+
+My message: done
+
+Results (from my run of scripts/23_figures.py):
+* Same table as before (average past placement missing 12,913, 28.50 h, 38.88%; not missing 170,627, 27.86 h, 50.27%; age missing 2,577, 30.26 h, 37.64%; not missing 180,963, 27.88 h, 49.64%).
+* All finishers: median 27.91 h (n = 183,540), 49.47% in the top half (n = 183,540).
+* Missing both values: 1,212. Total rows shown: 183,540.
+* The AI saw that the label "28.50 h, n = 12,913" runs past the left axis line, and its white background cuts a gap in that line.
+
+Files changed: documentation/prompt_log.md (figure and table from my run)
+
+Notes:
+
+
+ENTRY 141 - December 13, 2026 - Part 7: figure 11 label fix
+
+My message (word for word): Yes, fix it
+
+What the AI did: scripts/23_figures.py, figure 11: each value label now runs toward the side of its panel with more room, so "28.50 h, n = 12,913" no longer crosses the left axis line. Checked from the saved table in the scratch folder. No number changed. The AI did not run the script on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 142 - December 13, 2026 - Part 7: figure 11 rerun after the label fix
+
+My message: done
+
+Results (from my run of scripts/23_figures.py): figure 11 redrawn; no label crosses an axis line. Numbers unchanged (missing both values 1,212; all finishers 27.91 h and 49.47%, n = 183,540). (An off-record request for the next prompt is not logged.)
+
+Files changed: documentation/prompt_log.md (figure from my run)
+
+Notes:
+
+
+ENTRY 143 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 8
+
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record): Context: Sub-question [8]: [Two at a time (category by category): does the share of finishers in the top half rise with the number of prior ultras?]. The finding, in my words: [The top-half share rose from 38.79% at 0 prior ultras (n = 11,985) to a peak of 53.31% at 10–24 (n = 51,141), then fell to 46.74% at 50+ (n = 14,085).]. The comparison the reader should see first is [the rise from 0 to 10–24 prior ultras and the fall after it].
+
+Ask: Make a figure that shows [the share of finishers in the top half for each prior-ultras group, with the number of finishers on each bar] as a [bar chart]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+
+Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+
+Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+What the AI did:
+
+* Added a figure 8 section to scripts/23_figures.py: bars of the share in the top half (%) for the six prior-ultras groups used in figure 9 (0, 1-4, 5-9, 10-24, 25-49, 50+), starting at 0. One gray for all bars, the peak group (10-24) darker. Each bar has its share on top and the number of finishers under its group name. Two brackets above the bars give the rise from 0 to the peak and the fall from the peak to 50+ in percentage points. A dashed line marks the share for all finishers. Title: my finding sentence. Caption: rows shown and the data source.
+* The script prints the table behind the figure (rows with top half known, rows in the top half, share) and saves it as output/tables/fig08_summary.csv; same rules as table q08.
+* No prediction asked: the numbers are the ones already in table q08.
+* Checked on the made-up file and drawn from the saved table q08 in the scratch folder; moved the "All finishers" label to the left (it covered the 50+ value). The AI did not run it on the real data.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 144 - December 13, 2026 - Part 7: figure 8 results
+
+My message: done
+
+Results (from my run of scripts/23_figures.py):
+* Share in the top half by prior ultras (rows with top half known, rows in the top half, share): 0: 11,985, 4,649, 38.79%; 1-4: 44,259, 20,552, 46.44%; 5-9: 38,109, 19,191, 50.36%; 10-24: 51,141, 27,265, 53.31%; 25-49: 23,961, 12,550, 52.38%; 50+: 14,085, 6,584, 46.74%.
+* All finishers: 49.47% in the top half (n = 183,540). All match table q08.
+* Saved output/figures/fig08_top_half_by_prior_ultras.png and .pdf and output/tables/fig08_summary.csv.
+(An off-record request for the next prompt is not logged.)
+
+Files changed: documentation/prompt_log.md (figure and table from my run)
+
+Notes:
+
+
+ENTRY 145 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 8
+
+My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template off the record): Context: Figure [8] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+
+Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
+
+Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss.
+
+Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
+
+Verify: After I choose which problems to fix, show the old and new versions side by side.
+
+What the AI did:
+
+* Looked at output/figures/fig08_top_half_by_prior_ultras.png and answered the four questions: axes (top-half share on the vertical axis, prior-ultras groups in order on the horizontal axis, one bar each), color (only a highlight for the peak bar; no size or shape), one panel, types (prior ultras is a whole number grouped into ordered bands, the same bands as figure 9; the share is numeric and starts at 0).
+* Listed five problems, most serious first: 1 the bars are gray, the color the project uses for missing values (figure 11), so a reader could take them for missing data; 2 the groups are unequal in width (0 is one value, 10-24 is fifteen, 50+ has no end) but the bars are evenly spaced, so the shape of the rise and fall depends on the grouping, and only the caption says so; 3 the "-6.57 points" bracket runs from 10-24 to 50+ and skips 25-49 (52.38%), so the fall can look steady when most of it is between 25-49 and 50+ (-5.64 points); 4 "points" can be read as a percent change (a fall of 6.57% of 53.31 would be smaller); 5 the title breaks inside "n = 14,085", and the 46.44% label touches the dashed line.
+* On another chart form (the AI's view): bars from 0 are honest for a share; a dot or line plot with a zoomed axis would show the rise and fall more clearly but repeats the form of figure 9; a line over the ungrouped number of prior ultras would remove the unequal-group problem but would be noisy at high counts with few runners.
+* Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 146 - December 13, 2026 - Part 7: figure 8 bar color
+
+My messages (word for word): why is center bar gray dark but all others are light
+lets make this a different color scheme than gray, what could we use ?
+willl my color suggestion make the chart look like it is still in the same "family" and then once all these questions are ironed out fix the other suggestions
+
+What the AI did:
+* Answered: the darker bar marks the highest share (10-24), a highlight only, stated in the caption.
+* Scored eight candidate bar colors against every color already in the project palette (gender, age, placement, missing gray) with the project's own check. The palette already uses most hues, so no new color is far from all of them for every kind of color vision; the closest were plum (#8e3b74, normal-vision difference 12.4 from the nearest project color) and olive (#6b7a1f, 13.8).
+* Drew figure 8 four ways from the saved table q08 in the scratch folder: now (gray), A plum, B olive, C white bars with a dark outline. Changed nothing in the script; the other four fixes wait until the color is chosen.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 147 - December 13, 2026 - Part 7: figure 8 in olive, with the other four fixes
+
+My messages (word for word): olive
+
+What the AI did:
+* scripts/project_style.py: added two colors for a single measure that is not a category, the share in the top half: SHARE (light olive #b5bf7a) for the bars and SHARE_DARK (dark olive #6b7a1f) for the bar being pointed out; both also go into output/palette.json on the next run of project_style.py.
+* scripts/23_figures.py, figure 8: 1 bars in light olive, the peak group (10-24) in dark olive; 2 the axis label says the groups are not equal (1, 4, 5, 15 and 25 values, then 50 or more); 3 under the "-6.57 points" bracket, the fall step by step ("-0.93, then -5.64"), so 25-49 is not skipped; 4 the caption says the brackets are percentage points and gives an example (38.79% to 53.31% is +14.52 points; as a percent of 38.79 it would be +37.4%); 5 no line break inside "n = 14,085" in the title, and a white box behind each value so the dashed line never touches it. Figures 5, 7, 9 and 11 unchanged.
+* Showed old and new side by side (preview drawn from the saved table q08). The AI did not run the scripts on the real data.
+
+Files changed: scripts/project_style.py, scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 148 - December 13, 2026 - Part 7: figure 8 rerun, palette rerun, commit
+
+My message (word for word): done commit push
+
+Results (from my runs):
+* scripts/23_figures.py: figure 8 redrawn in olive with the fixes; table unchanged (0: 38.79%, n = 11,985 ... 10-24: 53.31%, n = 51,141 ... 50+: 46.74%, n = 14,085; all finishers 49.47%, n = 183,540). Figures 5, 7, 9 and 11 redrawn, numbers unchanged.
+* scripts/project_style.py: all color sets pass (same numbers as before); output/palette.json now holds the two olive colors; style sample redrawn.
+
+What the AI did: ran the end-of-session checklist (files changed since the last commit, files over 50 MB, logs and codebook checked), then committed and pushed the Part 7.2/7.3 figure cycle. No rows or columns changed and no variable was created in the data files, so the wrangling log and codebook need no new rows.
+
+Files changed: documentation/prompt_log.md
+
+Notes:

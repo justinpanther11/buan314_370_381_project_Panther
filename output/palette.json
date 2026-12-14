@@ -5,6 +5,8 @@
   "grid": "#e7e7e7",
   "missing": "#a3a3a3",
   "missing_pattern": "diagonal white stripes",
+  "share": "#b5bf7a",
+  "share_dark": "#6b7a1f",
   "font_family": "DejaVu Sans, Verdana, sans-serif",
   "colors": {
     "gender": {
@@ -12,11 +14,11 @@
       "Male": "#6a4ce2"
     },
     "age_band": {
-      "under 30": "#74c878",
-      "30-39": "#57ab5c",
-      "40-49": "#3a8f42",
-      "50-59": "#1a7426",
-      "60+": "#005905"
+      "under 30": "#5ec962",
+      "30-39": "#1fa088",
+      "40-49": "#2c728e",
+      "50-59": "#424086",
+      "60+": "#440154"
     },
     "avg_tenth": {
       "0.0-0.1": "#0f4a96",

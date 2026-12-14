@@ -31,6 +31,11 @@ MISSING_HATCH = "///"  # ...always drawn with diagonal white stripes, because
                        # the gray alone is too close to placement 0.5-0.6
                        # for red-weak vision (difference 3.1, need 6)
 STRIPE = SURFACE       # stripe color (white)
+# One color for a single measure that is not a category: the share in the top half (figure 8).
+# Olive, chosen 2026-12-13 in place of gray (gray means "missing" in this project).
+# Light olive for the bars, dark olive for the one bar being pointed out.
+SHARE = "#b5bf7a"
+SHARE_DARK = "#6b7a1f"
 
 # ---------------------------------------------------------------- the colors
 # Category names match the labels in scripts/18_explore.py and the q-tables.
@@ -40,13 +45,15 @@ COLORS = {
         "Female": "#cf550d",   # orange
         "Male": "#6a4ce2",     # violet
     },
-    # age groups: ordered -> one hue (green), light = young, dark = old
+    # age groups: ordered -> viridis (green, teal, blue, indigo, purple), light = young,
+    # dark = old. Chosen 2026-12-13 in place of one green: each age is a different hue as
+    # well as a different lightness, so five lines are easier to tell apart.
     "age_band": {
-        "under 30": "#74c878",
-        "30-39": "#57ab5c",
-        "40-49": "#3a8f42",
-        "50-59": "#1a7426",
-        "60+": "#005905",
+        "under 30": "#5ec962",
+        "30-39": "#1fa088",
+        "40-49": "#2c728e",
+        "50-59": "#424086",
+        "60+": "#440154",
     },
     # average past placement in tenths: 0 = always first, 1 = always last.
     # Two-sided: blue = better than the middle (top half), red = worse;
@@ -214,6 +221,7 @@ def check_palette():
 def save_palette_json():
     out = {"surface": SURFACE, "ink": INK, "ink_soft": INK_SOFT, "grid": GRID,
            "missing": MISSING, "missing_pattern": "diagonal white stripes",
+           "share": SHARE, "share_dark": SHARE_DARK,
            "font_family": "DejaVu Sans, Verdana, sans-serif",
            "colors": COLORS, "order": ORDER}
     path = ROOT / "output" / "palette.json"

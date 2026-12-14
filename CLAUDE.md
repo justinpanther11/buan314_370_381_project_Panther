@@ -3,7 +3,7 @@
 This is a course project in exploratory data analysis (BUAN 314-370). I am the analyst and decision-maker. You write the code; I run it. I am not a programmer, so explain what you did in plain English.
 
 ## Running code (my rule; stricter than the course template)
-- Never run analysis code without my explicit go. Write the script, explain each line in plain English, ask me to predict the output, then give me the command and I run it in my terminal. Read the output from my terminal when I say "done".
+- Never run analysis code without my explicit go. Write the script, explain each line in plain English, ask me to predict the output only when the prediction is worth it for learning or exam prep (say so when it is; skip it for reruns that only redraw), then give me the command and I run it in my terminal. Read the output from my terminal when I say "done".
 - Setup commands I have asked for in a prompt (for example Git and GitHub steps) may be run by you, explaining each step in one plain sentence.
 
 ## Tools
