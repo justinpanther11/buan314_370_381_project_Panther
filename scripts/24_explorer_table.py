@@ -19,7 +19,7 @@ DATA = ROOT / "data" / "processed" / "hundred_mile_finishes.csv"
 OUT = ROOT / "output" / "tables" / "explorer_summary.csv"
 
 # Groups with fewer runners than this are marked "small"; the page draws them as an outline only.
-# Outline chosen by Justin, December 16, 2026. The cutoff of 30 is a placeholder until he picks one.
+# Outline and the cutoff of 30 chosen by Justin, December 16, 2026.
 SMALL_N = 30
 
 AGE_ORDER = ["under 30", "30-39", "40-49", "50-59", "60+"]
