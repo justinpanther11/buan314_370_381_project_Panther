@@ -3286,3 +3286,81 @@ What the AI did: ran the end-of-session checklist (files changed since the last 
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 149 - December 16, 2026 - Part 7.4: trial interaction for figure 9
+
+My prompt (word for word):
+Context: Figure 9 shows the median finish time in hours for each band of prior ultras (0, 1-4, 5-9, 10-24, 25-49, 50+), with one line for each age band (under 30, 30-39, 40-49, 50-59, 60+). I think a reader exploring it would want to compare chosen groups, for example turning age bands on and off to compare two at a time, and seeing the median and the number of runners behind each point. I want to find out whether that interaction is worth building before I build it into my HTML report.
+
+Ask: Make a quick trial version with whatever interactive plotting library is fastest in Python, and open it for me. You may install plotly for this.
+
+Constraints: This is a trial, not a deliverable: save it in the scratch folder that Git ignores, and do not polish it. Tell me in two sentences what the interaction lets a reader learn that the static figure does not.
+
+Verify: Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
+
+yes you can install plotly
+
+(An off-record request for the filled-in prompt is not logged.)
+
+What the AI did: installed plotly 7.2.0 (with my approval); wrote scratch/trial_fig09_interactive.py, which reads the saved table output/tables/fig09_summary.csv and the age colors in output/palette.json and draws one line per age band, with a legend that hides or isolates age bands on click and a hover box that gives the age band, prior-ultras group, median hours and n for each point; built it and opened scratch/trial_fig09_interactive.html in the default browser (too large for the app browser pane). Both files are in scratch/, which Git ignores. No data file was read or changed.
+
+Files changed: scratch/trial_fig09_interactive.py and scratch/trial_fig09_interactive.html (not tracked), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 150 - December 16, 2026 - Part 7.5: plan for the HTML versions
+
+My prompt (word for word):
+Context: My HTML report must show the same visualizations as my LaTeX report, each rebuilt in the page's own CSS and JavaScript. At least three must be interactive, and the page needs one explorer in which at least two controls change a chart and a summary number or table. My decision-maker is a runner getting ready for their first 100-mile race, who wants to know how age, number of prior ultras and average past placement relate to finish time and to finishing in the top half. The interactions I found worth building are turning age bands on and off in Figure 9 to compare two at a time, and hovering a point to see its median and the number of runners behind it.
+
+Ask: Write a plan as a table in documentation/interactive_plan.md with one row for every figure in the report, plus the explorer: the sub-question it serves, whether it will be static or interactive in the page, what the reader can do, what changes on screen, and exactly which rows or summary tables of the processed data it needs. For the explorer, name the two controls, their starting values, and the summary that updates.
+
+Constraints: Plan only; build nothing. Each view may need at most about 5,000 data points; where the data are larger, propose a summary or a sample and say what is lost.
+
+Verify: For each interactive view, state the reason for the interaction in one sentence. Flag any view where the same thing could be shown as well without it. Confirm that no report figure is missing from the plan.
+
+(An off-record question sent with this prompt is not logged.)
+
+What the AI did: wrote documentation/interactive_plan.md, a table with one row for each of the six report figures (5, 7, 8, 9, 11, Q12 heat map) plus the explorer. It proposes figures 7, 9 and the Q12 heat map as interactive (only figure 9 was tested in 7.4) and figures 5, 8 and 11 as static. The explorer has two menus, age band (starts at All ages) and prior-ultras group (starts at All); they redraw median finish time by tenth of average past placement and a summary line of rows, median finish hours and top-half share. The explorer needs a new summary table (at most 588 rows) from a numbered script that is not written yet. Every view uses a summary table of 588 rows or fewer, so nothing is sampled. Verify: a reason is given for each interactive view; figure 7 and the heat map are flagged as views that could be shown as well without the interaction; all six report figures are in the plan. Nothing was built.
+
+Files changed: documentation/interactive_plan.md (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 151 - December 16, 2026 - Part 7.5: decisions on the plan; explorer table made
+
+My message (word for word):
+outline, less trustworthy
+write whatever script you need now and we'll run it. commit after questions answered and scripts are ran, you can run it in the terminal
+
+(An off-record question sent before this message is not logged.)
+
+What the AI did: wrote scripts/24_explorer_table.py and ran it in my terminal (with my go). It reads the processed data, changes nothing in it, and saves output/tables/explorer_summary.csv, a 588-row summary for the HTML explorer (age band x prior-ultras group x tenth of average past placement, each with an All choice). Updated documentation/interactive_plan.md with my decision (small groups drawn as an outline only) and the results.
+
+Results (from the run):
+* 588 rows saved.
+* Starting view (both menus at All): all finishers 27.91 h, 90,791 of 183,540 (49.47%) in the top half; tenths match figure 5 (0.0-0.1: 22.16 h, n = 8,858; 0.9-1.0: 29.60 h, n = 2,620); Missing: 28.50 h, n = 12,913, 38.88% in the top half, matching figure 11.
+* 101 combinations have no runners (70 of them in the 0 prior-ultras group, where average past placement is always missing).
+* 67 combinations have 1 to 29 runners and are marked small. The cutoff of 30 was a placeholder at this point (confirmed in Entry 152).
+
+No rows or columns changed in the data files and no variable was created in them, so the wrangling log and codebook need no new rows.
+
+Files changed: scripts/24_explorer_table.py (new), output/tables/explorer_summary.csv (new), documentation/interactive_plan.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 152 - December 16, 2026 - Part 7.5: last two decisions; end of Part 7
+
+My answers (word for word):
+* Small-group cutoff: Fewer than 30
+* Three interactive charts: whatever is the best of the worst if they all are weak
+
+What the AI did: kept the cutoff at fewer than 30 runners (67 explorer bars drawn as outlines). Picked, as its own view, figures 5, 7 and 9 as the interactive figures: figure 5 replaced the Q12 heat map because its hover shows 16 numbers the static figure does not print (8 medians and 8 counts), while the heat map's hover would add only the rows per pair, which a caption covers. Figures 8 and 11 already print every value and n. Figures 5 and 7 stay flagged as views that could be shown nearly as well without the interaction. Updated documentation/interactive_plan.md. Ran the end-of-part checklist (files changed since the last commit, files over 50 MB, logs and codebook checked), then committed and pushed Part 7.4 and 7.5.
+
+Files changed: documentation/interactive_plan.md, documentation/prompt_log.md
+
+Notes:
