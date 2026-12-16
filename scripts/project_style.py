@@ -36,6 +36,13 @@ STRIPE = SURFACE       # stripe color (white)
 # Light olive for the bars, dark olive for the one bar being pointed out.
 SHARE = "#b5bf7a"
 SHARE_DARK = "#6b7a1f"
+# Two-sided scale for correlations, -1 to +1 (figure 12). Chosen 2026-12-16 (option A of three):
+# blue = negative, red = positive, darker = stronger; the middle (0) is near-white, not gray,
+# because gray means "missing". The arms reuse the average-past-placement blues and reds.
+CORR_NEG = ["#0f4a96", "#257de0", "#84b9f3"]   # -1 ... toward 0 (dark to light)
+CORR_MID = "#f7f7f7"
+CORR_POS = ["#f39891", "#d74040", "#8d181d"]   # toward 0 ... +1 (light to dark)
+CORRELATION = CORR_NEG + [CORR_MID] + CORR_POS
 
 # ---------------------------------------------------------------- the colors
 # Category names match the labels in scripts/18_explore.py and the q-tables.
@@ -207,6 +214,22 @@ def check_palette():
             all_ok &= ok
             print(f"  smallest neighbour difference under any deficiency {worst:.1f} "
                   f"(need 6) -> {'PASS' if ok else 'FAIL'}")
+    # the correlation scale: each arm steps away from the middle in even, visible steps,
+    # neighbours differ under every deficiency, and the two ends stay apart
+    print(f"\ncorrelation (two-sided scale, {len(CORRELATION)} colors)")
+    for arm in (CORR_NEG[::-1], CORR_POS):
+        L = [lightness(CORR_MID)] + [lightness(h) for h in arm]
+        steps = np.diff(L)
+        ok = bool(np.all(steps < -0.06))
+        all_ok &= ok
+        print(f"  lightness {' > '.join(f'{x:.2f}' for x in L)}; smallest step "
+              f"{-steps.max():.2f} (need 0.06) -> {'PASS' if ok else 'FAIL'}")
+    worst = min(min(difference(a, b, k) for k in MACHADO) for a, b in zip(CORRELATION, CORRELATION[1:]))
+    ends = min(difference(CORR_NEG[0], CORR_POS[-1], k) for k in ("protan", "deutan"))
+    ok = worst >= 6 and ends >= 8 and difference(CORR_NEG[0], CORR_POS[-1]) >= 15
+    all_ok &= ok
+    print(f"  smallest neighbour difference under any deficiency {worst:.1f} (need 6); ends "
+          f"red/green-weak {ends:.1f} (need 8) -> {'PASS' if ok else 'FAIL'}")
     print(f"\nGray for missing values {MISSING}: contrast vs white {contrast(MISSING):.2f}:1")
     name, hx, kind, d = min(((n, h, k, difference(MISSING, h, k))
                              for c in COLORS.values() for n, h in c.items()
@@ -222,6 +245,7 @@ def save_palette_json():
     out = {"surface": SURFACE, "ink": INK, "ink_soft": INK_SOFT, "grid": GRID,
            "missing": MISSING, "missing_pattern": "diagonal white stripes",
            "share": SHARE, "share_dark": SHARE_DARK,
+           "correlation": {"stops": CORRELATION, "from": -1, "to": 1},
            "font_family": "DejaVu Sans, Verdana, sans-serif",
            "colors": COLORS, "order": ORDER}
     path = ROOT / "output" / "palette.json"

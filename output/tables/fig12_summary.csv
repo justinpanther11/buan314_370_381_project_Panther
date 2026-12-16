@@ -1,0 +1,11 @@
+Variable 1,Variable 2,Correlation,Rows
+Finish time in hours,"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",-0.418,183540
+Finish time in hours,Age in the race year: year minus birth year,0.0991,180963
+Finish time in hours,"Number of ultras the runner finished in earlier calendar years, any distance",-0.0525,183540
+Finish time in hours,Average race_pct over the runner's ranked races in earlier calendar years,0.3132,170627
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Age in the race year: year minus birth year,-0.1704,180963
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)","Number of ultras the runner finished in earlier calendar years, any distance",-0.0019,183540
+"Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)",Average race_pct over the runner's ranked races in earlier calendar years,-0.5147,170627
+Age in the race year: year minus birth year,"Number of ultras the runner finished in earlier calendar years, any distance",0.3171,180967
+Age in the race year: year minus birth year,Average race_pct over the runner's ranked races in earlier calendar years,0.2083,169265
+"Number of ultras the runner finished in earlier calendar years, any distance",Average race_pct over the runner's ranked races in earlier calendar years,-0.0099,170630

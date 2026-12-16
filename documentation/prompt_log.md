@@ -3364,3 +3364,121 @@ What the AI did: kept the cutoff at fewer than 30 runners (67 explorer bars draw
 Files changed: documentation/interactive_plan.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 153 - December 16, 2026 - Part 7: Prompt 7.2, the figure for sub-question 12 (palette first)
+
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record):
+Context: Sub-question [12]: [All together: which of the statement's numeric variables move together with finish time and with the top half?]. The finding, in my words: [The strongest pair not built from each other was average past placement and top half, −0.51 (n = 170,627); average past placement and finish time were 0.31 (n = 170,627), and the closest to 0 was top half and prior ultras, −0.002 (n = 183,540).]. The comparison the reader should see first is [average past placement against the other variables in the finish-time and top-half rows].
+
+Ask: Make a figure that shows [the correlation between every pair of finish time, top half, age, prior ultras and average past placement, with the number in each cell] as a [heat map]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+
+Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+
+Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+propose a divergin color palette
+
+(An off-record request for the filled-in prompt is not logged.)
+
+What the AI did: before building the figure, drafted three diverging palettes (A blue-red, the project's placement colors; B teal-brown; C orange-purple), each with a near-white middle instead of gray (gray means missing in this project). Scored them with the project's color checks and drew a preview of each from the saved table output/tables/q12a_correlation_matrix.csv in the scratchpad (not a project file). No data file was read; the figures script is not changed yet.
+
+Results (from the checks):
+* A blue-red: passes every check (ends 26.0 normal, 20.1 red-weak, 21.6 green-weak; each arm steps 0.17 in lightness; smallest neighbour difference 15.4). Its colors are the same as the average-past-placement colors in figure 5.
+* B teal-brown: fails two checks (red-weak ends 9.7 pass, but the light brown step is 0.04 against 0.06 needed, and the smallest neighbour difference is 5.2 against 6 needed). Its light brown is close to the olive share color (5.4).
+* C orange-purple: fails one check (light orange step 0.05 against 0.06 needed). Its orange is close to the women's orange (5.3).
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 154 - December 16, 2026 - Part 7: Prompt 7.2 for sub-question 12, palette chosen; figure written
+
+My message (word for word): A blue-red
+
+What the AI did: added the blue-red correlation scale to scripts/project_style.py (CORR_NEG, CORR_MID, CORR_POS; near-white middle) with its own pass/fail check, and saved it to palette.json when the style script runs. Added a figure 12 section to scripts/23_figures.py: a 5 x 5 heat map of the pairwise correlations among finish time, top half, age, prior ultras and average past placement, each cell printed to two decimals, codebook labels and units on both axes, a color bar from -1 to 1, my finding sentence as the title, and a caption with the rows (169,265 to 183,540 by pair) and the source. Saves fig12_correlation_heatmap.png/.pdf and output/tables/fig12_summary.csv (the 10 pairs with their rows). Checked the layout in the scratchpad from the saved Q12 tables only; the scripts were not run on the data.
+
+Files changed: scripts/project_style.py, scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 155 - December 16, 2026 - Part 7: figure 12 run
+
+My message (word for word): done
+
+Results (from my runs):
+* scripts/project_style.py: all color sets pass; the new correlation scale steps 0.17 in lightness on each side, smallest neighbour difference 15.4, ends 20.1 apart for red/green-weak vision. Saved output/palette.json and the style sample.
+* scripts/23_figures.py: figures 5, 7, 8, 9 and 11 redrawn with the same numbers as before. Figure 12 table, 10 pairs (correlation, rows): finish time and top half −0.4180 (183,540); finish time and age 0.0991 (180,963); finish time and prior ultras −0.0525 (183,540); finish time and average past placement 0.3132 (170,627); top half and age −0.1704 (180,963); top half and prior ultras −0.0019 (183,540); top half and average past placement −0.5147 (170,627); age and prior ultras 0.3171 (180,967); age and average past placement 0.2083 (169,265); prior ultras and average past placement −0.0099 (170,630). These match table q12a from Part 6. Saved output/figures/fig12_correlation_heatmap.png/.pdf and output/tables/fig12_summary.csv.
+
+Files changed: output/figures/fig12_correlation_heatmap.png and .pdf (new), output/tables/fig12_summary.csv (new), output/palette.json, output/figures/style_sample.png and .pdf, figures 5, 7, 8, 9 and 11 (redrawn), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 156 - December 16, 2026 - Part 7: Prompt 7.3, review of figure 12
+
+My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template off the record): Context: Figure [12] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+
+Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
+
+Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss.
+
+Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
+
+Verify: After I choose which problems to fix, show the old and new versions side by side.
+
+(An off-record request for the filled-in prompt is not logged.)
+
+What the AI did: reviewed output/figures/fig12_correlation_heatmap.png, answered the four questions, and listed five problems, most serious first: (1) the sign of average past placement runs backwards (0 = first), so its blue −0.51 with top half and red 0.31 with finish time can be read as bad when they mean better past placement goes with a better result; (2) the five diagonal 1.00 cells are the darkest in the figure and carry no information; (3) the axis label for average past placement is the codebook's "Average race_pct over the runner's ranked races...", which does not match "average past placement" in the title; (4) every pair appears twice, so 20 colored cells show 10 numbers, and the comparison I want first is spread across a row and a column; (5) top half and prior ultras prints as −0.00 while the title says −0.002. Said whether a different chart form would make the comparison easier. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 157 - December 16, 2026 - Part 7: heat map or dot chart for figure 12
+
+My question (word for word): ifeel like with the pros and cons the heat map's benefits still outweigh the dot chart, thoughts?
+
+What the AI did: gave its view, labeled as its own: the heat map's one job the dot chart cannot do is showing the predictor-to-predictor pairs, and four of the five problems can be fixed inside the heat map (show each pair once with no diagonal, relabel average past placement, add which way is better, print −0.002). The choice is mine. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 158 - December 16, 2026 - Part 7: which form tells the figure 12 story better
+
+My question (word for word): what explains the story better? if readability is harder on the heat map but it explains the information better then thats a limitation but for a reason
+
+What the AI did: compared each form against my finding sentence and sub-question 12, labeled as its view: all three pairs in my title, and the pairs sub-question 12 asks about, are a target with a predictor, which both forms show; the pairs only the heat map shows (predictor with predictor) are not in my title. Gave options without choosing. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 159 - December 16, 2026 - Part 7: figure 12 as both a dot chart and a heat map
+
+My message (word for word): lets do both
+
+What the AI did: added a dot chart to the figure 12 section of scripts/23_figures.py, after the heat map. Two panels (finish time; top half), one row per predictor (age, prior ultras, average past placement, with n under each), each dot the correlation on an axis from −1 to 1 with a line back to 0, dots colored with the same blue-red scale, values printed (−0.002 shown to three decimals). Title: my finding sentence. The caption says that for average past placement a lower number is better and what a negative value with the top half means. Saves fig12_correlations_with_targets.png/.pdf; the heat map file stays and is kept for Part 8. Tested in the scratchpad from the saved Q12 tables only and showed the heat map and the dot chart side by side. The heat map itself is unchanged.
+
+Files changed: scripts/23_figures.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 160 - December 16, 2026 - Part 7: figure 12 dot chart run; Part 7 committed
+
+My message (word for word): done
+
+Results (from my run): scripts/23_figures.py redrew figures 5, 7, 8, 9 and 11 with the same numbers, saved the heat map again, and saved the dot chart fig12_correlations_with_targets.png/.pdf. Dot chart table (correlation, rows): finish time with age 0.0991 (180,963), with prior ultras −0.0525 (183,540), with average past placement 0.3132 (170,627); top half with age −0.1704 (180,963), with prior ultras −0.0019 (183,540), with average past placement −0.5147 (170,627). These match table q12a from Part 6.
+
+What the AI did: updated documentation/interactive_plan.md so report figure 12 is the dot chart (static) and the heat map is listed as kept for Part 8, not a report figure. Ran the end-of-part checklist (files changed since the last commit, files over 50 MB, logs and codebook checked: no data rows or columns changed and no variable created, so the wrangling log and codebook need nothing), then committed and pushed.
+
+Files changed: documentation/interactive_plan.md, documentation/prompt_log.md
+
+Notes:

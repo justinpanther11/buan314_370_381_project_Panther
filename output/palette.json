@@ -7,6 +7,19 @@
   "missing_pattern": "diagonal white stripes",
   "share": "#b5bf7a",
   "share_dark": "#6b7a1f",
+  "correlation": {
+    "stops": [
+      "#0f4a96",
+      "#257de0",
+      "#84b9f3",
+      "#f7f7f7",
+      "#f39891",
+      "#d74040",
+      "#8d181d"
+    ],
+    "from": -1,
+    "to": 1
+  },
   "font_family": "DejaVu Sans, Verdana, sans-serif",
   "colors": {
     "gender": {

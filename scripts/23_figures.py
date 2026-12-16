@@ -15,7 +15,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from project_style import use_style, COLORS, ORDER, INK, INK_SOFT, MISSING, MISSING_HATCH, SHARE, SHARE_DARK
+from project_style import (use_style, COLORS, ORDER, INK, INK_SOFT, MISSING, MISSING_HATCH, SHARE, SHARE_DARK,
+                           CORRELATION, lightness)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "processed" / "hundred_mile_finishes.csv"
@@ -445,3 +446,107 @@ caption(ax, f"Bars start at 0. Darker bar = the highest share. Dashed line = all
             f"give the change in percentage points (38.79% to 53.31% is +14.52 points; as a percent of "
             f"38.79 it would be +37.4%). Rows shown: {len(rows8):,} finishers with a top-half value.")
 save(fig, "fig08_top_half_by_prior_ultras")
+
+
+# ================================================================ Figure 12
+# Sub-question 12: which of the statement's numeric variables move together with finish time
+# and with the top half? Same pairwise rule as table q12a in scripts/18_explore.py: each pair
+# uses every row where both values are known.
+from matplotlib.colors import LinearSegmentedColormap, to_hex
+
+VARS12 = ["finish_hours", "top_half", "age", "prior_ultras", "avg_past_pct"]
+corr12 = df[VARS12].corr()
+known12 = df[VARS12].notna().astype(int)
+rows12 = known12.T @ known12                       # rows where both values of a pair are known
+
+pairs12 = pd.DataFrame([{"Variable 1": LABEL[a], "Variable 2": LABEL[b],
+                         "Correlation": corr12.loc[a, b], "Rows": int(rows12.loc[a, b])}
+                        for i, a in enumerate(VARS12) for b in VARS12[i + 1:]])
+print("\nFigure 12: correlation for every pair (each uses the rows where both values are known)")
+print(pairs12.round(4).to_string(index=False))
+pairs12.round(4).to_csv(TABLES / "fig12_summary.csv", index=False)
+
+
+def short12(v, width):
+    """The codebook label up to its first colon or comma, wrapped, with the unit from the codebook."""
+    name = LABEL[v].split(":")[0].split(",")[0]
+    unit = {"top_half": "1 = yes, 0 = no", "avg_past_pct": "0 = first, 1 = last"}.get(v, UNIT[v])
+    return textwrap.fill(name, width) + f"\n({unit})"
+
+
+title12 = ("The strongest pair not built from each other was average past placement and top half, "
+           "−0.51 (n = 170,627); average past placement and finish time were 0.31 (n = 170,627), "
+           "and the closest to 0 was top half and prior ultras, −0.002 (n = 183,540).")
+
+cmap12 = LinearSegmentedColormap.from_list("correlation", CORRELATION)
+fig, ax = plt.subplots(figsize=(6.5, 6.6))
+im = ax.imshow(corr12.values, cmap=cmap12, vmin=-1, vmax=1)
+for i in range(len(VARS12)):
+    for j in range(len(VARS12)):
+        v = corr12.values[i, j]
+        ink = "white" if lightness(to_hex(cmap12((v + 1) / 2))) < 0.6 else INK
+        ax.text(j, i, f"{v:.2f}".replace("-", "−"), ha="center", va="center", fontsize=11, color=ink)
+# x labels flat and narrow so neighbours never overlap; y labels a little wider
+ax.set_xticks(range(len(VARS12)), [short12(v, 13) for v in VARS12], fontsize=7.5, va="top")
+ax.set_yticks(range(len(VARS12)), [short12(v, 20) for v in VARS12], fontsize=8)
+ax.grid(False)
+for side in ("left", "bottom"):
+    ax.spines[side].set_visible(False)
+ax.tick_params(length=0)
+bar = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.03, ticks=[-1, -0.5, 0, 0.5, 1])
+bar.ax.set_yticklabels(["−1", "−0.5", "0", "0.5", "1"], fontsize=9)
+bar.set_label("Correlation (blue = negative, red = positive)", fontsize=9.5)
+bar.outline.set_visible(False)
+ax.set_xlabel(" ")                                   # anchor for the caption
+ax.set_title(textwrap.fill(title12.replace("n = ", "n\u00a0=\u00a0"), 72), fontsize=12,
+             fontweight="normal", loc="left")
+caption(ax, f"Each cell is the Pearson correlation for one pair, using every row where both values "
+            f"are known, so the rows differ by pair: {pairs12['Rows'].min():,} to "
+            f"{pairs12['Rows'].max():,} (each pair's rows are in fig12_summary.csv). "
+            f"0 = no straight-line link; the diagonal is each variable with itself (1).")
+save(fig, "fig12_correlation_heatmap")
+
+# ---------------------------------------------------------------- Figure 12, dot chart (report version)
+# Chosen 2026-12-16 after the 7.3 review: the dot chart goes in the report because every pair in the
+# finding is a target with a predictor; the heat map above is kept for Part 8 (predictors with each other).
+TARGETS12 = ["finish_hours", "top_half"]
+PREDICTORS12 = ["age", "prior_ultras", "avg_past_pct"]
+dots12 = pairs12[pairs12["Variable 1"].isin([LABEL[t] for t in TARGETS12])
+                 & pairs12["Variable 2"].isin([LABEL[p] for p in PREDICTORS12])]
+print("\nFigure 12 (dot chart): each target with each predictor")
+print(dots12.round(4).to_string(index=False))
+
+
+def r_text(v):
+    """Two decimals, or three when two would round to 0.00; a real minus sign."""
+    return (f"{v:.3f}" if abs(v) < 0.005 else f"{v:.2f}").replace("-", "−")
+
+
+NAMES12 = {"age": "Age (years)", "prior_ultras": "Prior ultras (races)",
+           "avg_past_pct": "Average past placement\n(0 = first, 1 = last)"}
+fig, axes = plt.subplots(1, 2, figsize=(6.5, 5.0), sharey=True)
+fig.subplots_adjust(top=0.70, wspace=0.12)       # room above the panels for the title
+y12 = np.arange(len(PREDICTORS12))[::-1]               # average past placement at the bottom, near the x-axis
+for ax, t in zip(axes, TARGETS12):
+    ax.axvline(0, color=INK_SOFT, lw=1, zorder=1)
+    for yi, p in zip(y12, PREDICTORS12):
+        v = corr12.loc[t, p]
+        ax.hlines(yi, 0, v, color="#cfcfcf", lw=2, zorder=2)                     # stem from 0
+        ax.scatter(v, yi, s=90, color=cmap12((v + 1) / 2), edgecolor=INK, lw=0.8, zorder=3)
+        ax.text(v, yi + 0.2, r_text(v), ha="center", va="bottom", fontsize=10, color=INK)
+    ax.set_xlim(-1, 1)
+    ax.set_xticks([-1, -0.5, 0, 0.5, 1], ["−1", "−0.5", "0", "0.5", "1"], fontsize=9.5)
+    ax.set_ylim(-0.6, len(PREDICTORS12) - 0.3)
+    ax.set_title(short12(t, 22), fontsize=9.5, fontweight="bold", loc="left")
+    ax.grid(axis="y", visible=False)
+axes[0].set_yticks(y12, [f"{NAMES12[p]}\nn = {int(rows12.loc['finish_hours', p]):,}" for p in PREDICTORS12],
+                   fontsize=9)
+fig.supxlabel("Correlation with the target (0 = no straight-line link)", fontsize=10.5, y=0.02)
+axes[0].set_xlabel(" ")                                   # anchor for the caption
+fig.suptitle(textwrap.fill(title12.replace("n = ", "n\u00a0=\u00a0"), 72), fontsize=12,
+             x=0.02, ha="left", va="top", y=0.99)
+caption(axes[0], "Each dot is the Pearson correlation of a target with one predictor, using every row "
+                 "where both are known (n under each predictor; the same for both targets). For average "
+                 "past placement a lower number is better, so a negative value with the top half means "
+                 "runners with better past placements were more often in the top half.")
+save(fig, "fig12_correlations_with_targets")
