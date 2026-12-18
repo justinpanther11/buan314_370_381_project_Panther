@@ -3482,3 +3482,428 @@ What the AI did: updated documentation/interactive_plan.md so report figure 12 i
 Files changed: documentation/interactive_plan.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 161 - December 16, 2026 - Part 8: when the prediction is made
+
+My question (word for word): when is the prediction madE?
+
+What the AI did: pointed to the [WHEN] blank in course Prompt 8.1 and quoted what my predictive problem statement in documentation/proposal.md says about timing; the choice of wording is mine. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 162 - December 16, 2026 - Part 8: Prompt 8.1, plan the two models
+
+My prompt (course Prompt 8.1, word for word):
+Context: My predictive problem statement is: [Predictive: For the runner that signs up for a 100 mile race that day can use only their own history (# of prior ultras, avg prior placing, past finish times of 100 milers, age) to run a regression to predict finish time in hours and predict the yes/no target of finishing in the top-half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at specific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. Why its valuable for the yes/no target of top-half because they can choose to compete or just finish strong. one row being an athlete_id+race_id (2 variables-composite key) and the population is race finishes (183,544) in 100 mile races from 1870 to 2022 worldwide.]. The prediction is made at this moment: [when the runner signs up for the race, before it starts]. My numeric target is [finish time]. My yes-or-no target is [fill in for me], with [top half] counted as yes. The correlation matrix is in output/tables.
+
+Ask: For each target, propose up to six candidate predictors from the processed data, with the correlation or the difference in group averages that supports each. Flag any candidate that would not be known at the moment of prediction, any that is another version of the target, and any two candidates correlated with each other above 0.8.
+
+Constraints: Fit nothing yet. Include categorical candidates as well as numeric ones. The choice of predictors is mine.
+
+Verify: Show the evidence for each candidate as a number, with the count of rows behind it.
+
+(An off-record request to fix my predictive statement is not logged.)
+
+What the AI did: filled in the yes-or-no target as top_half (1 = finished in the top half of the race). Found most of the evidence already saved (output/tables/q12c_full_correlation_matrix.csv and q12d_full_correlation_counts.csv). Wrote scripts/25_predictor_candidates.py to add the rest: each numeric candidate's correlation with both targets with its rows, any candidate pair above 0.8, and mean finish time and top-half share by group for the categorical candidates (gender, race country, runner nationality). Tested it on fake data in the scratchpad only. It fits nothing and changes no data.
+
+Files changed: scripts/25_predictor_candidates.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 163 - December 16, 2026 - Part 8: Prompt 8.1 rerun with my fixed statement; results
+
+My prompt (course Prompt 8.1, word for word, sent again with my fixed predictive statement):
+Context: My predictive problem statement is: Predictive: [When a runner signs up for a 100 mile race, they can use only their own history from earlier calendar years (# of prior ultras, # of prior 100 milers, avg prior placing, age) to run a regression to predict finish time in hours and to predict the yes/no target of finishing in the top half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at specific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. Why it's valuable for the yes/no target of top half is because they can choose to compete or just finish strong. One row is an athlete_id + race_id (2 variables, a composite key) and the population is race finishes (183,544) in 100 mile races from 1870 to 2022 worldwide.]. The prediction is made at this moment: [when the runner signs up for the race, before it starts]. My numeric target is [finish time]. My yes-or-no target is [fill in for me], with [top half] counted as yes. The correlation matrix is in output/tables.
+
+(Ask, Constraints and Verify as in Entry 162.)
+
+My prediction (word for word): small gap because top half is within each race and top half is always close to 50%
+
+Results (from my run of scripts/25_predictor_candidates.py):
+* Race country, share in the top half: from 48.58% (AUS, n = 2,390) to 49.89% (FRA, n = 8,908); gaps from USA (49.53%, n = 123,446) between −0.95 and +0.36 points.
+* Numeric, r with finish time / top half (rows): age 0.0991 / −0.1704 (180,963); prior_ultras −0.0525 / −0.0019 (183,540); prior_100s −0.0440 / −0.0018 (183,540); avg_past_pct 0.3132 / −0.5147 (170,627); year 0.1726 / 0.0009 (183,540); distance_mi −0.1232 / 0.0003 (183,540); birth_year 0.0523 / 0.1251 (180,963); race_size and n_finishers_stated 0.4523 / 0.0053 (183,540); race_pct 0.4923 / −0.8656 (183,540).
+* Pairs above 0.8: race_size and n_finishers_stated, 1.0 (183,544).
+* Gender: men mean 28.67 h, 52.03% in the top half (n = 148,770); women 28.94 h, 38.49% (n = 34,770).
+* Race country, mean finish time: from 22.76 h (RSA, n = 5,743) to 44.12 h (FRA, n = 8,908); USA 27.48 h (n = 123,446).
+* Runner nationality, top-half share gaps from USA (49.18%, n = 116,629): −1.33 (GER) to +3.02 points (CAN).
+
+What the AI did: proposed six candidates for each target with the evidence and rows above, and flagged candidates not known at sign-up (race_size, n_finishers_stated), versions of the target (race_pct, performance_raw, and each target for the other), the pair above 0.8, and candidates that are race facts rather than the runner's own history named in my statement. Fitted nothing. The choice is mine.
+
+Files changed: output/tables/p8_1a_numeric_candidates.csv and p8_1b_categorical_candidates.csv (new, from my run), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 163 - December 16, 2026 - Part 8: Prompt 8.1 rerun with my fixed statement; results
+
+My prompt (course Prompt 8.1, word for word, sent again with my fixed predictive statement):
+Context: My predictive problem statement is: Predictive: [When a runner signs up for a 100 mile race, they can use only their own history from earlier calendar years (# of prior ultras, # of prior 100 milers, avg prior placing, age) to run a regression to predict finish time in hours and to predict the yes/no target of finishing in the top half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at specific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. Why it's valuable for the yes/no target of top half is because they can choose to compete or just finish strong. One row is an athlete_id + race_id (2 variables, a composite key) and the population is race finishes (183,544) in 100 mile races from 1870 to 2022 worldwide.]. The prediction is made at this moment: [when the runner signs up for the race, before it starts]. My numeric target is [finish time]. My yes-or-no target is [fill in for me], with [top half] counted as yes. The correlation matrix is in output/tables.
+
+(Ask, Constraints and Verify as in Entry 162.)
+
+My prediction (word for word): small gap because top half is within each race and top half is always close to 50%
+
+Results (from my run of scripts/25_predictor_candidates.py):
+* Race country, share in the top half: from 48.58% (AUS, n = 2,390) to 49.89% (FRA, n = 8,908); gaps from USA (49.53%, n = 123,446) between −0.95 and +0.36 points.
+* Numeric, r with finish time / top half (rows): age 0.0991 / 0.1704 (180,963); prior_ultras 0.0525 / 0.0019 (183,540); prior_100s 0.0440 / 0.0018 (183,540); avg_past_pct 0.3132 / 0.5147 (170,627); year 0.1726 / 0.0009 (183,540); distance_mi 0.1232 / 0.0003 (183,540); birth_year 0.0523 / 0.1251 (180,963); race_size and n_finishers_stated 0.4523 / 0.0053 (183,540); race_pct 0.4923 / 0.8656 (183,540).
+* Pairs above 0.8: race_size and n_finishers_stated, 1.0 (183,544).
+* Gender: men mean 28.67 h, 52.03% in the top half (n = 148,770); women 28.94 h, 38.49% (n = 34,770).
+* Race country, mean finish time: from 22.76 h (RSA, n = 5,743) to 44.12 h (FRA, n = 8,908); USA 27.48 h (n = 123,446).
+* Runner nationality, top-half share gaps from USA (49.18%, n = 116,629): 1.33 (GER) to +3.02 points (CAN).
+
+What the AI did: proposed six candidates for each target with the evidence and rows above, and flagged candidates not known at sign-up (race_size, n_finishers_stated), versions of the target (race_pct, performance_raw, and each target for the other), the pair above 0.8, and candidates that are race facts rather than the runner's own history named in my statement. Fitted nothing. The choice is mine.
+
+Files changed: output/tables/p8_1a_numeric_candidates.csv and p8_1b_categorical_candidates.csv (new, from my run), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 164 - December 16, 2026 - Part 8: candidate list, short form
+
+My prompt (word for word): neatly write me a list of the predictors for each model, dont overload the explanations with words. concise explanations, then i will start the sentence for each with "why i believe this predictor will matter is because ___"
+
+What the AI did: listed the six candidates for each model from Entry 163 with a one-line description and its evidence. Wrote none of my "why" sentences. Changed nothing else.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 165 - December 16, 2026 - Part 8: my choice of predictors
+
+My message (word for word):
+Model 1: finish time (hours) keep:
+
+1. Average past placement (numeric): 0 = first, 1 = last. r = 0.31 (n = 170,627)
+2. Race year (numeric): r = 0.17 (n = 183,540)
+3. Age (numeric): years, in the race year. r = 0.10 (n = 180,963)
+4. Prior ultras (numeric): count from earlier years. r = −0.05 (n = 183,540)
+
+
+Model 2: top half (1 = yes) keep:
+
+1. Average past placement (numeric): r = −0.51 (n = 170,627)
+2. Age (numeric): r = −0.17 (n = 180,963)
+3. Runner nationality (categorical): −1.33 to +3.02 points vs USA
+4. Prior 100s (numeric): count of earlier 100-milers. r = −0.002 (n = 183,540)
+
+
+
+if you have to keep a categorical or if its beneficial to have a categorical variable for analysis then keep gender
+
+What the AI did: answered my condition. A categorical predictor is required across the two models (course rule) and runner nationality in model 2 already meets it. By the evidence, gender has the larger top-half gap (men 52.03%, n = 148,770; women 38.49%, n = 34,770; −13.55 points) than nationality (−1.33 to +3.02 points), so under my rule gender is kept, added to model 2. Flagged: nationality has 125 codes, so it would need a grouping (a recode that needs my approval); race year, gender and nationality are not the runner's own history named in my predictive statement.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 166 - December 16, 2026 - Part 8: final choice of predictors
+
+My message (word for word): drop nationality and use prior ultras in both models and we can use gender
+drop race year. everything else is good
+
+(An off-record request for a grade on my choices, and the AI's suggestions, are not logged.)
+
+What the AI did: recorded the final predictors. Model 1 (finish time, hours): average past placement, age, prior ultras. Model 2 (top half, 1 = yes): average past placement, age, prior ultras, gender. Gender is the categorical predictor across the two models.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 167 - December 17, 2026 - Part 8: reading a negative correlation
+
+My question (word for word): so when i see R=-0.17 for age and top half does that mean as age goes down chances for top haldf go up?
+
+What the AI did: explained the sign and size of a correlation using age and top half, r = −0.17 (n = 180,963). Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 168 - December 17, 2026 - Part 8: my reasons for each predictor
+
+My message (word for word): done (with my finished sentences pasted; they are saved word for word in documentation/predictor_reasons.md, which I wrote myself)
+
+(Off-record questions about reading the correlations for age, prior ultras and gender, and the AI's answers, are not logged.)
+
+What the AI did: checked that documentation/predictor_reasons.md holds my sentences. It did not rewrite any of them. It pointed out three places where a sentence states a number or a coding that differs from the saved results, for me to decide on. Changed nothing.
+
+Files changed: documentation/predictor_reasons.md (written by me), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 169 - December 17, 2026 - Part 8: Prompt 8.2, fit model 1 (finish time)
+
+My prompt (course Prompt 8.2, word for word; the AI drafted the filled-in template off the record, and I added gender to it after an off-record question):
+Context: My numeric target is [finish time in hours (finish_hours), hours]. The predictors I chose are [average past placement (avg_past_pct, 0 = first, 1 = last), age (age, years), prior ultras (prior_ultras, races), gender (female: 1 = female, 0 = male)]. The processed data are in data/processed.
+
+Ask: Add a modeling script that fits a linear regression of the target on those predictors, using all rows of the processed data. Save the table of estimates in output/tables. Write out the fitted equation with the estimated numbers. Report R-squared, the root mean squared error in the target's units, and the number of rows used. Save two figures in the project style: predicted against actual with a 45-degree line, and prediction errors against predicted values.
+
+Constraints: Ordinary linear regression only. Do not split the data, add or drop predictors, or transform variables unless I ask. Say how many rows were left out for missing values and which variable caused it. For each categorical predictor, name the category the others are compared with. Do not interpret the results.
+
+Verify: Pick three rows of the processed data. For each, show the predictor values, the prediction worked out step by step from the fitted equation, and the actual value.
+
+What the AI did: wrote scripts/26_models.py (statsmodels, already installed). For model 1 it reports the rows missing each variable and the rows used, fits finish time on average past placement, age, prior ultras and female (men are the comparison group), saves the estimates (output/tables/model1_estimates.csv) and the fit (model1_fit.csv), prints the fitted equation with codebook labels, R-squared, the root mean squared error in hours and the rows used, works out three rows (picked with seed 314) step by step, and saves two figures: model1_predicted_vs_actual and model1_errors_vs_predicted (PNG and PDF; hexagons count the finishes because there are too many points to draw one by one). Tested on fake data in the scratchpad only; not run on the real data.
+
+Files changed: scripts/26_models.py (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 170 - December 17, 2026 - Part 8: model 1 run
+
+My prediction and message (word for word): im not sure how many rows left out but lets say 0.15, sanity check me and explain why i am or am not right
+
+done
+
+Results (from my run of scripts/26_models.py):
+* Rows: 183,544 in all; missing finish_hours 4, avg_past_pct 12,914, age 2,577, prior_ultras 0, female 0; missing more than one 1,213. Rows left out: 14,282; rows used: 169,262.
+* Fitted equation: predicted finish time (hours) = 22.5056 + 9.6844 x average past placement + 0.0488 x age − 0.0136 x prior ultras − 0.7218 x female (1 = female, 0 = male; women compared with men). All four p-values print as 0.0.
+* R-squared 0.1050; root mean squared error 6.55 hours; rows used 169,262.
+* Check rows (seed 314): row 132939 predicted 29.1737 h, actual 32.5522 h; row 119263 predicted 28.0623 h, actual 23.6803 h; row 142751 predicted 29.2524 h, actual 30.3664 h. Each hand calculation matched the model's prediction.
+* Saved output/tables/model1_finish_time_estimates.csv and model1_fit.csv, and output/figures/model1_predicted_vs_actual and model1_errors_vs_predicted (PNG and PDF).
+
+What the AI did: compared my prediction with the result and explained why R-squared stayed near the single strongest predictor's squared correlation, and where the 14,282 rows left out come from. Did not interpret the slopes.
+
+Files changed: output/tables/model1_finish_time_estimates.csv, model1_fit.csv, output/figures/model1_predicted_vs_actual.png/.pdf, model1_errors_vs_predicted.png/.pdf (new, from my run), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 171 - December 17, 2026 - Part 8: Prompt 8.3, fit model 2 (top half)
+
+My prompt (course Prompt 8.3, word for word; the AI drafted the filled-in template off the record):
+Context: My yes-or-no target is [top half (top_half)], coded 1 for [finishing in the top half of the race (race_pct of 0.5 or less)] and 0 otherwise. The predictors I chose are [average past placement (avg_past_pct, 0 = first, 1 = last), age (age, years), prior ultras (prior_ultras, races), gender (female: 1 = female, 0 = male)].
+
+Ask: In the modeling script, create the 0 and 1 target and record its coding in the codebook. Fit a linear regression of it on those predictors using all rows: a linear probability model. Save the table of estimates and write out the fitted equation. Report R-squared; the smallest and largest predicted probability; and the number and share of predictions below 0 or above 1. Then, calling a prediction of 0.5 or more a yes, give the two-by-two table of predicted against actual and the share classified correctly, next to the share that would be correct by always guessing the more common category. Save a figure of predicted probability for the actual yes rows and the actual no rows.
+
+Constraints: Linear regression only; no other kind of model. Do not trim, round or cap the predicted probabilities. Keep the cutoff at 0.5. The rules on rows and predictors are the same as for the numeric model.
+
+Verify: Show the share of yes rows in the data next to the average predicted probability. In a linear regression the two should be equal.
+
+What the AI did: the 0/1 target already exists (top_half, cleaning step 25 in scripts/13_clean.py) and the codebook already records its coding (1 if race_pct is 0.5 or less, else 0), so nothing new was created; the script checks that the coding holds. Added a model 2 section to scripts/26_models.py: rows missing each variable and rows used; a linear probability model of top_half on average past placement, age, prior ultras and female (men are the comparison group); estimates (output/tables/model2_top_half_estimates.csv); the fitted equation; R-squared; smallest and largest predicted probability; the number and share below 0 and above 1 (not trimmed or capped); the two-by-two table at 0.5 (model2_confusion_table.csv); the share correct next to always guessing the more common category; the share of yes rows next to the average predicted probability; model2_fit.csv; and a figure of predicted probability in two panels, actual top half and actual not (model2_predicted_probability, PNG and PDF). Tested on fake data in the scratchpad only; not run on the real data.
+
+Files changed: scripts/26_models.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 172 - December 17, 2026 - Part 8: model 2 run
+
+My message (word for word): done
+(No prediction was given for this run.)
+
+Results (from my run of scripts/26_models.py; model 1 numbers unchanged):
+* Coding check: top_half is 0 or 1 and is 1 exactly when race_pct <= 0.5, for 183,540 rows.
+* Rows: 183,544 in all; missing top_half 4, avg_past_pct 12,914, age 2,577; missing more than one 1,213. Rows left out: 14,282; rows used: 169,262.
+* Fitted equation: predicted probability of the top half = 1.2136 − 1.1240 x average past placement − 0.0049 x age + 0.0002 x prior ultras − 0.0200 x female (women compared with men). All p-values below 0.00001.
+* R-squared 0.2726.
+* Predicted probability from −0.2696 to 1.1111; below 0: 4,195 (2.48%); above 1: 1,706 (1.01%).
+* Two-by-two at 0.5: actual 0 called 0: 60,352; actual 0 called 1: 23,712; actual 1 called 0: 22,468; actual 1 called 1: 62,730. Share correct 72.72% (123,082 of 169,262); always guessing the more common category (top half) 50.33%.
+* Share of yes rows 0.503350; average predicted probability 0.503350.
+* Saved output/tables/model2_top_half_estimates.csv, model2_confusion_table.csv, model2_fit.csv and output/figures/model2_predicted_probability (PNG and PDF).
+
+Files changed: the model 2 tables and figure above (new, from my run), model 1 tables and figures (redrawn, same numbers), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 173 - December 17, 2026 - Part 8: why a linear probability model can go below 0 or above 1; what "share classified correctly" means
+
+My message (word for word): i did not send a prediction because i did not believe that it was possible to have a probability below zero or above 1. i dont understand prediction #1
+
+What the AI did: explained, with model 2's own equation and numbers, why a straight line fitted to a 0/1 target can predict below 0 or above 1, and what the share classified correctly at the 0.5 cutoff counts. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 174 - December 17, 2026 - Part 8: the model's share correct against the baseline
+
+My message (word for word): so instead of 50 its 50.33 , so .33 % better than a coin flip
+
+What the AI did: separated the three numbers: a coin flip (50%), always guessing the more common category (50.33%) and model 2 (72.72%); the model is 22.39 percentage points above the always-guess rule. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 175 - December 17, 2026 - Part 8: Prompt 8.4, scenario predictions
+
+My prompt (course Prompt 8.4, word for word except one word removed for privacy, under the CLAUDE.md rule of no personal information in any file; the AI drafted the template off the record and I chose the cases; I attached a screenshot of a race result, not saved):
+Context: Both models are fitted. Three cases my decision-maker would ask about, each with a value for every predictor: [CASE 1 [one word removed for privacy]: a newer ultrarunner: average past placement 0.150602, age 28, 1 prior ultras, male], [CASE 2: an experienced runner: average past placement 0.30, age 40, 15 prior ultras, female], [CASE 3: a veteran: average past placement 0.45, age 55, 60 prior ultras, male].
+
+Ask: Give the prediction from each model for each case in one table: the numeric target in its units, and the yes-or-no target as a probability. Save the table in output/tables.
+
+Constraints: Flag any case in which a predictor value lies outside the range seen in the data; that prediction reaches beyond the data. Do not adjust any prediction.
+
+Verify: For one case, show the arithmetic from the fitted equation.
+
+My prediction (word for word): prediction case I finish time would be around 24-30 hrs and for case II probably faster, potentially both in top half
+
+(An off-record question sent with the prediction is not logged.)
+
+What the AI did: added a scenario section to scripts/26_models.py: the three cases, the range of each predictor in the 169,262 rows the models used, each case's predicted finish time (model 1) and predicted probability of the top half (model 2), a flag for any value outside the range, the table saved as output/tables/scenario_predictions.csv, and case 1 worked out from both fitted equations. Tested on fake data in the scratchpad only; not run on the real data yet.
+
+Files changed: scripts/26_models.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 176 - December 17, 2026 - Part 8: scenario predictions run
+
+My message (word for word): done
+
+Results (from my run of scripts/26_models.py; models 1 and 2 unchanged):
+* Range of each predictor in the 169,262 rows used: average past placement 0.00182 to 1; age 10 to 90; prior ultras 1 to 1,454; female 0 to 1. No case is outside the range.
+* Case 1 (a newer ultrarunner; 0.150602, 28, 1 prior ultra, male): 25.3177 h; probability of the top half 0.9082.
+* Case 2 (an experienced runner; 0.30, 40, 15, female): 26.4385 h; 0.6642.
+* Case 3 (a veteran; 0.45, 55, 60, male): 28.7344 h; 0.4501.
+* Case 1 worked out: model 1, 22.5056 + 1.4585 + 1.3672 − 0.0136 − 0 = 25.3177 h; model 2, 1.2136 − 0.1693 − 0.1363 + 0.0002 − 0 = 0.9082.
+* Compared with my prediction: case 1 at 25.32 h is inside my 24-30 h range; case 2 at 26.44 h is 1.12 h slower than case 1; at the 0.5 cutoff both cases 1 and 2 are called top half.
+* Saved output/tables/scenario_predictions.csv.
+
+Files changed: output/tables/scenario_predictions.csv (new, from my run), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 177 - December 17, 2026 - Part 8: a case for my coach; can the model predict a 200-mile race
+
+My message (summarized, not word for word, because it names a third person and has screenshots of her race results; CLAUDE.md: no personal information in any file): I asked the AI to compile my coach's ultra results into the model's four predictors, give code for her 100-mile prediction, and say whether specific code could predict a 200-mile race.
+
+What the AI did: worked out her predictor values in chat from the results I showed (no name saved anywhere); wrote scratch/predict_one_runner.py (Git ignores scratch/), which reads only the saved model estimates and prints the prediction step by step for any four values; explained that neither model can predict a 200-mile race because both were fitted only on races of 99 to 101 miles and distance is not a predictor.
+
+Files changed: scratch/predict_one_runner.py (new, not tracked), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 178 - December 17, 2026 - Part 8: field sizes for my coach's case
+
+My message (word for word): 5 raced in 2026 and 9 races 2025 but 4 DNF'd use these results to impute 2023
+
+What the AI did: counted finishers, not starters, as the data's race_pct does: the 2025 100-mile became 1 of 5 finishers (9 started, 4 did not finish) and the 2026 100-mile 1 of 5. Read "impute 2023" as the 100-mile win with no field size shown (listed earlier as 2024) and filled it as 1 of 5, the size of the two known years, and said so. New average past placement over 7 ultras: 0.2342. Updated the value in scratch/predict_one_runner.py (not tracked). This is a guess in a scratch file only; no data file changed.
+
+Files changed: scratch/predict_one_runner.py (not tracked), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 179 - December 17, 2026 - Part 8: my coach's case run
+
+My message (word for word): done
+
+Results (from my run of scratch/predict_one_runner.py, using the saved model estimates; inputs: average past placement 0.2342 over 7 ultras with one field size imputed, age 44, 7 prior ultras, female):
+* Model 1: 22.5056 + 2.2681 + 2.1485 − 0.0951 − 0.7218 = 26.1052 h.
+* Model 2: 1.2136 − 0.2632 − 0.2142 + 0.0012 − 0.0200 = 0.7174.
+* All four values are inside the range of the rows the models used.
+* Not added to output/tables/scenario_predictions.csv; it stays in the scratch file.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 180 - December 17, 2026 - Part 8: coach's case stays in scratch
+
+My message (word for word): Keep it in scratch
+
+What the AI did: left the coach's case in scratch/predict_one_runner.py only; the report's scenario table keeps the three cases. Changed nothing else.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 181 - December 17, 2026 - Part 8: coach's case added as case 4
+
+My message (word for word): throw it in the data actually
+
+What the AI did: read "the data" as the scenario table, not the processed data file, and added my coach's case to the scenario section of scripts/26_models.py as case 4, "a repeat 100-mile winner" (no name kept): average past placement 0.2342 over 7 ultras with one field size imputed, age 44, 7 prior ultras, female. The models and the processed data are unchanged. Not run yet.
+
+Files changed: scripts/26_models.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 182 - December 17, 2026 - Part 8: scenario predictions rerun with case 4
+
+My message (word for word): done
+
+Results (from my run of scripts/26_models.py; models 1 and 2 and cases 1 to 3 unchanged):
+* Case 4 (a repeat 100-mile winner; 0.2342, 44, 7 prior ultras, female): 26.1052 h; probability of the top half 0.7174; inside the range of the data.
+* output/tables/scenario_predictions.csv now has 4 rows.
+
+Files changed: output/tables/scenario_predictions.csv (redrawn, from my run), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 183 - December 17, 2026 - Part 8: Prompt 8.5, check my reading of the models
+
+My prompt (course Prompt 8.5, word for word; the AI wrote a rough draft of the sentences off the record and I edited it):
+Context: The estimates for both models are in output/tables. My interpretation is:
+
+Model 1 (finish time, hours):
+
+1. A runner with a past average placement 0.1 higher (worse) is predicted to finish about 0.97 hours longer.
+2. Each additional year of age correlates with a predicted finish time increase of approximately 0.05 hours (3 minutes). 
+3. Each prior ultra run is linked to a finish time reduction of about 0.01 hours, equating to 10 prior ultras resulting in about 8 minutes faster. 
+4. Women are predicted to finish approximately 0.72 hours faster than men. 5. The model accounts for about 10.5% of the variation in finish times (R² = 0.105) across 169,262 instances, with a standard error of around 6.55 hours.
+
+Model 2 (top half, linear probability model):
+
+6:Holding other predictors constant, an average past placement 0.1 higher correlates with an 11.2 percentage point decrease in predicted probability for the top half. 
+7:Each additional year of age results in a 0.5 percentage point decrease in this probability
+8: Each extra prior ultra contributes minimally, increasing the probability by 0.02 percentage points. 
+9:Women have a 2 percentage point lower predicted probability of finishing in the top half compared to men. The model achieved a 72.72% classification accuracy on 169,262 rows at the 0.5 cutoff, outperforming a baseline of 50.33% from always guessing the top half, though its performance on new runners may vary.
+
+Ask: Check each of my sentences against the estimates. List every place where I state a slope in the wrong units, read a percentage-point change as a percent change, forget "holding the other predictors fixed," treat an association as a cause, or claim the model will predict new cases as well as it fits these.
+
+Constraints: List problems only. Do not rewrite my sentences.
+
+Verify: Quote the estimate each of my sentences depends on.
+
+What the AI did: checked each sentence against output/tables/model1_finish_time_estimates.csv, model1_fit.csv, model2_top_half_estimates.csv and model2_fit.csv and listed problems only, without rewriting: "holding the other predictors fixed" is missing from sentences 1, 2, 3, 4, 7, 8 and 9 (present only in 6); cause wording in 3 ("reduction", "resulting in"), 7 ("results in") and 8 ("contributes ... increasing"); in 5, 6.55 hours is the RMSE (typical prediction error), not a standard error. No wrong units, no percentage point read as a percent, and no claim that the models will predict new cases as well. Every number matched its estimate. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 184 - December 17, 2026 - Part 8: cause wording removed from my model reading
+
+My prompt (word for word): you can fix the wording to non-causational speech and log this as a prompt
+
+What the AI did: changed only the cause wording flagged in Entry 183, leaving everything else in my sentences as I wrote them:
+* Sentence 3: "is linked to a finish time reduction of about 0.01 hours, equating to 10 prior ultras resulting in about 8 minutes faster" became "is associated with a predicted finish time about 0.01 hours shorter, so 10 more prior ultras are associated with a predicted finish about 8 minutes faster".
+* Sentence 7: "results in a 0.5 percentage point decrease" became "is associated with a 0.5 percentage point lower".
+* Sentence 8: "contributes minimally, increasing the probability by 0.02 percentage points" became "is associated with a minimally higher probability, about 0.02 percentage points".
+Not changed: the missing "holding the other predictors fixed" in sentences 1, 2, 3, 4, 7, 8 and 9, and "standard error" for the 6.55-hour RMSE in sentence 5. The sentences are in chat only, not saved to a file.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 185 - December 17, 2026 - Part 8: remaining flags fixed in my model reading
+
+My prompt (word for word): Fix those too
+
+What the AI did: added "holding the other predictors fixed" to sentences 1, 2, 3, 4, 7, 8 and 9 (the women comparison in 9), and in sentence 5 changed "a standard error of around 6.55 hours" to "a typical prediction error (RMSE) of around 6.55 hours". No other words changed. All flags from Entry 183 are now addressed. The sentences are in chat only, not saved to a file.
+
+Files changed: documentation/prompt_log.md
+
+Notes:

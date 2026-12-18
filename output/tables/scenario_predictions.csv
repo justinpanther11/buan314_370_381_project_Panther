@@ -1,0 +1,5 @@
+Case,avg_past_pct,age,prior_ultras,female,Model 1: predicted finish time (hours),Model 2: predicted probability of the top half,Beyond the data?
+1: a newer ultrarunner,0.1506,28,1,0,25.3177,0.9082,no
+2: an experienced runner,0.3,40,15,1,26.4385,0.6642,no
+3: a veteran,0.45,55,60,0,28.7344,0.4501,no
+4: a repeat 100-mile winner,0.2342,44,7,1,26.1052,0.7174,no

@@ -1,0 +1,6 @@
+Variable,Label,Estimate,Standard error,t,p-value
+(intercept),(intercept),1.213592090271974,0.005263082781156302,230.5857879752648,0.0
+avg_past_pct,Average race_pct over the runner's ranked races in earlier calendar years,-1.1240062524846712,0.004954894550847787,-226.84766364853368,0.0
+age,Age in the race year: year minus birth year,-0.004867251550667583,0.00012401337560605214,-39.24779506147117,0.0
+prior_ultras,"Number of ultras the runner finished in earlier calendar years, any distance",0.00016677187060817439,3.763237970571077e-05,4.431605758454507,9.359254535145576e-06
+female,"1 = female (F), 0 = male (M)",-0.019956895466583822,0.0027037932472262073,-7.381073048783367,1.5773373255291767e-13

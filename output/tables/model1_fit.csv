@@ -1,0 +1,2 @@
+Model,R-squared,RMSE (hours),Rows used,Rows left out
+Model 1: finish time in hours,0.105,6.5498,169262,14282

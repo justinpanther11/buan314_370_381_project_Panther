@@ -1,0 +1,11 @@
+Candidate,r with finish_hours,rows (finish_hours),r with top_half,rows (top_half)
+age,0.0991,180963,-0.1704,180963
+prior_ultras,-0.0525,183540,-0.0019,183540
+prior_100s,-0.044,183540,-0.0018,183540
+avg_past_pct,0.3132,170627,-0.5147,170627
+year,0.1726,183540,0.0009,183540
+distance_mi,-0.1232,183540,0.0003,183540
+birth_year,0.0523,180963,0.1251,180963
+race_size,0.4523,183540,0.0053,183540
+n_finishers_stated,0.4523,183540,0.0053,183540
+race_pct,0.4923,183540,-0.8656,183540

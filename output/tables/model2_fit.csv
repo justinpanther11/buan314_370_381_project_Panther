@@ -1,0 +1,2 @@
+Model,R-squared,Rows used,Rows left out,Smallest prediction,Largest prediction,Below 0,Above 1,Share correct at 0.5 (%),Always guessing the more common category (%),Share of yes rows,Average predicted probability
+Model 2: top half (linear probability model),0.272571,169262,14282,-0.26962,1.111124,4195,1706,72.716853,50.334984,0.50335,0.50335
