@@ -3968,3 +3968,36 @@ What the AI did: listed the changed files (none over 50 MB); checked that the wr
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 190 - December 17, 2026 - Part 9: my AI-use statement
+
+My message (word for word): I utilized Calude Code assistant for the project. I used it for prompts, drafting rough interpretations, mainly to provide visualizations on the data, the values we were comparing and interpreting, and guidance on how to properly use vocabulary to explain: the prediction for the step to come, the step results, and why I believed a variable, step, or verification step was important. I mainly used verify portions of prompt cards and reading the results of code run after the prompt card. Once I witnessed the verification step was executed, and witnessed no errors or hidden steps the AI assistant might've taken, only then would I proceed to the next step.
+
+What the AI did: placed the statement word for word in the AI-use section of README.md, with the pointer to the prompt log kept below it. Not committed yet.
+
+Files changed: README.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 191 - December 17, 2026 - Part 9: typo fixed in my AI-use statement
+
+My message (word for word): Fix the typo
+
+What the AI did: changed "Calude Code" to "Claude Code" in the AI-use statement in README.md. No other words changed. Not committed yet.
+
+Files changed: README.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 192 - December 17, 2026 - Part 9: commit of the AI-use statement
+
+My message (word for word): Commit now
+
+What the AI did: listed the changed files (README.md and the prompt log; none over 50 MB), committed the AI-use statement with prompt log Entries 190-192, pushed, and confirmed GitHub's main matches my computer.
+
+Files changed: documentation/prompt_log.md
+
+Notes:

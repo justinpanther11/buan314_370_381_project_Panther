@@ -106,4 +106,6 @@ Run order is the step number; the master script runs them in this order. "Raw" i
 
 ## AI-use statement
 
-_To be written by Justin._ The full record of prompts is in `documentation/prompt_log.md`.
+I utilized Claude Code assistant for the project. I used it for prompts, drafting rough interpretations, mainly to provide visualizations on the data, the values we were comparing and interpreting, and guidance on how to properly use vocabulary to explain: the prediction for the step to come, the step results, and why I believed a variable, step, or verification step was important. I mainly used verify portions of prompt cards and reading the results of code run after the prompt card. Once I witnessed the verification step was executed, and witnessed no errors or hidden steps the AI assistant might've taken, only then would I proceed to the next step.
+
+The full record of prompts is in `documentation/prompt_log.md`.
