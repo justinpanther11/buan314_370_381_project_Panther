@@ -4031,3 +4031,65 @@ What the AI did: listed the changed files (documentation/software_versions.txt a
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 195 - December 17, 2026 - Part 9: Prompt 9.3, the fresh-copy test
+
+My prompt (course Prompt 9.3, word for word, with my note on who runs it):
+Context: Everything is pushed to GitHub. I want proof that the repository reproduces my results by itself.
+
+Ask: Download a fresh copy of my repository from GitHub into a new temporary folder outside this project. Following only the README, restore the packages and run the master script there. Then compare the processed data, every table and every figure with the ones in my project.
+
+
+
+Constraints: Do not copy anything from my working folder into the fresh copy. If something fails, list every problem first; fix nothing until I have seen the list.
+
+Verify: Give me a table: each output file, and whether the fresh copy matches. Delete the temporary folder when I say so.
+
+you can run it if the prompt asks you to, i ask you to let me run code to get me in the habit of running code on my own but you can do this
+
+(Three short messages while the run was going, about its progress and a screenshot of my terminal, are summarized here: the AI explained that my terminal showed my own 9.1 run and that the fresh run was in the background.)
+
+What the AI did (the AI ran every step, as I allowed):
+* Downloaded the repository from GitHub as a ZIP (README step 1) into a temporary folder in the AI's scratchpad, outside the project. Nothing was copied from my working folder.
+* README step 3: py -m pip install -r requirements.txt; every package was already at the pinned version, so nothing was installed.
+* README step 4: py run_all.py in the fresh copy. All 28 steps finished, none failed; 25.4 minutes (1,524 s). Step 01 took the raw file from kagglehub's download cache on this computer (23.6 s), checksums identical to mine.
+* Compared 78 files (processed data, every table, every figure, palette.json, all_tables.txt and the five documentation files the scripts write), PDFs without their creation date: 76 match byte for byte and were rewritten by the fresh run. 2 do not: output/figures/.gitkeep (an empty placeholder file, not an output; same in both) and documentation/data_provenance.md (differs only in the run time, the words "copied; checksum verified" instead of "already present", and the saved date of the two data-card files, which is the unzip time; all four checksums identical).
+* No step failed and nothing was fixed. The temporary folder is kept until I say to delete it.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 196 - December 18, 2026 - Part 9: is the fresh copy needed later
+
+My message (word for word): does any part of the rest of the project require it to be downloaded
+
+What the AI did: answered that no later part needs the temporary fresh copy: my project folder has its own raw data in data/raw and every output, and Parts 10 onward build from those. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 197 - December 18, 2026 - Part 9: temporary fresh copy deleted
+
+My message (word for word): Delete it
+
+What the AI did: deleted the temporary fresh-copy folder in the AI's scratchpad (outside the project; about 1.6 GB, including its copy of the raw data) and checked it is gone. Nothing in my project folder was touched; data/raw still holds its 4 files.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 198 - December 18, 2026 - Part 9: commit of Prompt 9.3
+
+My message (word for word): Commit now
+
+What the AI did: listed the changed files (only the prompt log; none over 50 MB), committed prompt log Entries 195-198, pushed, and confirmed GitHub's main matches my computer.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
