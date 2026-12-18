@@ -4001,3 +4001,33 @@ What the AI did: listed the changed files (README.md and the prompt log; none ov
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 193 - December 17, 2026 - Part 9: Prompt 9.2, record software versions
+
+My prompt (course Prompt 9.2, word for word):
+Context: Package updates can change results. A reader needs the versions I used.
+
+Ask: Record the version of [R | PYTHON] and of every package the scripts load, in a form that can be used to reinstall the same versions, and save a plain-text copy in the documentation folder.
+
+Constraints: Include only packages the project uses. Explain in two sentences how a reader would restore them.
+
+Verify: List any package the scripts load that is missing from the record.
+
+What the AI did: read the import lines of every script in scripts/ and run_all.py (the AI ran this read-only scan itself; it reads no data). Packages the scripts load: pandas 3.1.1, numpy 2.5.5, matplotlib 3.11.2, statsmodels 0.15.0, kagglehub 1.0.3, on Python 3.13.3; all other imports are part of Python or the project's own project_style.py. requirements.txt (written in Prompt 9.1) already holds exactly these five, so it is the reinstall form; wrote the plain-text copy documentation/software_versions.txt with the two-sentence restore instructions.
+Verify: packages the scripts load that are missing from the record: none.
+
+Files changed: documentation/software_versions.txt (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 194 - December 17, 2026 - Part 9: commit of Prompt 9.2
+
+My message (word for word): Commit now
+
+What the AI did: listed the changed files (documentation/software_versions.txt and the prompt log; none over 50 MB), committed them with prompt log Entries 193-194, pushed, and confirmed GitHub's main matches my computer.
+
+Files changed: documentation/prompt_log.md
+
+Notes:

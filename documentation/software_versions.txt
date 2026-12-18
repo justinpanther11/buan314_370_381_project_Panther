@@ -1,0 +1,16 @@
+Software versions used for every result in this project
+Recorded December 17, 2026 (course Prompt 9.2), on the computer that ran the analysis.
+
+Python 3.13.3
+
+Packages the scripts load (found by reading the import lines of every script in scripts/ and run_all.py):
+pandas==3.1.1
+numpy==2.5.5
+matplotlib==3.11.2
+statsmodels==0.15.0
+kagglehub==1.0.3
+
+Everything else the scripts import is part of Python itself (csv, datetime, hashlib, itertools, json, pathlib, re, shutil, subprocess, sys, textwrap, time, urllib) or the project's own file scripts/project_style.py, so it needs no install.
+
+How to restore them:
+Install Python 3.13.3 from python.org, then, in a terminal opened in the project folder, run "py -m pip install -r requirements.txt" (Mac/Linux: "python3 -m pip install -r requirements.txt"), which installs exactly the package versions listed above. The file requirements.txt in the project folder holds the same list in the form pip reads.
