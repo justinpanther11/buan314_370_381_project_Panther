@@ -12,7 +12,7 @@ The download facts table is written by scripts/01_download.py; rerun the script 
 | Version | Kaggle dataset version 2 | From the kagglehub cache folder name |
 | License | CC0-1.0 | Data card |
 | How obtained | Scripted download: scripts/01_download.py (kagglehub, no sign-in) | This script |
-| Script last run | 2026-11-30 14:16:24 | Local time on my computer |
+| Script last run | 2026-12-17 22:50:37 | Local time on my computer |
 | File: TWO_CENTURIES_OF_UM_RACES | 789,809,512 bytes; SHA-256 d5e58f6eea1cfc7119cbca91e03409b1414dc070f2c1bd7942ff9f82b125d224; saved 2026-11-19 16:02:56; already present with the same checksum; not downloaded again | Computed by this script |
 | File: TWO_CENTURIES_OF_UM_RACES.csv | 827,825,781 bytes; SHA-256 4f0ad1a36533db26c08ab1342318198dc731811bd4fafb4069e1f9424cc7a798; saved 2026-11-19 16:03:00; already present with the same checksum; not downloaded again | Computed by this script |
 | File: dataset-metadata_aiaiaidavid.json | 6,495 bytes; SHA-256 8346453bd6fa5908347157367e90ee0cf5344b6bbaca53888d8bef433b61fad7; saved 2026-11-30 14:12:35; already present; kept as first saved (not downloaded again) | Computed by this script |

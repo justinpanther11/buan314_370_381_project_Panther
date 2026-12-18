@@ -3907,3 +3907,64 @@ What the AI did: added "holding the other predictors fixed" to sentences 1, 2, 3
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 186 - December 17, 2026 - Part 8: end-of-part checklist and commit
+
+My prompt (word for word): Commit Part 8
+
+What the AI did: ran the end-of-part checklist: listed the 19 changed or new files (none over 50 MB); checked that the wrangling log and codebook need no change (Part 8 changed no rows or columns and created no variables) and that the prompt log runs through Entry 185; committed as 2ae0b7c, "Part 8: two linear regression models, scenario predictions and reading check", pushed, and confirmed GitHub's main matches my computer. This entry is written after the commit and goes in the next one.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 187 - December 17, 2026 - Part 9: Prompt 9.1, master script and README
+
+My prompt (course Prompt 9.1, word for word):
+Context: The analysis is complete. A reader who has never seen this project must be able to reproduce it.
+
+Ask: Write a master script that runs every numbered script in order from a clean session and reports each step as it finishes. Then rewrite the README with: the project title and my name; my three problem statements; links to the static report, the interactive report and the recording; the data source, license and how to obtain the data; software needed and versions; how to run everything; a map of the folders; the script table; the expected run time; and my AI-use statement.
+
+Constraints: The run instructions must fit in five steps and assume the reader has only [PYTHON] installed. Build the script table by reading the scripts, not from memory.
+
+Verify: Run the master script from a clean session and show me the time it took and the list of files it wrote.
+
+(An off-record question sent with the prompt is not logged.)
+
+What the AI did:
+* Wrote run_all.py (project folder): runs scripts 01 to 26 in order, each in a fresh Python session, plus project_style.py just before 23_figures.py and view_tables.py at the end (28 steps); after each step prints the time taken and every file written or changed in data/, output/ and documentation/; stops at the first failure; saves the report as output/run_all_report.txt. Deletes nothing. Tested on a fake project in the scratchpad only.
+* Wrote requirements.txt: Python 3.13.3, pandas 3.1.1, numpy 2.5.5, matplotlib 3.11.2, statsmodels 0.15.0, kagglehub 1.0.3 (read from my computer).
+* Rewrote README.md: title and name; my three problem statements copied word for word from my own-words file; deliverable links marked to come; data source, license (CC0-1.0, from data_provenance.md) and how the data are obtained; software and versions; five run steps; folder map; a script table built by reading each script's description, imports and the files it reads and writes; run time left to be measured; AI-use statement left for me to write.
+* Not run on the real data yet.
+
+Files changed: run_all.py (new), requirements.txt (new), README.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 188 - December 17, 2026 - Part 9: master script run
+
+My message (word for word): done
+
+Results (from my run of run_all.py; full report in output/run_all_report.txt):
+* All 28 steps finished; none failed. Total time 18.7 minutes (1,120 s), with the raw file already in data/raw (step 01 took 17.9 s and downloaded nothing new). Slowest step: 12_cleaning_plan_counts.py, 279.2 s.
+* 77 files written or changed in the run (listed in output/run_all_report.txt).
+* Checked with Git against the last commit: every table (CSV), the processed data file, the codebook, the wrangling log, the audit, the cleaning plan and every PNG came out byte-for-byte identical. Differences: the "Script last run" time in documentation/data_provenance.md; the creation date stamped inside the 11 PDF figures (checked in one: 6 bytes, the date only); output/all_tables.txt gained the tables made since view_tables.py last ran.
+* Added the measured run time to README.md.
+
+Files changed: README.md, output/run_all_report.txt (new, from my run), documentation/data_provenance.md, output/all_tables.txt and 11 PDF figures (from my run), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 189 - December 17, 2026 - Part 9: commit of Prompt 9.1
+
+My message (word for word): Commit now
+
+What the AI did: listed the changed files (none over 50 MB); checked that the wrangling log and codebook need no change (the run reproduced them exactly and no rows, columns or variables changed); committed the master script, requirements file, README, run report, the regenerated files and prompt log Entries 186-189; pushed; confirmed GitHub's main matches my computer. The AI-use statement in the README is still to be written.
+
+Files changed: documentation/prompt_log.md
+
+Notes:

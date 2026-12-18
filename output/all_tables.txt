@@ -25,6 +25,760 @@ n_finishers_stated   int64             183544             0                     
       avg_past_pct float64             170630         12914                                                                                       0.5241762818
 
 
+=== explorer_summary  (output/tables/explorer_summary.csv)
+   Age band Prior ultras (group) Average past placement (tenth)   Rows  Median finish hours  Rows (top half known)  Rows in the top half  Share in the top half (%)  Small group
+   All ages                  All                            All 183540                27.91                 183540                 90791                      49.47        False
+   All ages                  All                        0.0-0.1   8858                22.16                   8858                  8337                      94.12        False
+   All ages                  All                        0.1-0.2  17778                24.24                  17778                 15301                      86.07        False
+   All ages                  All                        0.2-0.3  22759                26.31                  22759                 17127                      75.25        False
+   All ages                  All                        0.3-0.4  25599                27.37                  25599                 15827                      61.83        False
+   All ages                  All                        0.4-0.5  26688                28.14                  26688                 12788                      47.92        False
+   All ages                  All                        0.5-0.6  24654                28.69                  24654                  8728                      35.40        False
+   All ages                  All                        0.6-0.7  20051                29.01                  20051                  4680                      23.34        False
+   All ages                  All                        0.7-0.8  14063                29.24                  14063                  2083                      14.81        False
+   All ages                  All                        0.8-0.9   7557                29.46                   7557                   650                       8.60        False
+   All ages                  All                        0.9-1.0   2620                29.60                   2620                   249                       9.50        False
+   All ages                  All                        Missing  12913                28.50                  12913                  5021                      38.88        False
+   All ages                    0                            All  11985                28.59                  11985                  4649                      38.79        False
+   All ages                    0                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.1-0.2      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.2-0.3      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.3-0.4      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.4-0.5      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.5-0.6      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.6-0.7      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.7-0.8      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+   All ages                    0                        Missing  11985                28.59                  11985                  4649                      38.79        False
+   All ages                  1-4                            All  44259                28.17                  44259                 20552                      46.44        False
+   All ages                  1-4                        0.0-0.1   2716                23.26                   2716                  2404                      88.51        False
+   All ages                  1-4                        0.1-0.2   4620                25.41                   4620                  3606                      78.05        False
+   All ages                  1-4                        0.2-0.3   5131                26.80                   5131                  3461                      67.45        False
+   All ages                  1-4                        0.3-0.4   5735                27.72                   5735                  3271                      57.04        False
+   All ages                  1-4                        0.4-0.5   5849                28.25                   5849                  2675                      45.73        False
+   All ages                  1-4                        0.5-0.6   5468                28.76                   5468                  1975                      36.12        False
+   All ages                  1-4                        0.6-0.7   5055                29.03                   5055                  1383                      27.36        False
+   All ages                  1-4                        0.7-0.8   4158                29.33                   4158                   806                      19.38        False
+   All ages                  1-4                        0.8-0.9   2850                29.45                   2850                   392                      13.75        False
+   All ages                  1-4                        0.9-1.0   1790                29.49                   1790                   227                      12.68        False
+   All ages                  1-4                        Missing    887                27.22                    887                   352                      39.68        False
+   All ages                  5-9                            All  38109                27.96                  38109                 19191                      50.36        False
+   All ages                  5-9                        0.0-0.1   1658                22.22                   1658                  1580                      95.30        False
+   All ages                  5-9                        0.1-0.2   3868                24.13                   3868                  3393                      87.72        False
+   All ages                  5-9                        0.2-0.3   5142                26.33                   5142                  3984                      77.48        False
+   All ages                  5-9                        0.3-0.4   5814                27.45                   5814                  3668                      63.09        False
+   All ages                  5-9                        0.4-0.5   6035                28.27                   6035                  2927                      48.50        False
+   All ages                  5-9                        0.5-0.6   5648                28.86                   5648                  1989                      35.22        False
+   All ages                  5-9                        0.6-0.7   4563                29.08                   4563                  1036                      22.70        False
+   All ages                  5-9                        0.7-0.8   3256                29.30                   3256                   475                      14.59        False
+   All ages                  5-9                        0.8-0.9   1727                29.49                   1727                   111                       6.43        False
+   All ages                  5-9                        0.9-1.0    366                29.55                    366                    12                       3.28        False
+   All ages                  5-9                        Missing     32                25.77                     32                    16                      50.00        False
+   All ages                10-24                            All  51141                27.67                  51141                 27265                      53.31        False
+   All ages                10-24                        0.0-0.1   2504                21.68                   2504                  2430                      97.04        False
+   All ages                10-24                        0.1-0.2   5476                23.77                   5476                  4914                      89.74        False
+   All ages                10-24                        0.2-0.3   7379                25.99                   7379                  5871                      79.56        False
+   All ages                10-24                        0.3-0.4   8244                27.21                   8244                  5346                      64.85        False
+   All ages                10-24                        0.4-0.5   8234                28.05                   8234                  4101                      49.81        False
+   All ages                10-24                        0.5-0.6   7397                28.59                   7397                  2671                      36.11        False
+   All ages                10-24                        0.6-0.7   5949                29.09                   5949                  1309                      22.00        False
+   All ages                10-24                        0.7-0.8   3951                29.14                   3951                   514                      13.01        False
+   All ages                10-24                        0.8-0.9   1718                29.48                   1718                    99                       5.76        False
+   All ages                10-24                        0.9-1.0    281                29.65                    281                     6                       2.14        False
+   All ages                10-24                        Missing      8                25.23                      8                     4                      50.00         True
+   All ages                25-49                            All  23961                27.62                  23961                 12550                      52.38        False
+   All ages                25-49                        0.0-0.1   1278                21.02                   1278                  1256                      98.28        False
+   All ages                25-49                        0.1-0.2   2648                23.71                   2648                  2383                      89.99        False
+   All ages                25-49                        0.2-0.3   3339                25.86                   3339                  2581                      77.30        False
+   All ages                25-49                        0.3-0.4   3791                27.31                   3791                  2353                      62.07        False
+   All ages                25-49                        0.4-0.5   3881                28.02                   3881                  1850                      47.67        False
+   All ages                25-49                        0.5-0.6   3686                28.54                   3686                  1310                      35.54        False
+   All ages                25-49                        0.6-0.7   2737                28.81                   2737                   597                      21.81        False
+   All ages                25-49                        0.7-0.8   1704                29.26                   1704                   197                      11.56        False
+   All ages                25-49                        0.8-0.9    781                29.39                    781                    22                       2.82        False
+   All ages                25-49                        0.9-1.0    115                29.79                    115                     1                       0.87        False
+   All ages                25-49                        Missing      1                23.63                      1                     0                       0.00         True
+   All ages                  50+                            All  14085                27.82                  14085                  6584                      46.74        False
+   All ages                  50+                        0.0-0.1    702                20.91                    702                   667                      95.01        False
+   All ages                  50+                        0.1-0.2   1166                23.80                   1166                  1005                      86.19        False
+   All ages                  50+                        0.2-0.3   1768                26.53                   1768                  1230                      69.57        False
+   All ages                  50+                        0.3-0.4   2015                26.62                   2015                  1189                      59.01        False
+   All ages                  50+                        0.4-0.5   2689                27.98                   2689                  1235                      45.93        False
+   All ages                  50+                        0.5-0.6   2455                28.68                   2455                   783                      31.89        False
+   All ages                  50+                        0.6-0.7   1747                28.92                   1747                   355                      20.32        False
+   All ages                  50+                        0.7-0.8    994                29.10                    994                    91                       9.15        False
+   All ages                  50+                        0.8-0.9    481                29.46                    481                    26                       5.41        False
+   All ages                  50+                        0.9-1.0     68                29.94                     68                     3                       4.41        False
+   All ages                  50+                        Missing      0                  NaN                      0                     0                        NaN         True
+   under 30                  All                            All  12293                27.18                  12293                  6980                      56.78        False
+   under 30                  All                        0.0-0.1   1052                22.12                   1052                   965                      91.73        False
+   under 30                  All                        0.1-0.2   1561                23.96                   1561                  1300                      83.28        False
+   under 30                  All                        0.2-0.3   1595                26.02                   1595                  1194                      74.86        False
+   under 30                  All                        0.3-0.4   1465                27.25                   1465                   912                      62.25        False
+   under 30                  All                        0.4-0.5   1335                27.78                   1335                   705                      52.81        False
+   under 30                  All                        0.5-0.6   1085                28.57                   1085                   455                      41.94        False
+   under 30                  All                        0.6-0.7    878                28.64                    878                   255                      29.04        False
+   under 30                  All                        0.7-0.8    580                28.93                    580                   155                      26.72        False
+   under 30                  All                        0.8-0.9    352                29.23                    352                    74                      21.02        False
+   under 30                  All                        0.9-1.0    165                29.13                    165                    34                      20.61        False
+   under 30                  All                        Missing   2225                28.31                   2225                   931                      41.84        False
+   under 30                    0                            All   2100                28.38                   2100                   871                      41.48        False
+   under 30                    0                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.1-0.2      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.2-0.3      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.3-0.4      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.4-0.5      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.5-0.6      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.6-0.7      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.7-0.8      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+   under 30                    0                        Missing   2100                28.38                   2100                   871                      41.48        False
+   under 30                  1-4                            All   5150                27.53                   5150                  2766                      53.71        False
+   under 30                  1-4                        0.0-0.1    504                23.37                    504                   435                      86.31        False
+   under 30                  1-4                        0.1-0.2    761                24.84                    761                   582                      76.48        False
+   under 30                  1-4                        0.2-0.3    691                26.65                    691                   464                      67.15        False
+   under 30                  1-4                        0.3-0.4    704                27.93                    704                   394                      55.97        False
+   under 30                  1-4                        0.4-0.5    642                27.83                    642                   320                      49.84        False
+   under 30                  1-4                        0.5-0.6    541                28.90                    541                   215                      39.74        False
+   under 30                  1-4                        0.6-0.7    430                28.85                    430                   119                      27.67        False
+   under 30                  1-4                        0.7-0.8    337                28.94                    337                    86                      25.52        False
+   under 30                  1-4                        0.8-0.9    268                29.07                    268                    60                      22.39        False
+   under 30                  1-4                        0.9-1.0    151                28.95                    151                    33                      21.85        False
+   under 30                  1-4                        Missing    121                27.00                    121                    58                      47.93        False
+   under 30                  5-9                            All   2572                26.60                   2572                  1628                      63.30        False
+   under 30                  5-9                        0.0-0.1    246                21.07                    246                   238                      96.75        False
+   under 30                  5-9                        0.1-0.2    387                23.56                    387                   338                      87.34        False
+   under 30                  5-9                        0.2-0.3    483                25.85                    483                   384                      79.50        False
+   under 30                  5-9                        0.3-0.4    397                26.85                    397                   257                      64.74        False
+   under 30                  5-9                        0.4-0.5    341                27.89                    341                   176                      51.61        False
+   under 30                  5-9                        0.5-0.6    283                28.42                    283                   127                      44.88        False
+   under 30                  5-9                        0.6-0.7    226                28.81                    226                    62                      27.43        False
+   under 30                  5-9                        0.7-0.8    137                29.22                    137                    32                      23.36        False
+   under 30                  5-9                        0.8-0.9     54                29.31                     54                    11                      20.37        False
+   under 30                  5-9                        0.9-1.0     14                29.95                     14                     1                       7.14         True
+   under 30                  5-9                        Missing      4                25.40                      4                     2                      50.00         True
+   under 30                10-24                            All   1875                25.77                   1875                  1295                      69.07        False
+   under 30                10-24                        0.0-0.1    249                20.93                    249                   242                      97.19        False
+   under 30                10-24                        0.1-0.2    303                23.41                    303                   275                      90.76        False
+   under 30                10-24                        0.2-0.3    351                25.08                    351                   288                      82.05        False
+   under 30                10-24                        0.3-0.4    269                25.96                    269                   191                      71.00        False
+   under 30                10-24                        0.4-0.5    262                27.55                    262                   160                      61.07        False
+   under 30                10-24                        0.5-0.6    184                27.73                    184                    73                      39.67        False
+   under 30                10-24                        0.6-0.7    149                28.94                    149                    39                      26.17        False
+   under 30                10-24                        0.7-0.8     81                28.40                     81                    25                      30.86        False
+   under 30                10-24                        0.8-0.9     27                29.38                     27                     2                       7.41         True
+   under 30                10-24                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+   under 30                10-24                        Missing      0                  NaN                      0                     0                        NaN         True
+   under 30                25-49                            All    500                25.11                    500                   367                      73.40        False
+   under 30                25-49                        0.0-0.1     53                20.24                     53                    50                      94.34        False
+   under 30                25-49                        0.1-0.2    103                22.92                    103                    98                      95.15        False
+   under 30                25-49                        0.2-0.3     63                23.61                     63                    56                      88.89        False
+   under 30                25-49                        0.3-0.4     75                26.47                     75                    56                      74.67        False
+   under 30                25-49                        0.4-0.5     66                26.85                     66                    41                      62.12        False
+   under 30                25-49                        0.5-0.6     49                28.28                     49                    26                      53.06        False
+   under 30                25-49                        0.6-0.7     65                27.07                     65                    29                      44.62        False
+   under 30                25-49                        0.7-0.8     23                26.58                     23                    10                      43.48         True
+   under 30                25-49                        0.8-0.9      3                28.09                      3                     1                      33.33         True
+   under 30                25-49                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+   under 30                25-49                        Missing      0                  NaN                      0                     0                        NaN         True
+   under 30                  50+                            All     96                26.41                     96                    53                      55.21        False
+   under 30                  50+                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+   under 30                  50+                        0.1-0.2      7                18.07                      7                     7                     100.00         True
+   under 30                  50+                        0.2-0.3      7                23.39                      7                     2                      28.57         True
+   under 30                  50+                        0.3-0.4     20                23.25                     20                    14                      70.00         True
+   under 30                  50+                        0.4-0.5     24                27.86                     24                     8                      33.33         True
+   under 30                  50+                        0.5-0.6     28                27.37                     28                    14                      50.00         True
+   under 30                  50+                        0.6-0.7      8                25.40                      8                     6                      75.00         True
+   under 30                  50+                        0.7-0.8      2                25.96                      2                     2                     100.00         True
+   under 30                  50+                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+   under 30                  50+                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+   under 30                  50+                        Missing      0                  NaN                      0                     0                        NaN         True
+      30-39                  All                            All  54340                27.38                  54340                 31310                      57.62        False
+      30-39                  All                        0.0-0.1   3960                21.77                   3960                  3756                      94.85        False
+      30-39                  All                        0.1-0.2   6708                23.76                   6708                  5865                      87.43        False
+      30-39                  All                        0.2-0.3   7437                25.72                   7437                  5796                      77.93        False
+      30-39                  All                        0.3-0.4   7694                27.27                   7694                  5128                      66.65        False
+      30-39                  All                        0.4-0.5   7254                28.08                   7254                  3866                      53.29        False
+      30-39                  All                        0.5-0.6   6293                28.59                   6293                  2562                      40.71        False
+      30-39                  All                        0.6-0.7   4679                28.91                   4679                  1366                      29.19        False
+      30-39                  All                        0.7-0.8   3268                29.20                   3268                   653                      19.98        False
+      30-39                  All                        0.8-0.9   1667                29.54                   1667                   204                      12.24        False
+      30-39                  All                        0.9-1.0    685                29.41                    685                    80                      11.68        False
+      30-39                  All                        Missing   4695                28.20                   4695                  2034                      43.32        False
+      30-39                    0                            All   4384                28.28                   4384                  1888                      43.07        False
+      30-39                    0                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.1-0.2      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.2-0.3      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.3-0.4      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.4-0.5      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.5-0.6      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.6-0.7      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.7-0.8      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+      30-39                    0                        Missing   4384                28.28                   4384                  1888                      43.07        False
+      30-39                  1-4                            All  16834                27.86                  16834                  8697                      51.66        False
+      30-39                  1-4                        0.0-0.1   1283                23.06                   1283                  1164                      90.72        False
+      30-39                  1-4                        0.1-0.2   2009                25.22                   2009                  1600                      79.64        False
+      30-39                  1-4                        0.2-0.3   2104                26.56                   2104                  1461                      69.44        False
+      30-39                  1-4                        0.3-0.4   2291                27.57                   2291                  1382                      60.32        False
+      30-39                  1-4                        0.4-0.5   2175                28.28                   2175                  1074                      49.38        False
+      30-39                  1-4                        0.5-0.6   1987                28.69                   1987                   766                      38.55        False
+      30-39                  1-4                        0.6-0.7   1769                28.83                   1769                   558                      31.54        False
+      30-39                  1-4                        0.7-0.8   1439                29.30                   1439                   334                      23.21        False
+      30-39                  1-4                        0.8-0.9    910                29.42                    910                   141                      15.49        False
+      30-39                  1-4                        0.9-1.0    564                29.39                    564                    76                      13.48        False
+      30-39                  1-4                        Missing    303                27.27                    303                   141                      46.53        False
+      30-39                  5-9                            All  13003                27.45                  13003                  7603                      58.47        False
+      30-39                  5-9                        0.0-0.1    829                22.09                    829                   783                      94.45        False
+      30-39                  5-9                        0.1-0.2   1673                23.73                   1673                  1484                      88.70        False
+      30-39                  5-9                        0.2-0.3   2059                25.99                   2059                  1645                      79.89        False
+      30-39                  5-9                        0.3-0.4   2086                27.47                   2086                  1412                      67.69        False
+      30-39                  5-9                        0.4-0.5   2049                28.20                   2049                  1101                      53.73        False
+      30-39                  5-9                        0.5-0.6   1738                28.67                   1738                   684                      39.36        False
+      30-39                  5-9                        0.6-0.7   1297                29.06                   1297                   321                      24.75        False
+      30-39                  5-9                        0.7-0.8    811                29.20                    811                   137                      16.89        False
+      30-39                  5-9                        0.8-0.9    373                29.56                    373                    30                       8.04        False
+      30-39                  5-9                        0.9-1.0     82                29.13                     82                     2                       2.44        False
+      30-39                  5-9                        Missing      6                25.13                      6                     4                      66.67         True
+      30-39                10-24                            All  14320                26.71                  14320                  9221                      64.39        False
+      30-39                10-24                        0.0-0.1   1191                21.00                   1191                  1163                      97.65        False
+      30-39                10-24                        0.1-0.2   2125                23.32                   2125                  1950                      91.76        False
+      30-39                10-24                        0.2-0.3   2410                25.23                   2410                  1977                      82.03        False
+      30-39                10-24                        0.3-0.4   2346                27.02                   2346                  1642                      69.99        False
+      30-39                10-24                        0.4-0.5   2171                27.87                   2171                  1206                      55.55        False
+      30-39                10-24                        0.5-0.6   1778                28.54                   1778                   757                      42.58        False
+      30-39                10-24                        0.6-0.7   1224                29.02                   1224                   355                      29.00        False
+      30-39                10-24                        0.7-0.8    729                28.98                    729                   139                      19.07        False
+      30-39                10-24                        0.8-0.9    311                29.76                    311                    29                       9.32        False
+      30-39                10-24                        0.9-1.0     33                30.26                     33                     2                       6.06        False
+      30-39                10-24                        Missing      2                25.53                      2                     1                      50.00         True
+      30-39                25-49                            All   4543                26.25                   4543                  3064                      67.44        False
+      30-39                25-49                        0.0-0.1    496                20.29                    496                   491                      98.99        False
+      30-39                25-49                        0.1-0.2    742                23.20                    742                   683                      92.05        False
+      30-39                25-49                        0.2-0.3    708                24.32                    708                   580                      81.92        False
+      30-39                25-49                        0.3-0.4    738                26.82                    738                   525                      71.14        False
+      30-39                25-49                        0.4-0.5    668                27.68                    668                   378                      56.59        False
+      30-39                25-49                        0.5-0.6    598                28.23                    598                   263                      43.98        False
+      30-39                25-49                        0.6-0.7    315                28.64                    315                   103                      32.70        False
+      30-39                25-49                        0.7-0.8    222                29.52                    222                    40                      18.02        False
+      30-39                25-49                        0.8-0.9     50                29.41                     50                     1                       2.00        False
+      30-39                25-49                        0.9-1.0      6                29.00                      6                     0                       0.00         True
+      30-39                25-49                        Missing      0                  NaN                      0                     0                        NaN         True
+      30-39                  50+                            All   1256                25.63                   1256                   837                      66.64        False
+      30-39                  50+                        0.0-0.1    161                19.65                    161                   155                      96.27        False
+      30-39                  50+                        0.1-0.2    159                23.47                    159                   148                      93.08        False
+      30-39                  50+                        0.2-0.3    156                23.49                    156                   133                      85.26        False
+      30-39                  50+                        0.3-0.4    233                25.28                    233                   167                      71.67        False
+      30-39                  50+                        0.4-0.5    191                28.04                    191                   107                      56.02        False
+      30-39                  50+                        0.5-0.6    192                27.85                    192                    92                      47.92        False
+      30-39                  50+                        0.6-0.7     74                28.28                     74                    29                      39.19        False
+      30-39                  50+                        0.7-0.8     67                28.82                     67                     3                       4.48        False
+      30-39                  50+                        0.8-0.9     23                29.88                     23                     3                      13.04         True
+      30-39                  50+                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+      30-39                  50+                        Missing      0                  NaN                      0                     0                        NaN         True
+      40-49                  All                            All  71632                27.90                  71632                 36212                      50.55        False
+      40-49                  All                        0.0-0.1   3157                22.26                   3157                  3000                      95.03        False
+      40-49                  All                        0.1-0.2   6983                24.38                   6983                  6083                      87.11        False
+      40-49                  All                        0.2-0.3   9609                26.37                   9609                  7377                      76.77        False
+      40-49                  All                        0.3-0.4  10584                27.33                  10584                  6629                      62.63        False
+      40-49                  All                        0.4-0.5  10708                28.15                  10708                  5153                      48.12        False
+      40-49                  All                        0.5-0.6   9931                28.69                   9931                  3638                      36.63        False
+      40-49                  All                        0.6-0.7   7946                29.09                   7946                  1917                      24.13        False
+      40-49                  All                        0.7-0.8   5331                29.29                   5331                   765                      14.35        False
+      40-49                  All                        0.8-0.9   2789                29.45                   2789                   238                       8.53        False
+      40-49                  All                        0.9-1.0    951                29.60                    951                    87                       9.15        False
+      40-49                  All                        Missing   3643                28.53                   3643                  1325                      36.37        False
+      40-49                    0                            All   3311                28.62                   3311                  1205                      36.39        False
+      40-49                    0                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.1-0.2      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.2-0.3      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.3-0.4      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.4-0.5      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.5-0.6      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.6-0.7      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.7-0.8      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+      40-49                    0                        Missing   3311                28.62                   3311                  1205                      36.39        False
+      40-49                  1-4                            All  15887                28.29                  15887                  6980                      43.94        False
+      40-49                  1-4                        0.0-0.1    760                23.19                    760                   667                      87.76        False
+      40-49                  1-4                        0.1-0.2   1473                25.45                   1473                  1162                      78.89        False
+      40-49                  1-4                        0.2-0.3   1776                26.78                   1776                  1203                      67.74        False
+      40-49                  1-4                        0.3-0.4   2012                27.68                   2012                  1128                      56.06        False
+      40-49                  1-4                        0.4-0.5   2184                28.29                   2184                   955                      43.73        False
+      40-49                  1-4                        0.5-0.6   2072                28.66                   2072                   738                      35.62        False
+      40-49                  1-4                        0.6-0.7   1994                29.13                   1994                   527                      26.43        False
+      40-49                  1-4                        0.7-0.8   1584                29.35                   1584                   278                      17.55        False
+      40-49                  1-4                        0.8-0.9   1054                29.45                   1054                   131                      12.43        False
+      40-49                  1-4                        0.9-1.0    665                29.54                    665                    79                      11.88        False
+      40-49                  1-4                        Missing    313                26.94                    313                   112                      35.78        False
+      40-49                  5-9                            All  15740                28.16                  15740                  7666                      48.70        False
+      40-49                  5-9                        0.0-0.1    507                22.72                    507                   490                      96.65        False
+      40-49                  5-9                        0.1-0.2   1439                24.41                   1439                  1269                      88.19        False
+      40-49                  5-9                        0.2-0.3   2047                26.64                   2047                  1577                      77.04        False
+      40-49                  5-9                        0.3-0.4   2461                27.34                   2461                  1527                      62.05        False
+      40-49                  5-9                        0.4-0.5   2560                28.26                   2560                  1228                      47.97        False
+      40-49                  5-9                        0.5-0.6   2408                29.06                   2408                   846                      35.13        False
+      40-49                  5-9                        0.6-0.7   1989                29.10                   1989                   469                      23.58        False
+      40-49                  5-9                        0.7-0.8   1451                29.33                   1451                   204                      14.06        False
+      40-49                  5-9                        0.8-0.9    717                29.54                    717                    44                       6.14        False
+      40-49                  5-9                        0.9-1.0    147                29.61                    147                     6                       4.08        False
+      40-49                  5-9                        Missing     14                25.77                     14                     6                      42.86         True
+      40-49                10-24                            All  22110                27.72                  22110                 11934                      53.98        False
+      40-49                10-24                        0.0-0.1    899                22.54                    899                   869                      96.66        False
+      40-49                10-24                        0.1-0.2   2285                24.10                   2285                  2043                      89.41        False
+      40-49                10-24                        0.2-0.3   3429                26.32                   3429                  2729                      79.59        False
+      40-49                10-24                        0.3-0.4   3753                27.28                   3753                  2444                      65.12        False
+      40-49                10-24                        0.4-0.5   3688                27.97                   3688                  1852                      50.22        False
+      40-49                10-24                        0.5-0.6   3137                28.59                   3137                  1165                      37.14        False
+      40-49                10-24                        0.6-0.7   2550                29.14                   2550                   587                      23.02        False
+      40-49                10-24                        0.7-0.8   1571                29.23                   1571                   197                      12.54        False
+      40-49                10-24                        0.8-0.9    695                29.41                    695                    44                       6.33        False
+      40-49                10-24                        0.9-1.0     99                29.62                     99                     2                       2.02        False
+      40-49                10-24                        Missing      4                22.37                      4                     2                      50.00         True
+      40-49                25-49                            All   9977                27.43                   9977                  5715                      57.28        False
+      40-49                25-49                        0.0-0.1    596                21.38                    596                   588                      98.66        False
+      40-49                25-49                        0.1-0.2   1248                23.76                   1248                  1125                      90.14        False
+      40-49                25-49                        0.2-0.3   1655                25.86                   1655                  1324                      80.00        False
+      40-49                25-49                        0.3-0.4   1622                27.51                   1622                  1042                      64.24        False
+      40-49                25-49                        0.4-0.5   1524                28.32                   1524                   735                      48.23        False
+      40-49                25-49                        0.5-0.6   1527                28.57                   1527                   580                      37.98        False
+      40-49                25-49                        0.6-0.7    989                28.87                    989                   244                      24.67        False
+      40-49                25-49                        0.7-0.8    537                29.23                    537                    65                      12.10        False
+      40-49                25-49                        0.8-0.9    242                29.24                    242                    12                       4.96        False
+      40-49                25-49                        0.9-1.0     36                29.96                     36                     0                       0.00        False
+      40-49                25-49                        Missing      1                23.63                      1                     0                       0.00         True
+      40-49                  50+                            All   4607                26.84                   4607                  2712                      58.87        False
+      40-49                  50+                        0.0-0.1    395                20.30                    395                   386                      97.72        False
+      40-49                  50+                        0.1-0.2    538                23.74                    538                   484                      89.96        False
+      40-49                  50+                        0.2-0.3    702                26.06                    702                   544                      77.49        False
+      40-49                  50+                        0.3-0.4    736                25.90                    736                   488                      66.30        False
+      40-49                  50+                        0.4-0.5    752                27.72                    752                   383                      50.93        False
+      40-49                  50+                        0.5-0.6    787                28.35                    787                   309                      39.26        False
+      40-49                  50+                        0.6-0.7    424                28.93                    424                    90                      21.23        False
+      40-49                  50+                        0.7-0.8    188                28.92                    188                    21                      11.17        False
+      40-49                  50+                        0.8-0.9     81                29.42                     81                     7                       8.64        False
+      40-49                  50+                        0.9-1.0      4                31.07                      4                     0                       0.00         True
+      40-49                  50+                        Missing      0                  NaN                      0                     0                        NaN         True
+      50-59                  All                            All  35507                28.43                  35507                 13696                      38.57        False
+      50-59                  All                        0.0-0.1    590                23.24                    590                   536                      90.85        False
+      50-59                  All                        0.1-0.2   2250                24.98                   2250                  1858                      82.58        False
+      50-59                  All                        0.2-0.3   3564                26.97                   3564                  2431                      68.21        False
+      50-59                  All                        0.3-0.4   4990                27.50                   4990                  2767                      55.45        False
+      50-59                  All                        0.4-0.5   5981                28.19                   5981                  2576                      43.07        False
+      50-59                  All                        0.5-0.6   5764                28.67                   5764                  1733                      30.07        False
+      50-59                  All                        0.6-0.7   5089                29.04                   5089                   952                      18.71        False
+      50-59                  All                        0.7-0.8   3655                29.23                   3655                   408                      11.16        False
+      50-59                  All                        0.8-0.9   2026                29.43                   2026                    97                       4.79        False
+      50-59                  All                        0.9-1.0    581                29.64                    581                    35                       6.02        False
+      50-59                  All                        Missing   1017                28.73                   1017                   303                      29.79        False
+      50-59                    0                            All    896                28.85                    896                   266                      29.69        False
+      50-59                    0                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.1-0.2      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.2-0.3      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.3-0.4      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.4-0.5      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.5-0.6      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.6-0.7      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.7-0.8      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+      50-59                    0                        Missing    896                28.85                    896                   266                      29.69        False
+      50-59                  1-4                            All   4905                28.73                   4905                  1599                      32.60        False
+      50-59                  1-4                        0.0-0.1    104                23.67                    104                    87                      83.65        False
+      50-59                  1-4                        0.1-0.2    287                26.37                    287                   203                      70.73        False
+      50-59                  1-4                        0.2-0.3    432                27.51                    432                   254                      58.80        False
+      50-59                  1-4                        0.3-0.4    574                27.78                    574                   286                      49.83        False
+      50-59                  1-4                        0.4-0.5    657                28.37                    657                   242                      36.83        False
+      50-59                  1-4                        0.5-0.6    673                28.79                    673                   193                      28.68        False
+      50-59                  1-4                        0.6-0.7    690                29.14                    690                   144                      20.87        False
+      50-59                  1-4                        0.7-0.8    608                29.43                    608                    82                      13.49        False
+      50-59                  1-4                        0.8-0.9    473                29.49                    473                    47                       9.94        False
+      50-59                  1-4                        0.9-1.0    295                29.49                    295                    28                       9.49        False
+      50-59                  1-4                        Missing    112                27.55                    112                    33                      29.46        False
+      50-59                  5-9                            All   5859                28.64                   5859                  2067                      35.28        False
+      50-59                  5-9                        0.0-0.1     69                23.22                     69                    63                      91.30        False
+      50-59                  5-9                        0.1-0.2    331                25.64                    331                   273                      82.48        False
+      50-59                  5-9                        0.2-0.3    502                27.32                    502                   347                      69.12        False
+      50-59                  5-9                        0.3-0.4    772                27.70                    772                   425                      55.05        False
+      50-59                  5-9                        0.4-0.5    961                28.35                    961                   376                      39.13        False
+      50-59                  5-9                        0.5-0.6   1059                28.82                   1059                   297                      28.05        False
+      50-59                  5-9                        0.6-0.7    869                29.21                    869                   163                      18.76        False
+      50-59                  5-9                        0.7-0.8    721                29.36                    721                    95                      13.18        False
+      50-59                  5-9                        0.8-0.9    467                29.41                    467                    22                       4.71        False
+      50-59                  5-9                        0.9-1.0    101                29.70                    101                     3                       2.97        False
+      50-59                  5-9                        Missing      7                26.93                      7                     3                      42.86         True
+      50-59                10-24                            All  11080                28.41                  11080                  4403                      39.74        False
+      50-59                10-24                        0.0-0.1    156                22.83                    156                   147                      94.23        False
+      50-59                10-24                        0.1-0.2    723                24.87                    723                   613                      84.79        False
+      50-59                10-24                        0.2-0.3   1093                26.70                   1093                   822                      75.21        False
+      50-59                10-24                        0.3-0.4   1685                27.50                   1685                   970                      57.57        False
+      50-59                10-24                        0.4-0.5   1872                28.35                   1872                   801                      42.79        False
+      50-59                10-24                        0.5-0.6   2005                28.67                   2005                   615                      30.67        False
+      50-59                10-24                        0.6-0.7   1699                29.09                   1699                   293                      17.25        False
+      50-59                10-24                        0.7-0.8   1223                29.12                   1223                   124                      10.14        False
+      50-59                10-24                        0.8-0.9    513                29.39                    513                    16                       3.12        False
+      50-59                10-24                        0.9-1.0    109                29.60                    109                     1                       0.92        False
+      50-59                10-24                        Missing      2                27.97                      2                     1                      50.00         True
+      50-59                25-49                            All   7326                28.17                   7326                  3058                      41.74        False
+      50-59                25-49                        0.0-0.1    130                22.70                    130                   125                      96.15        False
+      50-59                25-49                        0.1-0.2    513                24.69                    513                   442                      86.16        False
+      50-59                25-49                        0.2-0.3    826                26.46                    826                   574                      69.49        False
+      50-59                25-49                        0.3-0.4   1212                27.35                   1212                   670                      55.28        False
+      50-59                25-49                        0.4-0.5   1327                27.82                   1327                   606                      45.67        False
+      50-59                25-49                        0.5-0.6   1211                28.60                   1211                   377                      31.13        False
+      50-59                25-49                        0.6-0.7   1061                28.83                   1061                   195                      18.38        False
+      50-59                25-49                        0.7-0.8    658                29.17                    658                    63                       9.57        False
+      50-59                25-49                        0.8-0.9    345                29.50                    345                     5                       1.45        False
+      50-59                25-49                        0.9-1.0     43                29.86                     43                     1                       2.33        False
+      50-59                25-49                        Missing      0                  NaN                      0                     0                        NaN         True
+      50-59                  50+                            All   5441                28.18                   5441                  2303                      42.33        False
+      50-59                  50+                        0.0-0.1    131                23.62                    131                   114                      87.02        False
+      50-59                  50+                        0.1-0.2    396                23.73                    396                   327                      82.58        False
+      50-59                  50+                        0.2-0.3    711                27.30                    711                   434                      61.04        False
+      50-59                  50+                        0.3-0.4    747                27.20                    747                   416                      55.69        False
+      50-59                  50+                        0.4-0.5   1164                27.92                   1164                   551                      47.34        False
+      50-59                  50+                        0.5-0.6    816                28.50                    816                   251                      30.76        False
+      50-59                  50+                        0.6-0.7    770                28.95                    770                   157                      20.39        False
+      50-59                  50+                        0.7-0.8    445                29.18                    445                    44                       9.89        False
+      50-59                  50+                        0.8-0.9    228                29.42                    228                     7                       3.07        False
+      50-59                  50+                        0.9-1.0     33                29.77                     33                     2                       6.06        False
+      50-59                  50+                        Missing      0                  NaN                      0                     0                        NaN         True
+        60+                  All                            All   7191                28.92                   7191                  1623                      22.57        False
+        60+                  All                        0.0-0.1     25                26.53                     25                    20                      80.00         True
+        60+                  All                        0.1-0.2    158                26.75                    158                   111                      70.25        False
+        60+                  All                        0.2-0.3    414                27.00                    414                   240                      57.97        False
+        60+                  All                        0.3-0.4    679                27.86                    679                   286                      42.12        False
+        60+                  All                        0.4-0.5   1207                28.34                   1207                   398                      32.97        False
+        60+                  All                        0.5-0.6   1385                29.05                   1385                   274                      19.78        False
+        60+                  All                        0.6-0.7   1303                28.98                   1303                   155                      11.90        False
+        60+                  All                        0.7-0.8   1080                29.19                   1080                    77                       7.13        False
+        60+                  All                        0.8-0.9    640                29.50                    640                    27                       4.22        False
+        60+                  All                        0.9-1.0    179                29.81                    179                     5                       2.79        False
+        60+                  All                        Missing    121                28.68                    121                    30                      24.79        False
+        60+                    0                            All    107                28.99                    107                    26                      24.30        False
+        60+                    0                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.1-0.2      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.2-0.3      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.3-0.4      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.4-0.5      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.5-0.6      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.6-0.7      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.7-0.8      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+        60+                    0                        Missing    107                28.99                    107                    26                      24.30        False
+        60+                  1-4                            All    540                28.90                    540                   132                      24.44        False
+        60+                  1-4                        0.0-0.1      1                23.53                      1                     1                     100.00         True
+        60+                  1-4                        0.1-0.2     14                26.20                     14                     6                      42.86         True
+        60+                  1-4                        0.2-0.3     30                27.42                     30                    17                      56.67        False
+        60+                  1-4                        0.3-0.4     42                29.90                     42                    19                      45.24        False
+        60+                  1-4                        0.4-0.5     76                27.46                     76                    37                      48.68        False
+        60+                  1-4                        0.5-0.6     75                28.72                     75                    21                      28.00        False
+        60+                  1-4                        0.6-0.7     69                29.57                     69                    12                      17.39        False
+        60+                  1-4                        0.7-0.8     84                28.91                     84                     8                       9.52        False
+        60+                  1-4                        0.8-0.9     76                29.43                     76                     4                       5.26        False
+        60+                  1-4                        0.9-1.0     59                29.56                     59                     3                       5.08        False
+        60+                  1-4                        Missing     14                27.72                     14                     4                      28.57         True
+        60+                  5-9                            All    678                28.98                    678                   117                      17.26        False
+        60+                  5-9                        0.0-0.1      4                27.89                      4                     3                      75.00         True
+        60+                  5-9                        0.1-0.2     12                26.68                     12                     9                      75.00         True
+        60+                  5-9                        0.2-0.3     24                26.67                     24                    12                      50.00         True
+        60+                  5-9                        0.3-0.4     62                28.80                     62                    24                      38.71        False
+        60+                  5-9                        0.4-0.5     70                28.64                     70                    22                      31.43        False
+        60+                  5-9                        0.5-0.6    113                29.06                    113                    21                      18.58        False
+        60+                  5-9                        0.6-0.7    159                28.56                    159                    18                      11.32        False
+        60+                  5-9                        0.7-0.8    111                29.35                    111                     5                       4.50        False
+        60+                  5-9                        0.8-0.9    104                29.53                    104                     3                       2.88        False
+        60+                  5-9                        0.9-1.0     19                34.55                     19                     0                       0.00         True
+        60+                  5-9                        Missing      0                  NaN                      0                     0                        NaN         True
+        60+                10-24                            All   1614                28.91                   1614                   347                      21.50        False
+        60+                10-24                        0.0-0.1      2                25.58                      2                     2                     100.00         True
+        60+                10-24                        0.1-0.2     27                24.30                     27                    23                      85.19         True
+        60+                10-24                        0.2-0.3     84                28.56                     84                    48                      57.14        False
+        60+                10-24                        0.3-0.4    157                27.22                    157                    82                      52.23        False
+        60+                10-24                        0.4-0.5    215                28.43                    215                    70                      32.56        False
+        60+                10-24                        0.5-0.6    277                28.58                    277                    57                      20.58        False
+        60+                10-24                        0.6-0.7    310                29.03                    310                    30                       9.68        False
+        60+                10-24                        0.7-0.8    332                29.09                    332                    26                       7.83        False
+        60+                10-24                        0.8-0.9    170                29.60                    170                     8                       4.71        False
+        60+                10-24                        0.9-1.0     40                29.75                     40                     1                       2.50        False
+        60+                10-24                        Missing      0                  NaN                      0                     0                        NaN         True
+        60+                25-49                            All   1586                28.96                   1586                   331                      20.87        False
+        60+                25-49                        0.0-0.1      3                21.11                      3                     2                      66.67         True
+        60+                25-49                        0.1-0.2     41                27.00                     41                    35                      85.37        False
+        60+                25-49                        0.2-0.3     84                27.33                     84                    46                      54.76        False
+        60+                25-49                        0.3-0.4    140                28.14                    140                    58                      41.43        False
+        60+                25-49                        0.4-0.5    290                28.34                    290                    85                      29.31        False
+        60+                25-49                        0.5-0.6    291                29.08                    291                    60                      20.62        False
+        60+                25-49                        0.6-0.7    305                28.91                    305                    25                       8.20        False
+        60+                25-49                        0.7-0.8    261                29.42                    261                    17                       6.51        False
+        60+                25-49                        0.8-0.9    141                29.30                    141                     3                       2.13        False
+        60+                25-49                        0.9-1.0     30                29.64                     30                     0                       0.00        False
+        60+                25-49                        Missing      0                  NaN                      0                     0                        NaN         True
+        60+                  50+                            All   2666                28.85                   2666                   670                      25.13        False
+        60+                  50+                        0.0-0.1     15                26.91                     15                    12                      80.00         True
+        60+                  50+                        0.1-0.2     64                27.63                     64                    38                      59.38        False
+        60+                  50+                        0.2-0.3    192                26.59                    192                   117                      60.94        False
+        60+                  50+                        0.3-0.4    278                27.78                    278                   103                      37.05        False
+        60+                  50+                        0.4-0.5    556                28.38                    556                   184                      33.09        False
+        60+                  50+                        0.5-0.6    629                29.28                    629                   115                      18.28        False
+        60+                  50+                        0.6-0.7    460                29.02                    460                    70                      15.22        False
+        60+                  50+                        0.7-0.8    292                29.11                    292                    21                       7.19        False
+        60+                  50+                        0.8-0.9    149                29.58                    149                     9                       6.04        False
+        60+                  50+                        0.9-1.0     31                30.00                     31                     1                       3.23        False
+        60+                  50+                        Missing      0                  NaN                      0                     0                        NaN         True
+Age missing                  All                            All   2577                30.26                   2577                   970                      37.64        False
+Age missing                  All                        0.0-0.1     74                25.92                     74                    60                      81.08        False
+Age missing                  All                        0.1-0.2    118                28.38                    118                    84                      71.19        False
+Age missing                  All                        0.2-0.3    140                28.85                    140                    89                      63.57        False
+Age missing                  All                        0.3-0.4    187                29.18                    187                   105                      56.15        False
+Age missing                  All                        0.4-0.5    203                29.86                    203                    90                      44.33        False
+Age missing                  All                        0.5-0.6    196                30.94                    196                    66                      33.67        False
+Age missing                  All                        0.6-0.7    156                30.78                    156                    35                      22.44        False
+Age missing                  All                        0.7-0.8    149                31.92                    149                    25                      16.78        False
+Age missing                  All                        0.8-0.9     83                35.30                     83                    10                      12.05        False
+Age missing                  All                        0.9-1.0     59                35.99                     59                     8                      13.56        False
+Age missing                  All                        Missing   1212                30.73                   1212                   398                      32.84        False
+Age missing                    0                            All   1187                30.90                   1187                   393                      33.11        False
+Age missing                    0                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.1-0.2      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.2-0.3      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.3-0.4      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.4-0.5      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.5-0.6      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.6-0.7      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.7-0.8      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+Age missing                    0                        Missing   1187                30.90                   1187                   393                      33.11        False
+Age missing                  1-4                            All    943                30.66                    943                   378                      40.08        False
+Age missing                  1-4                        0.0-0.1     64                26.77                     64                    50                      78.12        False
+Age missing                  1-4                        0.1-0.2     76                28.34                     76                    53                      69.74        False
+Age missing                  1-4                        0.2-0.3     98                29.34                     98                    62                      63.27        False
+Age missing                  1-4                        0.3-0.4    112                29.33                    112                    62                      55.36        False
+Age missing                  1-4                        0.4-0.5    115                30.31                    115                    47                      40.87        False
+Age missing                  1-4                        0.5-0.6    120                31.28                    120                    42                      35.00        False
+Age missing                  1-4                        0.6-0.7    103                32.98                    103                    23                      22.33        False
+Age missing                  1-4                        0.7-0.8    106                33.38                    106                    18                      16.98        False
+Age missing                  1-4                        0.8-0.9     69                39.68                     69                     9                      13.04        False
+Age missing                  1-4                        0.9-1.0     56                39.41                     56                     8                      14.29        False
+Age missing                  1-4                        Missing     24                25.86                     24                     4                      16.67         True
+Age missing                  5-9                            All    257                29.63                    257                   110                      42.80        False
+Age missing                  5-9                        0.0-0.1      3                23.40                      3                     3                     100.00         True
+Age missing                  5-9                        0.1-0.2     26                29.32                     26                    20                      76.92         True
+Age missing                  5-9                        0.2-0.3     27                28.54                     27                    19                      70.37         True
+Age missing                  5-9                        0.3-0.4     36                29.13                     36                    23                      63.89        False
+Age missing                  5-9                        0.4-0.5     54                30.26                     54                    24                      44.44        False
+Age missing                  5-9                        0.5-0.6     47                30.55                     47                    14                      29.79        False
+Age missing                  5-9                        0.6-0.7     23                29.67                     23                     3                      13.04         True
+Age missing                  5-9                        0.7-0.8     25                31.43                     25                     2                       8.00         True
+Age missing                  5-9                        0.8-0.9     12                29.50                     12                     1                       8.33         True
+Age missing                  5-9                        0.9-1.0      3                29.85                      3                     0                       0.00         True
+Age missing                  5-9                        Missing      1                20.99                      1                     1                     100.00         True
+Age missing                10-24                            All    142                29.08                    142                    65                      45.77        False
+Age missing                10-24                        0.0-0.1      7                24.86                      7                     7                     100.00         True
+Age missing                10-24                        0.1-0.2     13                28.10                     13                    10                      76.92         True
+Age missing                10-24                        0.2-0.3     12                30.39                     12                     7                      58.33         True
+Age missing                10-24                        0.3-0.4     34                28.96                     34                    17                      50.00        False
+Age missing                10-24                        0.4-0.5     26                28.69                     26                    12                      46.15         True
+Age missing                10-24                        0.5-0.6     16                29.12                     16                     4                      25.00         True
+Age missing                10-24                        0.6-0.7     17                29.65                     17                     5                      29.41         True
+Age missing                10-24                        0.7-0.8     15                31.13                     15                     3                      20.00         True
+Age missing                10-24                        0.8-0.9      2                32.13                      2                     0                       0.00         True
+Age missing                10-24                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+Age missing                10-24                        Missing      0                  NaN                      0                     0                        NaN         True
+Age missing                25-49                            All     29                28.00                     29                    15                      51.72         True
+Age missing                25-49                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+Age missing                25-49                        0.1-0.2      1                23.95                      1                     0                       0.00         True
+Age missing                25-49                        0.2-0.3      3                26.37                      3                     1                      33.33         True
+Age missing                25-49                        0.3-0.4      4                25.33                      4                     2                      50.00         True
+Age missing                25-49                        0.4-0.5      6                29.93                      6                     5                      83.33         True
+Age missing                25-49                        0.5-0.6     10                30.01                     10                     4                      40.00         True
+Age missing                25-49                        0.6-0.7      2                25.68                      2                     1                      50.00         True
+Age missing                25-49                        0.7-0.8      3                25.58                      3                     2                      66.67         True
+Age missing                25-49                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+Age missing                25-49                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+Age missing                25-49                        Missing      0                  NaN                      0                     0                        NaN         True
+Age missing                  50+                            All     19                28.66                     19                     9                      47.37         True
+Age missing                  50+                        0.0-0.1      0                  NaN                      0                     0                        NaN         True
+Age missing                  50+                        0.1-0.2      2                29.41                      2                     1                      50.00         True
+Age missing                  50+                        0.2-0.3      0                  NaN                      0                     0                        NaN         True
+Age missing                  50+                        0.3-0.4      1                27.50                      1                     1                     100.00         True
+Age missing                  50+                        0.4-0.5      2                21.08                      2                     2                     100.00         True
+Age missing                  50+                        0.5-0.6      3                29.59                      3                     2                      66.67         True
+Age missing                  50+                        0.6-0.7     11                28.66                     11                     3                      27.27         True
+Age missing                  50+                        0.7-0.8      0                  NaN                      0                     0                        NaN         True
+Age missing                  50+                        0.8-0.9      0                  NaN                      0                     0                        NaN         True
+Age missing                  50+                        0.9-1.0      0                  NaN                      0                     0                        NaN         True
+Age missing                  50+                        Missing      0                  NaN                      0                     0                        NaN         True
+
+
+=== fig05_summary  (output/tables/fig05_summary.csv)
+Average past placement (tenth)  Rows  Median finish hours
+                       0.0-0.1  8858              22.1649
+                       0.1-0.2 17778              24.2386
+                       0.2-0.3 22759              26.3089
+                       0.3-0.4 25599              27.3728
+                       0.4-0.5 26688              28.1378
+                       0.5-0.6 24654              28.6912
+                       0.6-0.7 20051              29.0106
+                       0.7-0.8 14063              29.2411
+                       0.8-0.9  7557              29.4589
+                       0.9-1.0  2620              29.6035
+
+
+=== fig07_summary  (output/tables/fig07_summary.csv)
+        Group       Finish  Rows  Mean age  25th percentile  Median age  75th percentile  Lower whisker  Upper whisker
+All finishers     Top half 89821   41.3097             35.0        41.0             47.0           17.0           65.0
+All finishers Not top half 91142   44.4273             38.0        44.0             51.0           19.0           70.0
+          Men     Top half 76534   41.4749             35.0        41.0             47.0           17.0           65.0
+          Men Not top half 70024   44.8418             38.0        45.0             52.0           17.0           73.0
+        Women     Top half 13287   40.3582             35.0        40.0             46.0           19.0           62.0
+        Women Not top half 21118   43.0528             37.0        43.0             49.0           19.0           67.0
+
+
+=== fig08_summary  (output/tables/fig08_summary.csv)
+Prior ultras (group)  Rows (top half known)  Rows in the top half  Share in the top half (%)
+                   0                  11985                  4649                    38.7902
+                 1-4                  44259                 20552                    46.4358
+                 5-9                  38109                 19191                    50.3582
+               10-24                  51141                 27265                    53.3134
+               25-49                  23961                 12550                    52.3768
+                 50+                  14085                  6584                    46.7448
+
+
+=== fig09_summary  (output/tables/fig09_summary.csv)
+Age group Prior ultras  Rows  Median finish hours
+ under 30            0  2100              28.3824
+ under 30          1-4  5150              27.5335
+ under 30          5-9  2572              26.6006
+ under 30        10-24  1875              25.7683
+ under 30        25-49   500              25.1149
+ under 30          50+    96              26.4126
+    30-39            0  4384              28.2839
+    30-39          1-4 16834              27.8638
+    30-39          5-9 13003              27.4464
+    30-39        10-24 14320              26.7136
+    30-39        25-49  4543              26.2500
+    30-39          50+  1256              25.6342
+    40-49            0  3311              28.6222
+    40-49          1-4 15887              28.2881
+    40-49          5-9 15740              28.1583
+    40-49        10-24 22110              27.7247
+    40-49        25-49  9977              27.4292
+    40-49          50+  4607              26.8378
+    50-59            0   896              28.8468
+    50-59          1-4  4905              28.7281
+    50-59          5-9  5859              28.6383
+    50-59        10-24 11080              28.4122
+    50-59        25-49  7326              28.1699
+    50-59          50+  5441              28.1761
+      60+            0   107              28.9889
+      60+          1-4   540              28.9047
+      60+          5-9   678              28.9815
+      60+        10-24  1614              28.9058
+      60+        25-49  1586              28.9568
+      60+          50+  2666              28.8535
+
+
+=== fig11_summary  (output/tables/fig11_summary.csv)
+              Variable       Group   Rows  Median finish time (h)  Rows (top half known)  Share in the top half (%)
+Average past placement     missing  12913                 28.4953                  12913                    38.8833
+Average past placement not missing 170627                 27.8631                 170627                    50.2675
+                   Age     missing   2577                 30.2611                   2577                    37.6407
+                   Age not missing 180963                 27.8831                 180963                    49.6350
+
+
+=== fig12_summary  (output/tables/fig12_summary.csv)
+                                                                  Variable 1                                                                   Variable 2  Correlation   Rows
+                                                        Finish time in hours        Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)      -0.4180 183540
+                                                        Finish time in hours                                  Age in the race year: year minus birth year       0.0991 180963
+                                                        Finish time in hours Number of ultras the runner finished in earlier calendar years, any distance      -0.0525 183540
+                                                        Finish time in hours    Average race_pct over the runner's ranked races in earlier calendar years       0.3132 170627
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)                                  Age in the race year: year minus birth year      -0.1704 180963
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target) Number of ultras the runner finished in earlier calendar years, any distance      -0.0019 183540
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)    Average race_pct over the runner's ranked races in earlier calendar years      -0.5147 170627
+                                 Age in the race year: year minus birth year Number of ultras the runner finished in earlier calendar years, any distance       0.3171 180967
+                                 Age in the race year: year minus birth year    Average race_pct over the runner's ranked races in earlier calendar years       0.2083 169265
+Number of ultras the runner finished in earlier calendar years, any distance    Average race_pct over the runner's ranked races in earlier calendar years      -0.0099 170630
+
+
+=== model1_finish_time_estimates  (output/tables/model1_finish_time_estimates.csv)
+    Variable                                                                        Label  Estimate  Standard error          t       p-value
+ (intercept)                                                                  (intercept) 22.505580        0.080837 278.406243  0.000000e+00
+avg_past_pct    Average race_pct over the runner's ranked races in earlier calendar years  9.684422        0.076104 127.253064  0.000000e+00
+         age                                  Age in the race year: year minus birth year  0.048829        0.001905  25.635087 1.173872e-144
+prior_ultras Number of ultras the runner finished in earlier calendar years, any distance -0.013580        0.000578 -23.494306 7.319148e-122
+      female                                                 1 = female (F), 0 = male (M) -0.721827        0.041528 -17.381553  1.303526e-67
+
+
+=== model1_fit  (output/tables/model1_fit.csv)
+                        Model  R-squared  RMSE (hours)  Rows used  Rows left out
+Model 1: finish time in hours      0.105        6.5498     169262          14282
+
+
+=== model2_confusion_table  (output/tables/model2_confusion_table.csv)
+              Unnamed: 0  Predicted: not top half (< 0.5)  Predicted: top half (>= 0.5)
+Actual: not top half (0)                            60352                         23712
+    Actual: top half (1)                            22468                         62730
+
+
+=== model2_fit  (output/tables/model2_fit.csv)
+                                       Model  R-squared  Rows used  Rows left out  Smallest prediction  Largest prediction  Below 0  Above 1  Share correct at 0.5 (%)  Always guessing the more common category (%)  Share of yes rows  Average predicted probability
+Model 2: top half (linear probability model)   0.272571     169262          14282             -0.26962            1.111124     4195     1706                 72.716853                                     50.334984            0.50335                        0.50335
+
+
+=== model2_top_half_estimates  (output/tables/model2_top_half_estimates.csv)
+    Variable                                                                        Label  Estimate  Standard error           t      p-value
+ (intercept)                                                                  (intercept)  1.213592        0.005263  230.585788 0.000000e+00
+avg_past_pct    Average race_pct over the runner's ranked races in earlier calendar years -1.124006        0.004955 -226.847664 0.000000e+00
+         age                                  Age in the race year: year minus birth year -0.004867        0.000124  -39.247795 0.000000e+00
+prior_ultras Number of ultras the runner finished in earlier calendar years, any distance  0.000167        0.000038    4.431606 9.359255e-06
+      female                                                 1 = female (F), 0 = male (M) -0.019957        0.002704   -7.381073 1.577337e-13
+
+
+=== p8_1a_numeric_candidates  (output/tables/p8_1a_numeric_candidates.csv)
+         Candidate  r with finish_hours  rows (finish_hours)  r with top_half  rows (top_half)
+               age               0.0991               180963          -0.1704           180963
+      prior_ultras              -0.0525               183540          -0.0019           183540
+        prior_100s              -0.0440               183540          -0.0018           183540
+      avg_past_pct               0.3132               170627          -0.5147           170627
+              year               0.1726               183540           0.0009           183540
+       distance_mi              -0.1232               183540           0.0003           183540
+        birth_year               0.0523               180963           0.1251           180963
+         race_size               0.4523               183540           0.0053           183540
+n_finishers_stated               0.4523               183540           0.0053           183540
+          race_pct               0.4923               183540          -0.8656           183540
+
+
+=== p8_1b_categorical_candidates  (output/tables/p8_1b_categorical_candidates.csv)
+Group    Candidate   Rows  Rows with finish time  Mean finish hours  Median finish hours  Rows with top half  Share in the top half (%) Compared with  Mean finish gap (h)  Top-half gap (points)
+    M       gender 148773                 148770              28.67                27.79              148770                      52.03             M                 0.00                   0.00
+    F       gender  34771                  34770              28.94                28.35               34770                      38.49             M                 0.27                 -13.55
+  USA race_country 123449                 123446              27.48                27.71              123446                      49.53           USA                 0.00                   0.00
+Other race_country  20554                  20553              32.30                30.86               20553                      49.08           USA                 4.82                  -0.45
+  GBR race_country  10987                  10987              26.60                25.95               10987                      49.56           USA                -0.89                   0.03
+  FRA race_country   8908                   8908              44.12                43.55                8908                      49.89           USA                16.64                   0.36
+  RSA race_country   5743                   5743              22.76                22.48                5743                      49.42           USA                -4.72                  -0.11
+  JPN race_country   4495                   4495              32.80                32.16                4495                      49.57           USA                 5.32                   0.04
+  GER race_country   3870                   3870              24.76                24.38                3870                      49.33           USA                -2.72                  -0.20
+  CAN race_country   3148                   3148              28.08                27.72                3148                      48.82           USA                 0.60                  -0.70
+  AUS race_country   2390                   2390              28.25                27.98                2390                      48.58           USA                 0.76                  -0.95
+  USA      country 116631                 116629              27.52                27.73              116629                      49.18           USA                 0.00                   0.00
+Other      country  23764                  23763              31.50                29.62               23763                      50.18           USA                 3.97                   1.00
+  GBR      country  11013                  11013              26.96                26.19               11013                      50.14           USA                -0.57                   0.96
+  FRA      country   9017                   9017              43.21                42.92                9017                      50.15           USA                15.69                   0.97
+  CAN      country   5702                   5701              27.19                27.34                5701                      52.20           USA                -0.33                   3.02
+  RSA      country   5680                   5680              22.81                22.51                5680                      49.19           USA                -4.71                   0.01
+  JPN      country   5110                   5110              32.10                31.68                5110                      48.10           USA                 4.58                  -1.08
+  GER      country   3956                   3956              26.03                25.37                3956                      47.85           USA                -1.49                  -1.33
+  AUS      country   2671                   2671              28.18                27.82                2671                      50.43           USA                 0.65                   1.25
+
+
 === q01a_finish_hours  (output/tables/q01a_finish_hours.csv)
                                        Statistic  Finish time in hours (numeric target)  Rows behind it
                                Rows with a value                            183540.0000          183544
@@ -422,3 +1176,115 @@ Number of ultras the runner finished in earlier calendar years, any distance    
                                  Age in the race year: year minus birth year                                 180963                                                                 180963                                       180967                                                                        180967                                                                     169265
 Number of ultras the runner finished in earlier calendar years, any distance                                 183540                                                                 183540                                       180967                                                                        183544                                                                     170630
    Average race_pct over the runner's ranked races in earlier calendar years                                 170627                                                                 170627                                       169265                                                                        170630                                                                     170630
+
+
+=== q12c_full_correlation_matrix  (output/tables/q12c_full_correlation_matrix.csv)
+                                                         Pearson correlation  Finish time in hours (numeric target)  Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)  Place in the race as a share of finishers by finish time (small = faster)  Age in the race year: year minus birth year  the athlete's birth year  1 = female (F), 0 = male (M)  Number of ultras the runner finished in earlier calendar years, any distance  Number of 100-mile races the runner finished in earlier calendar years  Average race_pct over the runner's ranked races in earlier calendar years  the year of the race  Number of rows (finishers) in the race in the full data  the number of finishers the race stated  Race distance in miles
+                                       Finish time in hours (numeric target)                                 1.0000                                                                -0.4180                                                                     0.4923                                       0.0991                    0.0523                        0.0147                                                                       -0.0525                                                                 -0.0440                                                                     0.3132                0.1726                                                   0.4523                                   0.4523                 -0.1232
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)                                -0.4180                                                                 1.0000                                                                    -0.8656                                      -0.1704                    0.1251                       -0.1062                                                                       -0.0019                                                                 -0.0018                                                                    -0.5147                0.0009                                                   0.0053                                   0.0053                  0.0003
+   Place in the race as a share of finishers by finish time (small = faster)                                 0.4923                                                                -0.8656                                                                     1.0000                                       0.2034                   -0.1501                        0.1255                                                                       -0.0001                                                                  0.0035                                                                     0.6117               -0.0021                                                  -0.0171                                  -0.0171                 -0.0003
+                                 Age in the race year: year minus birth year                                 0.0991                                                                -0.1704                                                                     0.2034                                       1.0000                   -0.7062                       -0.0459                                                                        0.3171                                                                  0.2904                                                                     0.2083                0.0441                                                  -0.0048                                  -0.0048                  0.0009
+                                                    the athlete's birth year                                 0.0523                                                                 0.1251                                                                    -0.1501                                      -0.7062                    1.0000                        0.0806                                                                       -0.1778                                                                 -0.2096                                                                    -0.1677                0.6762                                                   0.0706                                   0.0706                 -0.0444
+                                                1 = female (F), 0 = male (M)                                 0.0147                                                                -0.1062                                                                     0.1255                                      -0.0459                    0.0806                        1.0000                                                                       -0.0026                                                                 -0.0135                                                                     0.1968                0.0671                                                  -0.0395                                  -0.0395                  0.0182
+Number of ultras the runner finished in earlier calendar years, any distance                                -0.0525                                                                -0.0019                                                                    -0.0001                                       0.3171                   -0.1778                       -0.0026                                                                        1.0000                                                                  0.6953                                                                    -0.0099                0.0803                                                  -0.0627                                  -0.0627                  0.0280
+      Number of 100-mile races the runner finished in earlier calendar years                                -0.0440                                                                -0.0018                                                                     0.0035                                       0.2904                   -0.2096                       -0.0135                                                                        0.6953                                                                  1.0000                                                                     0.0061                0.0076                                                  -0.0831                                  -0.0831                  0.0388
+   Average race_pct over the runner's ranked races in earlier calendar years                                 0.3132                                                                -0.5147                                                                     0.6117                                       0.2083                   -0.1677                        0.1968                                                                       -0.0099                                                                  0.0061                                                                     1.0000               -0.0194                                                  -0.0254                                  -0.0254                  0.0050
+                                                        the year of the race                                 0.1726                                                                 0.0009                                                                    -0.0021                                       0.0441                    0.6762                        0.0671                                                                        0.0803                                                                  0.0076                                                                    -0.0194                1.0000                                                   0.0898                                   0.0898                 -0.0629
+                     Number of rows (finishers) in the race in the full data                                 0.4523                                                                 0.0053                                                                    -0.0171                                      -0.0048                    0.0706                       -0.0395                                                                       -0.0627                                                                 -0.0831                                                                    -0.0254                0.0898                                                   1.0000                                   1.0000                 -0.0299
+                                     the number of finishers the race stated                                 0.4523                                                                 0.0053                                                                    -0.0171                                      -0.0048                    0.0706                       -0.0395                                                                       -0.0627                                                                 -0.0831                                                                    -0.0254                0.0898                                                   1.0000                                   1.0000                 -0.0299
+                                                      Race distance in miles                                -0.1232                                                                 0.0003                                                                    -0.0003                                       0.0009                   -0.0444                        0.0182                                                                        0.0280                                                                  0.0388                                                                     0.0050               -0.0629                                                  -0.0299                                  -0.0299                  1.0000
+
+
+=== q12d_full_correlation_counts  (output/tables/q12d_full_correlation_counts.csv)
+                                                Rows behind each correlation  Finish time in hours (numeric target)  Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)  Place in the race as a share of finishers by finish time (small = faster)  Age in the race year: year minus birth year  the athlete's birth year  1 = female (F), 0 = male (M)  Number of ultras the runner finished in earlier calendar years, any distance  Number of 100-mile races the runner finished in earlier calendar years  Average race_pct over the runner's ranked races in earlier calendar years  the year of the race  Number of rows (finishers) in the race in the full data  the number of finishers the race stated  Race distance in miles
+                                       Finish time in hours (numeric target)                                 183540                                                                 183540                                                                     183540                                       180963                    180963                        183540                                                                        183540                                                                  183540                                                                     170627                183540                                                   183540                                   183540                  183540
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)                                 183540                                                                 183540                                                                     183540                                       180963                    180963                        183540                                                                        183540                                                                  183540                                                                     170627                183540                                                   183540                                   183540                  183540
+   Place in the race as a share of finishers by finish time (small = faster)                                 183540                                                                 183540                                                                     183540                                       180963                    180963                        183540                                                                        183540                                                                  183540                                                                     170627                183540                                                   183540                                   183540                  183540
+                                 Age in the race year: year minus birth year                                 180963                                                                 180963                                                                     180963                                       180967                    180967                        180967                                                                        180967                                                                  180967                                                                     169265                180967                                                   180967                                   180967                  180967
+                                                    the athlete's birth year                                 180963                                                                 180963                                                                     180963                                       180967                    180967                        180967                                                                        180967                                                                  180967                                                                     169265                180967                                                   180967                                   180967                  180967
+                                                1 = female (F), 0 = male (M)                                 183540                                                                 183540                                                                     183540                                       180967                    180967                        183544                                                                        183544                                                                  183544                                                                     170630                183544                                                   183544                                   183544                  183544
+Number of ultras the runner finished in earlier calendar years, any distance                                 183540                                                                 183540                                                                     183540                                       180967                    180967                        183544                                                                        183544                                                                  183544                                                                     170630                183544                                                   183544                                   183544                  183544
+      Number of 100-mile races the runner finished in earlier calendar years                                 183540                                                                 183540                                                                     183540                                       180967                    180967                        183544                                                                        183544                                                                  183544                                                                     170630                183544                                                   183544                                   183544                  183544
+   Average race_pct over the runner's ranked races in earlier calendar years                                 170627                                                                 170627                                                                     170627                                       169265                    169265                        170630                                                                        170630                                                                  170630                                                                     170630                170630                                                   170630                                   170630                  170630
+                                                        the year of the race                                 183540                                                                 183540                                                                     183540                                       180967                    180967                        183544                                                                        183544                                                                  183544                                                                     170630                183544                                                   183544                                   183544                  183544
+                     Number of rows (finishers) in the race in the full data                                 183540                                                                 183540                                                                     183540                                       180967                    180967                        183544                                                                        183544                                                                  183544                                                                     170630                183544                                                   183544                                   183544                  183544
+                                     the number of finishers the race stated                                 183540                                                                 183540                                                                     183540                                       180967                    180967                        183544                                                                        183544                                                                  183544                                                                     170630                183544                                                   183544                                   183544                  183544
+                                                      Race distance in miles                                 183540                                                                 183540                                                                     183540                                       180967                    180967                        183544                                                                        183544                                                                  183544                                                                     170630                183544                                                   183544                                   183544                  183544
+
+
+=== q12e_pairs_0.2_or_more  (output/tables/q12e_pairs_0.2_or_more.csv)
+                                                                  Variable 1                                                                   Variable 2  Correlation  Rows behind it One is built from the other
+                     Number of rows (finishers) in the race in the full data                                      the number of finishers the race stated       1.0000          183544                         yes
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)    Place in the race as a share of finishers by finish time (small = faster)      -0.8656          183540                         yes
+                                 Age in the race year: year minus birth year                                                     the athlete's birth year      -0.7062          180967                         yes
+Number of ultras the runner finished in earlier calendar years, any distance       Number of 100-mile races the runner finished in earlier calendar years       0.6953          183544                         yes
+                                                    the athlete's birth year                                                         the year of the race       0.6762          180967                         yes
+   Place in the race as a share of finishers by finish time (small = faster)    Average race_pct over the runner's ranked races in earlier calendar years       0.6117          170627                         NaN
+       Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)    Average race_pct over the runner's ranked races in earlier calendar years      -0.5147          170627                         NaN
+                                       Finish time in hours (numeric target)    Place in the race as a share of finishers by finish time (small = faster)       0.4923          183540                         NaN
+                                       Finish time in hours (numeric target)                      Number of rows (finishers) in the race in the full data       0.4523          183540                         NaN
+                                       Finish time in hours (numeric target)                                      the number of finishers the race stated       0.4523          183540                         NaN
+                                       Finish time in hours (numeric target)        Finished in the top half of the race: 1 = yes, 0 = no (yes/no target)      -0.4180          183540                         NaN
+                                 Age in the race year: year minus birth year Number of ultras the runner finished in earlier calendar years, any distance       0.3171          180967                         NaN
+                                       Finish time in hours (numeric target)    Average race_pct over the runner's ranked races in earlier calendar years       0.3132          170627                         NaN
+                                 Age in the race year: year minus birth year       Number of 100-mile races the runner finished in earlier calendar years       0.2904          180967                         NaN
+                                                    the athlete's birth year       Number of 100-mile races the runner finished in earlier calendar years      -0.2096          180967                         NaN
+                                 Age in the race year: year minus birth year    Average race_pct over the runner's ranked races in earlier calendar years       0.2083          169265                         NaN
+   Place in the race as a share of finishers by finish time (small = faster)                                  Age in the race year: year minus birth year       0.2034          180963                         NaN
+
+
+=== q12f_change_since_screen  (output/tables/q12f_change_since_screen.csv)
+  Variable 1         Variable 2  Before (Prompt 2.3 screen)  Rows before  After cleaning  Rows after  Change (after minus before)  Changed by more than 0.05
+         age       prior_ultras                      0.3434       188013          0.3171      180967                      -0.0262                        NaN
+prior_ultras         prior_100s                      0.6794       190858          0.6953      183544                       0.0159                        NaN
+finish_hours           race_pct                      0.4791       190858          0.4923      183540                       0.0132                        NaN
+finish_hours       prior_ultras                     -0.0633       190858         -0.0525      183540                       0.0108                        NaN
+finish_hours           top_half                     -0.4088       190858         -0.4180      183540                      -0.0093                        NaN
+finish_hours               year                      0.1810       190858          0.1726      183540                      -0.0083                        NaN
+    race_pct       avg_past_pct                      0.6039       177563          0.6117      170627                       0.0077                        NaN
+        year n_finishers_stated                      0.0975       190858          0.0898      183544                      -0.0077                        NaN
+avg_past_pct               year                     -0.0269       177563         -0.0194      170630                       0.0075                        NaN
+    top_half       avg_past_pct                     -0.5086       177563         -0.5147      170627                      -0.0062                        NaN
+prior_ultras n_finishers_stated                     -0.0679       190858         -0.0627      183544                       0.0053                        NaN
+finish_hours         prior_100s                     -0.0389       190858         -0.0440      183540                      -0.0051                        NaN
+         age               year                      0.0492       188013          0.0441      180967                      -0.0050                        NaN
+finish_hours       avg_past_pct                      0.3182       177563          0.3132      170627                      -0.0050                        NaN
+finish_hours                age                      0.0945       188013          0.0991      180963                       0.0046                        NaN
+    race_pct               year                     -0.0065       190858         -0.0021      183540                       0.0044                        NaN
+         age         prior_100s                      0.2864       188013          0.2904      180967                       0.0040                        NaN
+         age n_finishers_stated                     -0.0084       188013         -0.0048      180967                       0.0036                        NaN
+prior_ultras               year                      0.0767       190858          0.0803      183544                       0.0036                        NaN
+  prior_100s n_finishers_stated                     -0.0799       190858         -0.0831      183544                      -0.0032                        NaN
+  prior_100s               year                      0.0107       190858          0.0076      183544                      -0.0031                        NaN
+         age       avg_past_pct                      0.2055       176012          0.2083      169265                       0.0028                        NaN
+      female               year                      0.0698       190858          0.0671      183544                      -0.0028                        NaN
+prior_ultras       avg_past_pct                     -0.0126       177563         -0.0099      170630                       0.0027                        NaN
+      female       prior_ultras                     -0.0001       190858         -0.0026      183544                      -0.0025                        NaN
+    race_pct                age                      0.2014       188013          0.2034      180963                       0.0020                        NaN
+    race_pct n_finishers_stated                     -0.0190       190858         -0.0171      183540                       0.0019                        NaN
+    top_half       prior_ultras                     -0.0000       190858         -0.0019      183540                      -0.0019                        NaN
+    race_pct         prior_100s                      0.0018       190858          0.0035      183540                       0.0018                        NaN
+    top_half                age                     -0.1687       188013         -0.1704      180963                      -0.0017                        NaN
+    top_half               year                      0.0024       190858          0.0009      183540                      -0.0015                        NaN
+avg_past_pct n_finishers_stated                     -0.0241       177563         -0.0254      170630                      -0.0013                        NaN
+finish_hours             female                      0.0134       190858          0.0147      183540                       0.0013                        NaN
+finish_hours n_finishers_stated                      0.4511       190858          0.4523      183540                       0.0012                        NaN
+    top_half         prior_100s                     -0.0006       190858         -0.0018      183540                      -0.0012                        NaN
+         age             female                     -0.0447       188013         -0.0459      180967                      -0.0012                        NaN
+    race_pct       prior_ultras                     -0.0011       190858         -0.0001      183540                       0.0010                        NaN
+      female       avg_past_pct                      0.1976       177563          0.1968      170630                      -0.0008                        NaN
+    race_pct             female                      0.1248       190858          0.1255      183540                       0.0007                        NaN
+    top_half             female                     -0.1054       190858         -0.1062      183540                      -0.0007                        NaN
+    top_half n_finishers_stated                      0.0060       190858          0.0053      183540                      -0.0007                        NaN
+      female         prior_100s                     -0.0137       190858         -0.0135      183544                       0.0002                        NaN
+    top_half           race_pct                     -0.8655       190858         -0.8656      183540                      -0.0001                        NaN
+  prior_100s       avg_past_pct                      0.0062       177563          0.0061      170630                      -0.0001                        NaN
+      female n_finishers_stated                     -0.0396       190858         -0.0395      183544                       0.0001                        NaN
+
+
+=== scenario_predictions  (output/tables/scenario_predictions.csv)
+                       Case  avg_past_pct  age  prior_ultras  female  Model 1: predicted finish time (hours)  Model 2: predicted probability of the top half Beyond the data?
+     1: a newer ultrarunner        0.1506   28             1       0                                 25.3177                                          0.9082               no
+   2: an experienced runner        0.3000   40            15       1                                 26.4385                                          0.6642               no
+               3: a veteran        0.4500   55            60       0                                 28.7344                                          0.4501               no
+4: a repeat 100-mile winner        0.2342   44             7       1                                 26.1052                                          0.7174               no
