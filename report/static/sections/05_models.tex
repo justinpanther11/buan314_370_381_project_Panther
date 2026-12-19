@@ -12,8 +12,7 @@ Prediction is made: when the runner signs up for the race, before it starts.
 \end{itemize}
 \item Age (years, in the race year)
 \begin{itemize}
-% JUSTIN: unclear to me: "the median age for top half was 3 years was 41".
-\item Why I believe this predictor will matter is because as we have seen the median age for top half was 3 years was 41 this will provide significant information
+\item Why I believe this predictor will matter: as we have seen, the median age of top-half finishers was 41, 3 years younger than the rest (44), so age should provide significant information.
 \item Direction (older → finish time goes up / down): older you get i believe finish time went up
 \end{itemize}
 \item Prior ultras (count from earlier calendar years)
@@ -76,8 +75,7 @@ Prediction is made: when the runner signs up for the race, before it starts.
 \item Gender (categorical: women compared with men)
 \begin{itemize}
 \item Why I believe this predictor will matter is because men held 148,770 racers and females held 34,770 racers for 100 milers. With the smaller sample size, r shrinks even though men's top-half was 52.03\% , females top-half was 38.49\%, a −13.55 point difference. Its important because gender moves with avg past placement r = 0.20, n = 170,630.
-% JUSTIN: unclear to me: "It's only negative for females and positive for males because ...".
-\item Direction (women compared with men → chance of top half goes up / down): Coded 1 = female, 0 = male. with finish time: r = 0.015 (n = 183,540), with top half: r = −0.11 (n = 183,540) It's only negative for females and positive for males because males and negative for top half females because females and non-top-half was coded 1.
+\item Direction (women compared with men → chance of top half goes up / down): Coded 1 = female, 0 = male. with finish time: r = 0.015 (n = 183,540), with top half: r = −0.11 (n = 183,540) The correlation with top half is negative because female is coded 1: women finished in the top half less often than men.
 \end{itemize}
 \end{enumerate}
 \begin{enumerate}

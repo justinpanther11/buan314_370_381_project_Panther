@@ -214,8 +214,61 @@ page["model2_predicted_probability"] = {
             "Share correct at 0.5 (%)": r4(100 * (actual2 == (p2 >= 0.5)).mean()),
             "Below 0": int((p2 < 0).sum()), "Above 1": int((p2 > 1).sum())}}
 
+# ================================================================ Tables 1-6 of the static report (Prompt 11.2)
+# Same contents as report/static/tables (scripts/27_report_tables.py), worked out here from the processed data.
+KEY = ["finish_hours", "top_half", "female", "age", "prior_ultras", "avg_past_pct"]
+key_rows = []
+for c in KEY:
+    s = df[c].dropna()
+    if c in ("top_half", "female"):
+        seen = "; ".join(f"{int(v)} ({n:,})" for v, n in s.value_counts().sort_index().items())
+    else:
+        seen = f"{s.min():g} to {s.max():g} (median {s.median():g})"
+    miss = int(df[c].isna().sum())
+    key_rows.append([c, LABEL[c], seen, f"{100 * miss / len(df):.2f}% ({miss:,} of {len(df):,})"])
+page["table_key_variables"] = view(["Variable", "Meaning", "Observed", "Missing"], key_rows)
+
+NAMES = {"const": "Intercept", "avg_past_pct": "Average past placement (0 = first, 1 = last)",
+         "age": "Age (years)", "prior_ultras": "Prior ultras (count)", "female": "Female (1 = female, 0 = male)"}
+for key, m in (("table_model1_estimates", m1), ("table_model2_estimates", m2)):
+    page[key] = view(["Predictor", "Estimate", "Standard error", "t", "p-value"],
+                     [[NAMES[v], r4(m.params[v]), r4(m.bse[v]), round(float(m.tvalues[v]), 2), float(m.pvalues[v])]
+                      for v in ["const"] + P],
+                     rows_used=int(m.nobs), rows_left_out=len(df) - int(m.nobs))
+
+called2 = (p2 >= 0.5).astype(int)
+page["table_model_fit"] = view(["Measure", "Model 1: finish time", "Model 2: top half"], [
+    ["R-squared", round(m1.rsquared, 3), round(m2.rsquared, 3)],
+    ["Typical prediction error (RMSE)", f"{fit1['RMSE (hours)']:.2f} hours", None],
+    ["Rows used", int(m1.nobs), int(m2.nobs)],
+    ["Share classified correctly at 0.5", None, f"{100 * (actual2 == called2).mean():.2f}%"],
+    ["Always guessing the more common category", None,
+     f"{100 * max(actual2.mean(), 1 - actual2.mean()):.2f}%"],
+    ["Smallest and largest prediction", None, f"{p2.min():.2f} to {p2.max():.2f}"],
+    ["Predictions below 0", None, f"{int((p2 < 0).sum()):,} ({100 * (p2 < 0).mean():.2f}%)"],
+    ["Predictions above 1", None, f"{int((p2 > 1).sum()):,} ({100 * (p2 > 1).mean():.2f}%)"]])
+
+page["table_model2_classification"] = view(["", "Predicted: not top half", "Predicted: top half"], [
+    ["Actual: not top half", int(((actual2 == 0) & (called2 == 0)).sum()), int(((actual2 == 0) & (called2 == 1)).sum())],
+    ["Actual: top half", int(((actual2 == 1) & (called2 == 0)).sum()), int(((actual2 == 1) & (called2 == 1)).sum())]])
+
+# the four cases chosen by Justin, the same values as in scripts/26_models.py
+CASES = [("1: a newer ultrarunner", 0.150602, 28, 1, 0), ("2: an experienced runner", 0.30, 40, 15, 1),
+         ("3: a veteran", 0.45, 55, 60, 0), ("4: a repeat 100-mile winner", 0.2342, 44, 7, 1)]
+lo_hi = {p: (used1[p].min(), used1[p].max()) for p in P}
+scen = []
+for name, *vals in CASES:
+    x = dict(zip(P, vals))
+    inside = all(lo_hi[p][0] <= x[p] <= lo_hi[p][1] for p in P)
+    pr = lambda m: m.params["const"] + sum(m.params[p] * x[p] for p in P)
+    scen.append([name, round(x["avg_past_pct"], 4), x["age"], x["prior_ultras"], "female" if x["female"] else "male",
+                 round(pr(m1), 2), round(pr(m2), 2), "no" if inside else "yes"])
+page["table_scenarios"] = view(["Case", "Avg past placement", "Age", "Prior ultras", "Gender", "Finish time (h)",
+                                "P(top half)", "Beyond the data?"], scen)
+
 # ================================================================ save
-OUT.write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+JSON_TEXT = json.dumps(page, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+OUT.write_text(JSON_TEXT, encoding="utf-8")
 print(f"Saved {OUT.relative_to(ROOT).as_posix()}: {OUT.stat().st_size:,} bytes ({OUT.stat().st_size / 1024:.1f} KB)")
 print("\nRecords per view")
 for key, v in page.items():
@@ -243,6 +296,12 @@ checks = [
     ("model2", "bin counts added up", sum(sum(p["Finishes per bin"]) for p in panels), t("model2_fit.csv")["Rows used"][0]),
     ("model2", "share correct at 0.5 (%)", page["model2_predicted_probability"]["fit"]["Share correct at 0.5 (%)"],
      round(t("model2_fit.csv")["Share correct at 0.5 (%)"][0], 4)),
+    ("table 2", "Model 1 estimate, average past placement", page["table_model1_estimates"]["rows"][1][1],
+     round(t("model1_finish_time_estimates.csv")["Estimate"][1], 4)),
+    ("table 5", "actual and predicted top half", page["table_model2_classification"]["rows"][1][2],
+     t("model2_confusion_table.csv").iloc[1, 2]),
+    ("table 6", "case 1 finish time (h)", page["table_scenarios"]["rows"][0][5],
+     round(t("scenario_predictions.csv").iloc[0, 5], 2)),
 ]
 print("\nVerify: page data file against output/tables")
 print(f"  {'View':15s} {'Number':42s} {'Page data':>12s} {'output/tables':>14s}  Same?")
@@ -267,8 +326,24 @@ Written by scripts/28_page_data.py (course Prompt 11.1); rerun the script instea
 | Explorer | Rows, median finish hours, rows in the top half and share for every age band × prior-ultras group × tenth, each with an All choice; groups under 30 runners marked small | 2 decimals | {len(ex):,} | {len(out_ex)} |
 | Model 1 figures (2) | Finishes counted in a 60-wide hexagon grid (the same grid as the static figures), hexagon centers kept | 4 decimals | {len(used1):,} | {len(page['model1_predicted_vs_actual']['rows'])} + {len(page['model1_errors_vs_predicted']['rows'])} |
 | Model 2 figure | Finishes counted in 60 bins of predicted probability, one panel per actual outcome | 4 decimals (bin edges) | {len(used2):,} | 120 |
+| Tables 1-6 | Key variables (range, median, counts, missing); both models' estimates; fit; predicted against actual at 0.5; the four cases | 4 decimals for estimates; as printed in the static report for the rest | {len(df):,} / {len(used1):,} | 6 + 5 + 5 + 8 + 2 + 4 |
 """
 text = LOG.read_text(encoding="utf-8")
 text = text.split(MARK)[0].rstrip() + "\n\n" + section
 LOG.write_text(text, encoding="utf-8")
 print("\nUpdated the page-data section of documentation/wrangling_log.md")
+
+# ================================================================ write the same data into the page (Prompt 11.2)
+# docs/index.html holds the data between two marker lines; everything between them is replaced.
+HTML = ROOT / "docs" / "index.html"
+START, END = "<!-- PAGE DATA START", "<!-- PAGE DATA END -->"
+if HTML.exists():
+    html = HTML.read_bytes().decode("utf-8")
+    a = html.index("-->", html.index(START)) + 3       # just after the start marker line
+    b = html.index(END)
+    block = ('\n<script id="page-data" type="application/json">'
+             + JSON_TEXT.replace("</", "<\\/") + "</script>\n")   # "</" escaped so the block cannot end early
+    HTML.write_bytes((html[:a] + block + html[b:]).encode("utf-8"))
+    print(f"Wrote the data into docs/index.html: page now {HTML.stat().st_size:,} bytes")
+else:
+    print("docs/index.html not found; data not written into the page")

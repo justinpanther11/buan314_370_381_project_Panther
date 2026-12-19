@@ -50,3 +50,4 @@ Written by scripts/28_page_data.py (course Prompt 11.1); rerun the script instea
 | Explorer | Rows, median finish hours, rows in the top half and share for every age band × prior-ultras group × tenth, each with an All choice; groups under 30 runners marked small | 2 decimals | 183,540 | 588 |
 | Model 1 figures (2) | Finishes counted in a 60-wide hexagon grid (the same grid as the static figures), hexagon centers kept | 4 decimals | 169,262 | 390 + 1307 |
 | Model 2 figure | Finishes counted in 60 bins of predicted probability, one panel per actual outcome | 4 decimals (bin edges) | 169,262 | 120 |
+| Tables 1-6 | Key variables (range, median, counts, missing); both models' estimates; fit; predicted against actual at 0.5; the four cases | 4 decimals for estimates; as printed in the static report for the rest | 183,544 / 169,262 | 6 + 5 + 5 + 8 + 2 + 4 |

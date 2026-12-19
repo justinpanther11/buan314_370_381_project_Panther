@@ -97,7 +97,7 @@ Sub-question 12. Of the variables that are not built from each other, average pa
    * Direction (higher average past placement → finish time goes up / down): lower avg past placement means lower finish time.
 2. Age (years, in the race year)
 
-   * Why I believe this predictor will matter is because as we have seen the median age for top half was 3 years was 41 this will provide significant information
+   * Why I believe this predictor will matter: as we have seen, the median age of top-half finishers was 41, 3 years younger than the rest (44), so age should provide significant information.
    * Direction (older → finish time goes up / down): older you get i believe finish time went up
 3. Prior ultras (count from earlier calendar years)
 
@@ -133,7 +133,7 @@ Sub-question 12. Of the variables that are not built from each other, average pa
 4. Gender (categorical: women compared with men)
 
    * Why I believe this predictor will matter is because men held 148,770 racers and females held 34,770 racers for 100 milers. With the smaller sample size, r shrinks even though men's top-half was 52.03%	, females top-half was 38.49%, a −13.55 point difference. Its important because gender moves with avg past placement r = 0.20, n = 170,630.
-* Direction (women compared with men → chance of top half goes up / down): Coded 1 = female, 0 = male. with finish time: r = 0.015 (n = 183,540), with top half: r = −0.11 (n = 183,540) It's only negative for females and positive for males because males and negative for top half females because females and non-top-half was coded 1.
+* Direction (women compared with men → chance of top half goes up / down): Coded 1 = female, 0 = male. with finish time: r = 0.015 (n = 183,540), with top half: r = −0.11 (n = 183,540) The correlation with top half is negative because female is coded 1: women finished in the top half less often than men.
 
 
 

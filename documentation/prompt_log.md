@@ -4582,3 +4582,31 @@ What the AI did: wrote scripts/28_page_data.py, which builds from the processed 
 Files changed: scripts/28_page_data.py, output/page_data.json, documentation/wrangling_log.md, run_all.py, README.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 237 - December 19, 2026 - Part 11: Prompt 11.2, the page's text, layout and style
+
+My prompt (word for word):
+Context: My static report text is in report/static. My course requires the interactive report to be one hand-written HTML file with its own CSS and JavaScript:
+- One file. The styling sits in the file, the JavaScript sits in the file, and the data the figures need sit in the file. Nothing else has to travel with it.
+- Self-sufficient. It opens by double-clicking and works with no internet connection: no libraries, fonts or images loaded from the web, and no server behind it.
+- The same visualizations. Every figure in the static report (the correlation matrix, the distribution plots and the rest) appears in the page, rebuilt with the page's own CSS and JavaScript. No image files exported from R or Python.
+- Interactive for a reason. At least three of those figures are interactive, and the page includes the explorer, as you planned in Part 7.
+- Consistent. Same findings, same numbers, same colors as the static report. The figure standards from Part 7 apply.
+- Reproducible. The data inside the page are written there by a script from your processed data, never typed or pasted by hand.
+- Readable. It works on a phone-sized screen, and it shows no analysis code to the reader.
+Suggested sections: the problem and the three statements; the data in brief; findings, one per sub-question, each with its figure and your interpretation; the two models; the explorer; limitations and next steps; the AI-use statement; links to the repository and the PDF report.
+
+Ask: Write docs/index.html by hand. Put in the sections, my wording, a table of contents, and an empty, labeled placeholder where each figure and the explorer will go. Put the styling in the file. Make the script that exports the page data (scripts/28_page_data.py) also write those data into a marked block inside the file, so the page is rebuilt whenever the data change.
+
+Constraints: One file. No page generator, no template, no library, font or image loaded from the web. Use my wording from the static report, shortened only where I mark it: [WHERE, or "nowhere"]. Use the project's colors (output/palette.json). It must read well at phone width.
+
+Verify: Open the file in my browser. List every address the page tries to load from the internet; the list should be empty.
+
+My message (word for word): Done
+
+What the AI did: the shortening blank was left unfilled, so it was treated as nowhere: the text is the static report's, unshortened. Wrote docs/index.html by hand: title block with links to the repository and the PDF, table of contents, every section of the static report plus an Explorer section, references and the AI-use statement; labeled placeholders for Figures 1-9 (numbered as in the PDF) and the explorer; Tables 1-6 and Equations 1-2 drawn by the page's JavaScript from the data block; colors from output/palette.json; no section numbers (the added Explorer section would have shifted them). Extended scripts/28_page_data.py to build Tables 1-6 from the processed data and to write all page data between the PAGE DATA START and END markers in docs/index.html. Justin reran it: page_data.json 77,076 bytes; page 120,562 bytes; all 14 verify numbers match output/tables. Verify: the file has no src, link, import, url(), fetch or embedded-media tag; opened in the browser pane it made no network requests and logged no errors; the 10 web addresses in it are links the reader clicks, not loads (repository x4, Kaggle, DOI, DUV, Wikipedia, Python, Anthropic). At phone width (375 px) the page is 375 px wide, no sideways scrolling.
+
+Files changed: docs/index.html, scripts/28_page_data.py, output/page_data.json, documentation/wrangling_log.md, README.md, documentation/prompt_log.md
+
+Notes:
