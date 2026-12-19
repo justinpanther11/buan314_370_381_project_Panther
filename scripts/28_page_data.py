@@ -216,16 +216,14 @@ page["model2_predicted_probability"] = {
 
 # ================================================================ Tables 1-6 of the static report (Prompt 11.2)
 # Same contents as report/static/tables (scripts/27_report_tables.py), worked out here from the processed data.
+# Table 1 copies the codebook's Label, Observed and Missing cells, as scripts/27_report_tables.py does for
+# the static report, so the two tables match word for word (audit, Prompt 11.5).
 KEY = ["finish_hours", "top_half", "female", "age", "prior_ultras", "avg_past_pct"]
-key_rows = []
-for c in KEY:
-    s = df[c].dropna()
-    if c in ("top_half", "female"):
-        seen = "; ".join(f"{int(v)} ({n:,})" for v, n in s.value_counts().sort_index().items())
-    else:
-        seen = f"{s.min():g} to {s.max():g} (median {s.median():g})"
-    miss = int(df[c].isna().sum())
-    key_rows.append([c, LABEL[c], seen, f"{100 * miss / len(df):.2f}% ({miss:,} of {len(df):,})"])
+cb_lines = [l for l in CODEBOOK.read_text(encoding="utf-8").splitlines() if l.startswith("| ")]
+cb_head = [c.strip() for c in cb_lines[0].strip("|").split("|")]
+cb_rows = [[c.strip() for c in l.strip("|").split("|")] for l in cb_lines[1:] if not set(l) <= set("|- ")]
+pick = [cb_head.index(k) for k in ("Name", "Label", "Observed (from the file)", "Missing")]
+key_rows = [[r[i] for i in pick] for r in cb_rows if r[0] in KEY]
 page["table_key_variables"] = view(["Variable", "Meaning", "Observed", "Missing"], key_rows)
 
 NAMES = {"const": "Intercept", "avg_past_pct": "Average past placement (0 = first, 1 = last)",

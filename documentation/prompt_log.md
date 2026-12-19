@@ -4804,3 +4804,43 @@ What the AI did: read the output of scripts/29_explorer_check.py from the termin
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 250 - December 19, 2026 - Part 11: Prompt 11.5, audit of the interactive report
+
+My prompt (word for word):
+Context: docs/index.html is complete. Every number in it should match the static report and the files in output/tables.
+
+Ask: Check five things and report on each: that every figure in the static report has a counterpart in the page, drawn by the page and not an image file; every number in the page's text against its source; that the page is one file with nothing loaded from elsewhere; that it still works when copied alone to an empty folder; and that every figure and control works at phone width.
+
+Constraints: Report only; fix nothing until I have seen the list.
+
+Verify: Give me the file size, the list of mismatched numbers, and the list of anything the page loads from outside itself. Both lists should be empty.
+
+What the AI did: audited docs/index.html without changing it. Figures: the 9 figures in the static report each have a numbered counterpart drawn as SVG by the page; the page has no image tags. Numbers: a read-only script (in the AI's scratch folder, not the project) matched each written paragraph of the page to its report paragraph and compared the numbers; the rendered Tables 1 to 6 and Equations 1 and 2 were compared with report/static/tables. No mismatched numbers. Differences that are not wrong numbers: the Table 5 caption on the page leaves out "(169,262 rows)" that the report caption has; Table 1 shows top_half values as 0 and 1 where the report shows 0.0 and 1.0, and its finish_hours meaning leaves out "(numeric target)". Outside loads: none; the 4 url() uses point inside the page, the 11 web addresses are links, and the browser recorded no network requests. Lone copy: copied to scratch/audit_alone (not on GitHub), where all 10 charts, 6 tables and 2 equations drew with no console errors. Phone width (375 px): no clipped text, no sideways page scrolling, hover and tap work on Figures 1 to 4 and the explorer, Figure 4's legend buttons and the explorer's menus work; six tables scroll sideways inside their own box, and Figure 4's buttons are 32 px tall. File size: 202,993 bytes.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 251 - December 19, 2026 - Part 11: audit fixes
+
+My messages (word for word): fix all 3 / Done
+
+What the AI did: fixed the three differences the audit listed. 1) Table 5's caption on the page now ends "(169,262 rows)", as in the report. 2) scripts/28_page_data.py now copies Table 1's Meaning, Observed and Missing cells from documentation/codebook.md, as scripts/27_report_tables.py does for the report, so the page shows "Finish time in hours (numeric target)" and "0.0 (92,749); 1.0 (90,791)" as the report does; Justin reran the script (all 14 checks passed; page now 203,072 bytes). 3) Figure 4's legend buttons are now 44 px tall instead of 32 px. Checked in the browser pane: Table 1 matches report/static/tables/key_variables.tex, all charts draw, no console errors.
+
+Files changed: docs/index.html, scripts/28_page_data.py, documentation/wrangling_log.md (page-data section rewritten by the script), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 252 - December 19, 2026 - Part 11: audit committed
+
+My message (word for word): Commit
+
+What the AI did: committed and pushed the audit fixes and the prompt log.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
