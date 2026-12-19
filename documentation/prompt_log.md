@@ -4844,3 +4844,21 @@ What the AI did: committed and pushed the audit fixes and the prompt log.
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 253 - December 19, 2026 - Part 11: published page checked
+
+My prompt (word for word):
+Context: My interactive report is published at [[ADDRESS](https://justinpanther11.github.io/buan314_370_381_project_Panther/)].
+
+Ask: Fetch the published page and check that it is the same version as docs/index.html in my project, and that every link on it works.
+
+Constraints: Report only.
+
+Verify: List each link with working or broken beside it.
+
+What the AI did: fetched the published page in the browser pane and compared it with docs/index.html: same size (203,072 bytes) and the same SHA-256 fingerprint, which also matches the file in commit 0fc636c. Checked all 34 links: the 23 links inside the page each have their target, and the 11 links to other sites (5 distinct GitHub addresses, Kaggle, the DOI, DUV, Wikipedia, Python, Anthropic) all answered 200; the DOI goes on to the Frontiers article and the Anthropic address goes on to claude.com. No broken links. Nothing changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
