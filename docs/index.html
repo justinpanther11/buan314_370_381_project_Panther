@@ -214,8 +214,14 @@
 <p><span class="lead-in">Sub-question 5.</span> Runners with a lower (better) average past placement finished faster (<a href="#fig-1">Figure 1</a>): r = 0.31 (n = 170,627), and the median finish time rises from 22.16 hours in the best tenth (n = 8,858) to 29.60 hours in the worst (n = 2,620). Since avg past pct doesn't know how many prior ultras someone has done, just to record the average, depending on the amount of prior ultras that this statistic is based off of will determine how solid or shaky this can be. With r=0.31 this is a moderately strong association with finish time.</p>
 
 <figure id="fig-1" data-view="fig05">
-  <div class="placeholder"><strong>Figure 1 goes here</strong>Median finish time by tenth of average past placement (bars). Interactive: hover or tap a bar.</div>
-  <figcaption>Figure 1: Median finish time by tenth of average past placement.</figcaption>
+  <p class="chart-title">Median finish time rose from 22.16 h for the best tenth of past placement (n = 8,858) to 29.60 h for the worst (n = 2,620). It climbed steeply up to the 0.4–0.5 tenth (28.14 h) and then flattened.</p>
+  <ul class="chart-legend">
+    <li><span class="swatch" style="background:#257de0"></span>Blue: better than the middle of the field in earlier races (0.0–0.5)</li>
+    <li><span class="swatch" style="background:#d74040"></span>Red: worse (0.5–1.0)</li>
+  </ul>
+  <p class="chart-hint">Hover over, tap or tab to a bar to see its numbers.</p>
+  <div class="chart" id="fig-1-chart"></div>
+  <figcaption>Figure 1: Median finish time by tenth of average past placement. Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on <span data-fig1="rows"></span> race finishes with an average past placement</figcaption>
 </figure>
 
 <p><span class="lead-in">Sub-question 6.</span> Finish time barely moves with the number of prior ultras overall: r = −0.05 (n = 183,540). My interpretation is that this is due to prior ultras not being associated with how you place; you can be a “back of the pack” runner that has completed 10-24 ultras. 10-24 prior ultras has more association with finishing in the top-half than it does your finish time.</p>
@@ -646,6 +652,118 @@
         var left = Math.min(Math.max(bx - tip.offsetWidth / 2, 0), box.clientWidth - tip.offsetWidth);
         tip.style.left = left + "px";
         tip.style.top = Math.max(by - tip.offsetHeight - 26, 0) + "px";
+      }
+      g.addEventListener("mouseenter", show);
+      g.addEventListener("focus", show);
+      g.addEventListener("click", show);
+      g.addEventListener("mouseleave", function () { tip.hidden = true; });
+      g.addEventListener("blur", function () { tip.hidden = true; });
+      g.addEventListener("keydown", function (e) { if (e.key === "Escape") tip.hidden = true; });
+    });
+  }
+
+  draw();
+  var timer;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
+})();
+</script>
+
+<script>
+/* Figure 1 (prototype: output/figures/fig05_finish_by_avg_past_placement): median finish time by tenth of
+   average past placement. Same form and colors as the prototype; hover, tap or keyboard focus shows a bar's numbers. */
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("page-data").textContent || "{}");
+  var v = DATA.fig05, box = document.getElementById("fig-1-chart");
+  if (!v || !box) return;
+  var LAB = DATA.about.labels;
+  var TENTH = { "0.0-0.1": "#0f4a96", "0.1-0.2": "#1b64be", "0.2-0.3": "#257de0", "0.3-0.4": "#519ced", "0.4-0.5": "#84b9f3",
+                "0.5-0.6": "#f39891", "0.6-0.7": "#e96c66", "0.7-0.8": "#d74040", "0.8-0.9": "#b52c2e", "0.9-1.0": "#8d181d" };
+  var C = { ink: "#191919", soft: "#666666", grid: "#e7e7e7" };
+  var bars = v.rows.map(function (r) { return { tenth: r[0], n: r[1], med: r[2] }; });
+  var num = function (x) { return x.toLocaleString("en-US"); };
+  var r2 = function (x) { return Math.round(x * 100) / 100; };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  document.querySelector('[data-fig1="rows"]').textContent = num(bars.reduce(function (a, b) { return a + b.n; }, 0));
+
+  var tip = document.createElement("div");
+  tip.className = "tooltip";
+  tip.hidden = true;
+  tip.setAttribute("role", "status");
+  box.appendChild(tip);
+
+  function draw() {
+    var W = Math.max(300, box.clientWidth), small = W < 480;
+    var H = small ? 400 : 440;
+    var m = { l: small ? 44 : 56, r: small ? 10 : 8, t: 10, b: small ? 92 : 80 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var top = Math.max.apply(null, bars.map(function (b) { return b.med; }));
+    var ymax = top * 1.25;                                    /* as in the prototype */
+    var y = function (val) { return m.t + ph - (val / ymax) * ph; };
+    var band = pw / bars.length, bw = band * 0.8;
+    var cx = function (i) { return m.l + band * (i + 0.5); };
+    var fs = small ? 10 : 12;
+    var s = [];
+    s.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Bar chart: median finish time by tenth of average past placement. ' +
+           bars.map(function (b) { return b.tenth.replace("-", " to ") + ": " + b.med.toFixed(2) + " h (n = " + num(b.n) + ")"; }).join("; ") +
+           '." font-family="DejaVu Sans, Verdana, sans-serif">');
+    for (var t = 0; t <= ymax; t += 5) {
+      s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + C.grid + '"/>');
+      s.push('<text x="' + (m.l - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="' + fs + '" fill="' + C.soft + '">' + t + "</text>");
+    }
+    bars.forEach(function (b, i) {
+      s.push('<g class="hit" tabindex="0" data-i="' + i + '" aria-label="Average past placement ' + b.tenth.replace("-", " to ") + ": median " + b.med.toFixed(2) + " hours, " + num(b.n) + ' finishers">');
+      s.push('<rect x="' + (cx(i) - band / 2) + '" y="' + m.t + '" width="' + band + '" height="' + ph + '" fill="transparent"/>');
+      s.push('<rect class="bar" x="' + (cx(i) - bw / 2) + '" y="' + y(b.med) + '" width="' + bw + '" height="' + (y(0) - y(b.med)) + '" fill="' + TENTH[b.tenth] + '"/>');
+      s.push("</g>");
+    });
+    /* two brackets: the climb up to the 0.4-0.5 tenth and the rise after it (differences of the rounded medians) */
+    var bend = 4, last = bars.length - 1, yb = y(top * 1.13), d = y(0) - y(0.5);
+    [[0, bend], [bend, last]].forEach(function (p) {
+      s.push('<path d="M' + cx(p[0]) + " " + (yb + d) + "V" + yb + "H" + cx(p[1]) + "V" + (yb + d) + '" fill="none" stroke="' + C.soft + '" stroke-width="1.4"/>');
+      s.push('<text x="' + (cx(p[0]) + cx(p[1])) / 2 + '" y="' + (yb - 6) + '" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + C.ink + '">+' +
+             (r2(bars[p[1]].med) - r2(bars[p[0]].med)).toFixed(2) + " h</text>");
+    });
+    /* the first and last bars are labeled, each with a thin line to its own bar */
+    var firstMax = Math.max.apply(null, bars.slice(0, 4).map(function (b) { return b.med; }));
+    var lx0 = cx(0) - band * 0.4, ly0 = y(firstMax + 0.7);
+    s.push('<line x1="' + (cx(0) + band * 1.0) + '" y1="' + (ly0 + 4) + '" x2="' + (cx(0) + 2) + '" y2="' + (y(bars[0].med) - 2) + '" stroke="' + C.soft + '"/>');
+    s.push('<text x="' + lx0 + '" y="' + ly0 + '" font-size="' + (fs + 1) + '" font-weight="bold" fill="' + C.ink + '" stroke="#fff" stroke-width="4" paint-order="stroke">' +
+           bars[0].med.toFixed(2) + " h, n = " + num(bars[0].n) + "</text>");
+    var lx1 = cx(last) + band * 0.4, ly1 = y(top + 1.2);
+    s.push('<line x1="' + (cx(last) - band * 0.6) + '" y1="' + (ly1 + 4) + '" x2="' + (cx(last) - 1) + '" y2="' + (y(bars[last].med) - 2) + '" stroke="' + C.soft + '"/>');
+    s.push('<text x="' + lx1 + '" y="' + ly1 + '" text-anchor="end" font-size="' + (fs + 1) + '" font-weight="bold" fill="' + C.ink + '" stroke="#fff" stroke-width="4" paint-order="stroke">' +
+           bars[last].med.toFixed(2) + " h, n = " + num(bars[last].n) + "</text>");
+    /* axes */
+    s.push('<line x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + y(0) + '" stroke="' + C.soft + '"/>');
+    s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="' + C.soft + '"/>');
+    bars.forEach(function (b, i) {
+      var parts = b.tenth.split("-");
+      s.push('<text x="' + cx(i) + '" y="' + (y(0) + fs + 6) + '" text-anchor="middle" font-size="' + (fs - 1) + '" fill="' + C.soft + '">' + parts[0] + (small ? "–" : " to") + "</text>");
+      s.push('<text x="' + cx(i) + '" y="' + (y(0) + 2 * fs + 7) + '" text-anchor="middle" font-size="' + (fs - 1) + '" fill="' + C.soft + '">' + parts[1] + "</text>");
+    });
+    var xl = small ? ["Average place in earlier races, as a share", "of finishers (near 0 = first, 1 = last), in tenths"]
+                   : ["Average place in earlier races, as a share of finishers", "(near 0 = first, 1 = last), in tenths"];
+    xl.forEach(function (line, j) {
+      s.push('<text x="' + (m.l + pw / 2) + '" y="' + (H - (xl.length - j) * (fs + 5) + 4) + '" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + C.ink + '">' + line + "</text>");
+    });
+    s.push('<text transform="translate(' + (small ? 12 : 16) + "," + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + C.ink + '">Median finish time (' + esc(LAB.finish_hours.unit) + ")</text>");
+    s.push("</svg>");
+
+    Array.prototype.slice.call(box.querySelectorAll("svg")).forEach(function (n) { n.remove(); });
+    box.insertAdjacentHTML("afterbegin", s.join(""));
+    tip.hidden = true;
+
+    Array.prototype.slice.call(box.querySelectorAll(".hit")).forEach(function (g) {
+      var i = +g.getAttribute("data-i"), b = bars[i];
+      function show() {
+        tip.innerHTML = '<div class="tip-head">Average past placement (0 = first, 1 = last): ' + b.tenth.replace("-", " to ") + "</div>" +
+          "Median finish time: " + b.med.toFixed(2) + " " + esc(LAB.finish_hours.unit) + "<br>" +
+          "Finishers: " + num(b.n);
+        tip.hidden = false;
+        var bx = cx(i) / W * box.clientWidth, by = y(b.med) / H * box.clientHeight;
+        tip.style.left = Math.min(Math.max(bx - tip.offsetWidth / 2, 0), box.clientWidth - tip.offsetWidth) + "px";
+        tip.style.top = Math.max(by - tip.offsetHeight - 10, 0) + "px";
       }
       g.addEventListener("mouseenter", show);
       g.addEventListener("focus", show);

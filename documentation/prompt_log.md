@@ -4640,3 +4640,29 @@ What the AI did: committed and pushed the Figure 3 rebuild and this log.
 Files changed: docs/index.html, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 240 - December 19, 2026 - Part 11: Prompt 11.3, Figure 1 rebuilt in the page
+
+My prompt (word for word):
+Context: Figure [1] of my report shows [median finish time by tenth of average past placement]; the prototype is in output/figures. In the page it will be [INTERACTIVE: the reader can hover over or tap each bar to see the tenth of average past placement, its median finish time in hours and the number of finishers]. Its data are already in the page's data block.
+
+Ask: Rebuild this figure in its placeholder using the page's own CSS and JavaScript, so that it shows the same data in the same form as the prototype, and add the interaction if one is planned. Give it a title that states my finding: [Median finish time rose from 22.16 h for the best tenth of past placement (n = 8,858) to 29.60 h for the worst (n = 2,620). It climbed steeply up to the 0.4–0.5 tenth (28.14 h) and then flattened.], with labeled axes, units, a legend and a caption with the source and the number of rows.
+Caption: Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on 170,627 race finishes with an average past placement
+
+What the AI did: the Constraints and Verify lines were not in the paste, so the ones from the Figure 3 prompt were applied. Replaced the Figure 1 placeholder in docs/index.html with a bar chart drawn as SVG by the page's own JavaScript from the data block (fig05): same form and colors as the prototype (ten bars in the blue-to-red tenth colors, bars from 0, the +5.98 h and +1.46 h brackets, the first and last bars labeled with a line to the bar, y axis to 1.25 times the tallest bar). Added Justin's title, the axis titles, a legend (blue better than the middle of the field, red worse) and the caption, with the rows filled from the data block. Hover, tap or keyboard focus on a bar shows the tenth, its median finish time in hours to 2 decimals and the finishers. At phone width the tick labels shorten to 0.0- over 0.1. Checked in the browser pane: bar colors equal the palette, no console errors, no sideways scrolling at 375 px. Side-by-side image: scratch/fig1_side_by_side.png (not on GitHub). Gave three values to check from output/tables/fig05_summary.csv.
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 241 - December 19, 2026 - Part 11: Figure 1 checked
+
+My message (word for word): They match, commit
+
+What the AI did: committed and pushed the Figure 1 rebuild and this log.
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:
