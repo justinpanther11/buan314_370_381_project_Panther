@@ -1,6 +1,6 @@
 """Master script (course Prompt 9.1): rebuild the whole project from the raw data in one step.
 
-Runs every numbered script in scripts/ in order (01 to 26), each in a fresh Python session,
+Runs every numbered script in scripts/ in order (01 to 28), each in a fresh Python session,
 plus the two helpers that write files used later: project_style.py (the color file for the
 HTML report and the style sample) just before the figures, and view_tables.py at the end.
 After each step it reports how long it took and every file it wrote or changed in data/,

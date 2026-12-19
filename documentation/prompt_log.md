@@ -4562,3 +4562,23 @@ What the AI did: ran the end-of-session checklist. Nothing was uncommitted. No s
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 236 - December 19, 2026 - Part 11: Prompt 11.1, data for the interactive report
+
+My prompt (word for word):
+Context: documentation/interactive_plan.md lists every figure and view the page will show and the data each one needs. The processed data and the summary tables are in this project.
+
+Ask: Write a numbered script in [R | PYTHON] that builds, from the processed data, exactly the data each view needs and saves them as one data file for the page. Add it to the master script. Run it and report the size of the file and the number of records for each view.
+
+Constraints: Only what the views need. Use the codebook labels. No identifiers of people. Where you summarize, sample or round, record how in the wrangling log.
+
+Verify: For each view, show one total or average from the data file next to the same number in output/tables.
+
+My message (word for word): Done
+
+What the AI did: wrote scripts/28_page_data.py, which builds from the processed data the summary behind figures 5, 7, 8, 9, 11 and 12, the explorer, and the three model figures (not in interactive_plan.md, but in the static report) and saves them in output/page_data.json; it adds a page-data section to the wrangling log. The master script runs it automatically (description updated to 01 to 28); README script table row added. Justin ran it: 74,328 bytes (72.6 KB); records per view: fig05 10, fig07 6, fig08 6, fig09 30, fig11 4, fig12 10, explorer 588, model 1 predicted vs actual 390 hexagons, model 1 errors vs predicted 1,307 hexagons, model 2 120 bins. All 11 verify numbers match output/tables. No sampling; no identifiers.
+
+Files changed: scripts/28_page_data.py, output/page_data.json, documentation/wrangling_log.md, run_all.py, README.md, documentation/prompt_log.md
+
+Notes:

@@ -33,3 +33,20 @@ Written by scripts/13_clean.py (course Prompt 5.3); rerun the script instead of 
 | 25 | Created top_half = 1 if race_pct <= 0.5, else 0 | Yes/no target | 7,270,818 | 7,270,818 | scripts/13_clean.py |
 | 26 | Created female = 1 for F, 0 for M, missing otherwise | Gender as a number for the regressions | 7,270,818 | 7,270,818 | scripts/13_clean.py |
 | 27 | Kept the 100-mile rows (183,641) minus the 97 shared-ID rows | The analysis rows; drivers were built from all rows first | 7,270,818 | 183,544 | scripts/13_clean.py |
+
+<!-- page data (scripts/28_page_data.py) -->
+## Page data for the interactive report
+
+Written by scripts/28_page_data.py (course Prompt 11.1); rerun the script instead of editing. Nothing is removed from or changed in the processed file; these are summaries saved in output/page_data.json for the HTML report. No sampling. No identifiers of people or races.
+
+| View | How the data were summarized | Rounding | Rows used | Records in the file |
+|---|---|---|---|---|
+| Figure 5 | Rows and median finish hours per tenth of average past placement | 4 decimals | 170,627 | 10 |
+| Figure 7 | Rows, mean, quartiles, median and whisker ends (1.5 × IQR) of age, by group and top half | 4 decimals | 180,963 | 6 |
+| Figure 8 | Rows, rows in the top half and share, per prior-ultras group | 4 decimals | 183,540 | 6 |
+| Figure 9 | Rows and median finish hours per age group × prior-ultras group | 4 decimals | 180,963 | 30 |
+| Figure 11 | Rows, median finish time and top-half share, missing vs not missing | 4 decimals | 183,540 | 4 |
+| Figure 12 | Correlation and rows for each of 10 pairs (each pair uses rows where both values are known) | 4 decimals | up to 183,544 | 10 |
+| Explorer | Rows, median finish hours, rows in the top half and share for every age band × prior-ultras group × tenth, each with an All choice; groups under 30 runners marked small | 2 decimals | 183,540 | 588 |
+| Model 1 figures (2) | Finishes counted in a 60-wide hexagon grid (the same grid as the static figures), hexagon centers kept | 4 decimals | 169,262 | 390 + 1307 |
+| Model 2 figure | Finishes counted in 60 bins of predicted probability, one panel per actual outcome | 4 decimals (bin edges) | 169,262 | 120 |

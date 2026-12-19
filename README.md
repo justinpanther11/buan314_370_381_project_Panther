@@ -103,7 +103,8 @@ Run order is the step number; the master script runs them in this order. "Raw" i
 | 26 | 25_predictor_candidates.py | Evidence for candidate predictors (fits nothing). | Processed | output/tables/p8_1a, p8_1b | pandas |
 | 27 | 26_models.py | Model 1 (finish time) and Model 2 (top half, linear probability model), ordinary linear regression on all usable rows; scenario predictions. | Processed, codebook | output/tables/model1_*, model2_*, scenario_predictions.csv; output/figures/model1_*, model2_* (PNG, PDF) | pandas, numpy, matplotlib, statsmodels |
 | 28 | 27_report_tables.py | Tables, model equations and figure copies for the LaTeX report, read from the saved files. | output/tables, output/figures, codebook, wrangling log | report/static/tables, report/static/figures | pandas |
-| 29 | view_tables.py (helper) | Writes every table into one text file for reading. | Processed, output/tables | output/all_tables.txt | pandas |
+| 29 | 28_page_data.py | Data for the interactive HTML report: the summary behind every figure and the explorer, from the processed data, in one file; adds its section to the wrangling log. | Processed, codebook, output/tables (check only) | output/page_data.json; documentation/wrangling_log.md (page-data section) | pandas, numpy, matplotlib, statsmodels |
+| 30 | view_tables.py (helper) | Writes every table into one text file for reading. | Processed, output/tables | output/all_tables.txt | pandas |
 
 ## AI-use statement
 
