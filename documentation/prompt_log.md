@@ -4775,3 +4775,32 @@ What the AI did: committed and pushed the Figures 5 to 9 rebuild and this log.
 Files changed: docs/index.html, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 248 - December 19, 2026 - Part 11: Prompt 11.4, the explorer
+
+My prompt (word for word):
+Context: My decision-maker is [ultramarathon runner that signed up for a 100-miler]. With the explorer they should be able to answer [how does median finish time and top half finishers differ based on age and prior ultras] by choosing [CONTROL 1: age group] and [CONTROL 2: # of prior ultras].
+
+Ask: Build the explorer in its placeholder: those two controls, one chart that responds to them, and [A SMALL TABLE displaying median finish time, top half finishers, and number of race finishes] that updates with it. Add a one-sentence instruction above it.
+
+Constraints: The page's own JavaScript only. Sensible starting values for every control. If a selection leaves no rows, show a message, not an error or an empty chart. The controls must work by touch and by keyboard.
+
+Verify: Give me three combinations of settings and the summary I should see for each, computed by a script from the processed data and not by the page.
+
+What the AI did: built the explorer in docs/index.html as set out in documentation/interactive_plan.md (Prompt 7.5), from the page's "explorer" data view. Two menus (age group: All ages, under 30 to 60+, Age missing; prior ultras finished: All, 0 to 50+) start at All ages and All. The bar chart shows median finish time by tenth of average past placement plus a Missing bar for the chosen runners, in Figure 1's colors, with the finishes under each bar, groups under 30 finishes as outlines, a dashed line at the chosen runners' median, one vertical scale for every choice, and hover, tap or keyboard focus on a bar. The table shows median finish time, finishers in the top half and race finishes for the chosen runners and for all finishers. A message replaces the chart and table if a choice has no finishes; a note explains why 0 prior ultras shows only the Missing bar. Checked in the browser pane: the starting view matches Figure 1, both menus work from the keyboard, the no-rows message appears when forced with a test choice, no console errors, and at 375 px nothing is clipped, the menus are 44 px tall and the table fits. Wrote scripts/29_explorer_check.py, which recomputes three choices from the processed data without reading the page; added it to README.md and run_all.py.
+
+Files changed: docs/index.html, scripts/29_explorer_check.py, README.md, run_all.py, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 249 - December 19, 2026 - Part 11: explorer checked
+
+My messages (word for word): done / Commit
+
+What the AI did: read the output of scripts/29_explorer_check.py from the terminal; the table and bar values for all three choices (40-49 with 10-24, under 30 with 25-49, 60+ with 0) match what the explorer shows. Committed and pushed the explorer, the check script and this log.
+
+Files changed: documentation/prompt_log.md
+
+Notes:

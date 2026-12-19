@@ -131,6 +131,15 @@
   .chart-toggles button[aria-pressed="false"] .swatch { opacity: 0.25; }
   .chart-toggles .show-all { border-style: dashed; }
   .tooltip .tip-head { font-weight: bold; margin-bottom: 2px; }
+  /* explorer controls: large enough to tap, and native menus so the keyboard works */
+  .explorer-intro { margin: 0 0 10px; }
+  .explorer-controls { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0 0 12px; }
+  .explorer-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: bold; }
+  .explorer-controls select { font: inherit; font-weight: normal; font-size: 1rem; min-height: 44px; min-width: 180px; padding: 6px 8px;
+    color: var(--ink); background: var(--surface); border: 1px solid var(--ink-soft); border-radius: 6px; }
+  .explorer-controls select:focus-visible { outline: 3px solid var(--share-dark); outline-offset: 2px; }
+  .explorer-message { padding: 16px; background: var(--panel); border: 2px dashed var(--missing); }
+  @media (max-width: 520px) { #ex-table th.num, #ex-table td.num { white-space: normal; } #ex-table th, #ex-table td { padding: 6px 4px; } }
   @media (max-width: 520px) {
     body { font-size: 15px; }
     h1 { font-size: 1.8rem; }
@@ -433,7 +442,23 @@
 <section id="explorer">
 <h2>Explorer</h2>
 <figure id="explorer-view" data-view="explorer">
-  <div class="placeholder"><strong>The explorer goes here</strong>Choose an age band and a prior-ultras group; the chart of median finish time by tenth of average past placement and the summary line update.</div>
+  <p class="explorer-intro">Choose an age group and a number of prior ultras: the chart shows those runners' median finish time by their average past placement, and the table compares them with all finishers.</p>
+  <div class="explorer-controls">
+    <label>Age group (years)<select id="ex-age"></select></label>
+    <label>Prior ultras finished (races)<select id="ex-prior"></select></label>
+  </div>
+  <p class="chart-title" id="ex-title"></p>
+  <ul class="chart-legend">
+    <li><span class="swatch" style="width:48px;background:linear-gradient(90deg,#0f4a96,#1b64be,#257de0,#519ced,#84b9f3,#f39891,#e96c66,#d74040,#b52c2e,#8d181d)"></span><span>Average past placement: blue = near the front, red = near the back</span></li>
+    <li><span class="swatch" style="background:repeating-linear-gradient(-45deg,#a3a3a3 0 3px,#fff 3px 4.5px)"></span>Placement missing</li>
+    <li><span class="swatch" style="background:#fff;border:1.5px solid #666"></span>Fewer than <span data-ex="small"></span> finishes (outline only)</li>
+    <li><span class="swatch-line"></span><span>Median for the chosen runners, all placements: <span data-ex="median"></span> h</span></li>
+  </ul>
+  <p class="chart-hint">Hover over, tap or tab to a bar to see its numbers.</p>
+  <div class="chart" id="ex-chart"></div>
+  <p class="note" id="ex-note" hidden></p>
+  <div class="table-wrap" id="ex-table" aria-live="polite"></div>
+  <figcaption>Explorer: median finish time by tenth of average past placement, for the runners chosen above. The vertical axis stays the same for every choice so that charts can be compared. Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on <span data-ex="rows"></span> race finishes with a finish time.</figcaption>
 </figure>
 </section>
 
@@ -1499,6 +1524,166 @@
       return s.join("");
     });
   })();
+})();
+</script>
+
+<script>
+/* Explorer (plan: documentation/interactive_plan.md; data: the "explorer" view, from scripts/24_explorer_table.py).
+   Two menus pick an age group and a prior-ultras group; the bar chart of median finish time by tenth of
+   average past placement (Figure 1 drawn for those runners) and the table below it redraw. */
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("page-data").textContent || "{}");
+  var v = DATA.explorer, box = document.getElementById("ex-chart");
+  var selAge = document.getElementById("ex-age"), selPrior = document.getElementById("ex-prior");
+  if (!v || !box || !selAge || !selPrior) return;
+  var LAB = DATA.about.labels;
+  var C = { ink: "#191919", soft: "#666666", grid: "#e7e7e7", missing: "#a3a3a3" };
+  var PAL = { "0.0-0.1": "#0f4a96", "0.1-0.2": "#1b64be", "0.2-0.3": "#257de0", "0.3-0.4": "#519ced", "0.4-0.5": "#84b9f3",
+              "0.5-0.6": "#f39891", "0.6-0.7": "#e96c66", "0.7-0.8": "#d74040", "0.8-0.9": "#b52c2e", "0.9-1.0": "#8d181d" };
+  var AGES = ["All ages", "under 30", "30-39", "40-49", "50-59", "60+", "Age missing"];
+  var PRIORS = ["All", "0", "1-4", "5-9", "10-24", "25-49", "50+"];
+  var TENTHS = Object.keys(PAL).concat(["Missing"]);
+  var SMALL = v.small_group_below;
+  var num = function (x) { return Math.round(x).toLocaleString("en-US"); };
+  var dash = function (s) { return String(s).replace("-", "–"); };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var T = function (x, y, s, o) {
+    o = o || {};
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.anchor || "middle") + '" font-size="' + o.size + '" fill="' + (o.fill || C.ink) + '"' +
+      (o.bold ? ' font-weight="bold"' : "") + (o.halo ? ' stroke="#fff" stroke-width="4" paint-order="stroke"' : "") +
+      (o.rotate ? ' transform="rotate(-90 ' + x + " " + y + ')"' : "") + ">" + esc(s) + "</text>";
+  };
+
+  var cell = {};
+  v.rows.forEach(function (r) {
+    cell[r[0] + "|" + r[1] + "|" + r[2]] = { n: r[3], med: r[4], nTop: r[5], kTop: r[6], share: r[7], small: r[8] };
+  });
+  var get = function (a, p, t) { return cell[a + "|" + p + "|" + t]; };
+  /* one vertical scale for every choice, so charts can be compared: the largest median in the table, up to the next 5 h */
+  var yMax = Math.ceil(Math.max.apply(null, v.rows.filter(function (r) { return r[3] > 0; }).map(function (r) { return r[4]; })) / 5) * 5;
+
+  var ageText = function (a) { return a === "All ages" ? "all ages" : a === "Age missing" ? "age missing" : a === "under 30" ? "under 30" : "aged " + dash(a); };
+  var priorText = function (p) { return p === "All" ? "any number of prior ultras" : dash(p) + " prior ultras"; };
+  var topText = function (c) { return num(c.kTop) + " of " + num(c.nTop) + " (" + c.share.toFixed(2) + "%)"; };
+
+  AGES.forEach(function (a) { selAge.insertAdjacentHTML("beforeend", '<option value="' + esc(a) + '">' + esc(dash(a)) + "</option>"); });
+  PRIORS.forEach(function (p) { selPrior.insertAdjacentHTML("beforeend", '<option value="' + esc(p) + '">' + esc(dash(p)) + "</option>"); });
+  selAge.value = "All ages";                           /* starting values, as in the plan: everyone */
+  selPrior.value = "All";
+  document.querySelector('[data-ex="small"]').textContent = SMALL;
+  document.querySelector('[data-ex="rows"]').textContent = num(get("All ages", "All", "All").n);
+
+  var tip = document.createElement("div");
+  tip.className = "tooltip";
+  tip.hidden = true;
+  tip.setAttribute("role", "status");
+  box.appendChild(tip);
+  var note = document.getElementById("ex-note"), tableBox = document.getElementById("ex-table");
+  var title = document.getElementById("ex-title"), medianOut = document.querySelector('[data-ex="median"]');
+
+  function table(a, p, total) {
+    var everyone = get("All ages", "All", "All");
+    var rows = [];
+    if (!(a === "All ages" && p === "All")) rows.push(["Chosen runners: " + ageText(a) + ", " + priorText(p), total]);
+    rows.push(["All finishers", everyone]);
+    tableBox.innerHTML = "<table><caption>The chosen runners against all finishers</caption><thead><tr><th>Runners</th>" +
+      '<th class="num">Median finish time (hours)</th><th class="num">Finished in the top half</th><th class="num">Race finishes</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return "<tr><td>" + esc(r[0]) + '</td><td class="num">' + r[1].med.toFixed(2) + '</td><td class="num">' + topText(r[1]) +
+          '</td><td class="num">' + num(r[1].n) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+
+  function draw() {
+    var a = selAge.value, p = selPrior.value, total = get(a, p, "All");
+    tip.hidden = true;
+    Array.prototype.slice.call(box.querySelectorAll("svg, .explorer-message")).forEach(function (n) { n.remove(); });
+    if (!total || !total.n) {                          /* nothing to draw: say so instead of an empty chart */
+      title.textContent = "";
+      medianOut.textContent = "–";
+      box.insertAdjacentHTML("afterbegin", '<div class="explorer-message">No race finishes match this choice (' + esc(ageText(a)) + ", " +
+        esc(priorText(p)) + "). Choose another age group or number of prior ultras.</div>");
+      note.hidden = true;
+      tableBox.innerHTML = "";
+      return;
+    }
+    title.textContent = "Median finish time by average past placement: " + ageText(a) + ", " + priorText(p) + " (" + num(total.n) + " finishes)";
+    medianOut.textContent = total.med.toFixed(2);
+    var bars = TENTHS.map(function (t) { return { tenth: t, c: get(a, p, t) }; });
+    var onlyMissing = bars.every(function (b) { return b.tenth === "Missing" || !b.c.n; });
+    note.hidden = !onlyMissing;
+    note.textContent = onlyMissing ? "Runners with 0 prior ultras have no earlier races, so their average past placement is missing: only the Missing bar has finishes." : "";
+
+    var W = Math.max(300, box.clientWidth), small = W < 480, fs = small ? 9 : 11;
+    var m = { l: small ? 40 : 52, r: 6, t: 18, b: small ? 78 : 66 }, H = small ? 330 : 360;
+    var pw = W - m.l - m.r, ph = H - m.t - m.b, slot = pw / TENTHS.length, bw = slot * 0.74;
+    var y = function (h) { return m.t + ph - h / yMax * ph; };
+    var s = ['<svg viewBox="0 0 ' + W + " " + H + '" role="img" font-family="DejaVu Sans, Verdana, sans-serif" aria-label="' +
+      esc("Bar chart of median finish time by tenth of average past placement for runners " + ageText(a) + ", " + priorText(p) + ". " +
+        bars.filter(function (b) { return b.c.n; }).map(function (b) { return (b.tenth === "Missing" ? "placement missing" : b.tenth.replace("-", " to ")) + ": " + b.c.med.toFixed(2) + " h, n = " + num(b.c.n); }).join("; ") + ".") + '">'];
+    s.push('<defs><pattern id="ex-hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)"><rect width="4" height="4" fill="' +
+           C.missing + '"/><line x1="0" y1="0" x2="0" y2="4" stroke="#fff" stroke-width="1.5"/></pattern></defs>');
+    for (var t = 0; t <= yMax; t += 5) {
+      s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + C.grid + '"/>');
+      s.push(T(m.l - 6, y(t) + 4, t, { anchor: "end", size: fs, fill: C.soft }));
+    }
+    bars.forEach(function (b, i) {
+      var cx = m.l + slot * (i + 0.5), c = b.c, col = PAL[b.tenth] || C.missing;
+      var lines = b.tenth === "Missing" ? (small ? ["Miss-", "ing"] : ["Missing"]) :
+                  small ? [b.tenth.split("-")[0] + "–", b.tenth.split("-")[1]] : [dash(b.tenth)];
+      var nText = small && c.n >= 1000 ? (c.n / 1000).toFixed(1) + "k" : num(c.n);
+      lines.concat([nText]).forEach(function (line, j) {
+        s.push(T(cx, y(0) + (j + 1) * (fs + 3) + 1, line, { size: j === lines.length ? fs - 1 : fs, fill: C.soft }));
+      });
+      s.push('<g class="hit" tabindex="0" data-i="' + i + '" aria-label="' + esc((b.tenth === "Missing" ? "Placement missing" : "Average past placement " + b.tenth.replace("-", " to ")) +
+        (c.n ? ": median " + c.med.toFixed(2) + " hours, " + num(c.n) + " finishes" : ": no finishes")) + '">');
+      s.push('<rect x="' + (cx - slot / 2) + '" y="' + m.t + '" width="' + slot + '" height="' + ph + '" fill="transparent"/>');
+      if (c.n) {
+        var fill = c.small ? "#fff" : b.tenth === "Missing" ? "url(#ex-hatch)" : col;
+        s.push('<rect class="bar" x="' + (cx - bw / 2) + '" y="' + y(c.med) + '" width="' + bw + '" height="' + (y(0) - y(c.med)) + '" fill="' + fill + '"' +
+               (c.small ? ' stroke="' + (b.tenth === "Missing" ? C.soft : col) + '" stroke-width="1.5"' : "") + "/>");
+        s.push(T(cx, y(c.med) - 5, c.med.toFixed(small ? 1 : 2), { size: fs - 1, halo: true }));
+      }
+      s.push("</g>");
+    });
+    s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(total.med) + '" y2="' + y(total.med) + '" stroke="' + C.soft + '" stroke-width="1.2" stroke-dasharray="5 4"/>');
+    s.push('<line x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + y(0) + '" stroke="' + C.soft + '"/>');
+    s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="' + C.soft + '"/>');
+    s.push(T(m.l + pw / 2, H - fs - 8, "Average past placement (0 = first, 1 = last), by tenth", { size: fs + 1 }));
+    s.push(T(m.l + pw / 2, H - 4, "number under each bar = race finishes" + (small ? " (k = thousand)" : ""), { size: fs - 1, fill: C.soft }));
+    s.push(T(small ? 11 : 15, m.t + ph / 2, "Median " + LAB.finish_hours.label.replace(" in hours", "").toLowerCase() + " (" + LAB.finish_hours.unit + ")", { size: fs + 1, rotate: true }));
+    s.push("</svg>");
+    box.insertAdjacentHTML("afterbegin", s.join(""));
+
+    Array.prototype.slice.call(box.querySelectorAll(".hit")).forEach(function (g) {
+      var b = bars[+g.getAttribute("data-i")], c = b.c, i = +g.getAttribute("data-i");
+      function show() {
+        tip.innerHTML = '<div class="tip-head">' + (b.tenth === "Missing" ? "Average past placement missing" :
+            "Average past placement (0 = first, 1 = last): " + b.tenth.replace("-", " to ")) + "</div>" +
+          (c.n ? "Median finish time: " + c.med.toFixed(2) + " hours<br>Finished in the top half: " + topText(c) +
+                 "<br>Race finishes: " + num(c.n) + (c.small ? "<br>Fewer than " + SMALL + " finishes: read with care" : "")
+               : "No race finishes in this group");
+        tip.hidden = false;
+        var px = (m.l + slot * (i + 0.5)) / W * box.clientWidth, py = (c.n ? y(c.med) : y(0)) / H * box.clientHeight;
+        tip.style.left = Math.min(Math.max(px - tip.offsetWidth / 2, 0), box.clientWidth - tip.offsetWidth) + "px";
+        tip.style.top = Math.max(py - tip.offsetHeight - 12, 0) + "px";
+      }
+      g.addEventListener("mouseenter", show);
+      g.addEventListener("focus", show);
+      g.addEventListener("click", show);
+      g.addEventListener("mouseleave", function () { tip.hidden = true; });
+      g.addEventListener("blur", function () { tip.hidden = true; });
+      g.addEventListener("keydown", function (e) { if (e.key === "Escape") tip.hidden = true; });
+    });
+    table(a, p, total);
+  }
+
+  selAge.addEventListener("change", draw);
+  selPrior.addEventListener("change", draw);
+  draw();
+  var timer;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
 })();
 </script>
 </body>

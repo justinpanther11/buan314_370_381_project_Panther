@@ -58,7 +58,7 @@ requirements.txt      Python packages and versions
 data/
   raw/                downloaded data, never changed (not in the repository; step 01 gets it)
   processed/          hundred_mile_finishes.csv, written by step 13
-scripts/              numbered steps 01-27, plus project_style.py and view_tables.py
+scripts/              numbered steps 01-29, plus project_style.py and view_tables.py
 output/
   tables/             every summary table and model result (CSV)
   figures/            every figure (PNG and PDF)
@@ -104,7 +104,8 @@ Run order is the step number; the master script runs them in this order. "Raw" i
 | 27 | 26_models.py | Model 1 (finish time) and Model 2 (top half, linear probability model), ordinary linear regression on all usable rows; scenario predictions. | Processed, codebook | output/tables/model1_*, model2_*, scenario_predictions.csv; output/figures/model1_*, model2_* (PNG, PDF) | pandas, numpy, matplotlib, statsmodels |
 | 28 | 27_report_tables.py | Tables, model equations and figure copies for the LaTeX report, read from the saved files. | output/tables, output/figures, codebook, wrangling log | report/static/tables, report/static/figures | pandas |
 | 29 | 28_page_data.py | Data for the interactive HTML report: the summary behind every figure, table and the explorer, from the processed data, in one file; adds its section to the wrangling log. | Processed, codebook, output/tables (check only) | output/page_data.json; the data block in docs/index.html; documentation/wrangling_log.md (page-data section) | pandas, numpy, matplotlib, statsmodels |
-| 30 | view_tables.py (helper) | Writes every table into one text file for reading. | Processed, output/tables | output/all_tables.txt | pandas |
+| 30 | 29_explorer_check.py | Check for the explorer: recomputes from the processed data what the explorer's table and one bar show for three menu choices. Changes nothing. | Processed | Printed in the terminal only | pandas |
+| 31 | view_tables.py (helper) | Writes every table into one text file for reading. | Processed, output/tables | output/all_tables.txt | pandas |
 
 ## AI-use statement
 
