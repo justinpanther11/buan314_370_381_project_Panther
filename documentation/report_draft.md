@@ -97,7 +97,7 @@ Sub-question 12. Of the variables that are not built from each other, average pa
    * Direction (higher average past placement → finish time goes up / down): lower avg past placement means lower finish time.
 2. Age (years, in the race year)
 
-   * Why I believe this predictor will matter is because as we have seen the median age for top half was 3 years was 43 this will provide significant information
+   * Why I believe this predictor will matter is because as we have seen the median age for top half was 3 years was 41 this will provide significant information
    * Direction (older → finish time goes up / down): older you get i believe finish time went up
 3. Prior ultras (count from earlier calendar years)
 
@@ -198,7 +198,7 @@ Number of prior ultras:                  Association with top half and finish ti
 
 Model 1 R^2=0.105, RMSE 6.55 hours, model explained 10.5% of the variation in finish times. There is a high prediction error, which could limit how useful it is to the end user.
 
-Model 2 accuracy is 72.7%, with a baseline accuracy of 50.3%, that is a 22.4 percentage point increase, or a 44.53% growth of accuracy! Model 2 shows a significant imporvement and could help runners establish goals (i.e. whether they should compete or more so participate in the race).
+Model 2 accuracy is 72.7%, with a baseline accuracy of 50.3%, that is a 22.4 percentage point increase, or a 44.47% growth of accuracy! Model 2 shows a significant imporvement and could help runners establish goals (i.e. whether they should compete or more so participate in the race).
 
 Both models have limitations when predicting finish times and top half for runners with zero prior ultras.
 

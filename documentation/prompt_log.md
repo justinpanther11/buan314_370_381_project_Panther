@@ -4429,3 +4429,45 @@ What the AI did: kept the layout as compiled (26 pages, body 16 pages); committe
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 226 - December 18, 2026 - Prompt 10.2: audit every number
+
+My prompt (word for word):
+Context: The report text is in report/static. Every number in it should come from a file in output/tables or from the wrangling log.
+
+Ask: Find every number in the report text. For each, give the sentence, the number, and the file and cell it comes from.
+
+Constraints: Change nothing. Allow for rounding, and say where you did.
+
+Verify: End with two lists: numbers that do not match their source, and numbers with no source.
+
+What the AI did: found every number in report/static/sections (375), matched each to its cell in output/tables or the wrangling log (read-only; a scratch script listed candidate cells, each one checked by hand), and wrote the result to documentation/number_audit.md. The report was not changed. Tables and equations were not listed because scripts/27_report_tables.py builds them from output/tables.
+
+Results: 221 match a cell; 19 match a calculation from cells (differences, slope times 0.1, shares of rows used); 119 are not data values (section and case numbers, 100-mile, codings, group names); 2 do not match: Section 5 Model 1 age reason says the top-half median age was 43 (q07_age_by_top_half.csv gives 41; 43 is all finishers), and Section 6 says 44.53% growth of accuracy (22.3819 / 50.3350 = 44.47%; 44.53 comes from the rounded 22.4 / 50.3). 14 have no source in output/tables or the wrangling log: 1870 and 2022 (5 times each; in documentation/codebook.md), 1,641,168 unique athletes (Kaggle page, in documentation/data_provenance.md), the 6, 12, 24, 48 hour race examples, and the 5-ultras-a-year constraint (twice). Note: sub-question 9 numbers match, but the end group is 50+ for 30-39, 40-49 and 60 and over, and only under 30 names its group (25-49).
+
+Files changed: documentation/number_audit.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 227 - December 18, 2026 - Prompt 10.2: two numbers fixed
+
+My message (word for word): Fix both
+
+What the AI did: in documentation/report_draft.md changed the Model 1 age reason from "was 43" to "was 41" (q07_age_by_top_half.csv, top-half median) and the Section 6 growth of accuracy from 44.53% to 44.47% (model2_fit.csv, 22.3819 / 50.3350); rebuilt report/static/sections/05_models.tex and 06_findings.tex from the draft. No other words changed. The two files still need uploading to Overleaf.
+
+Files changed: documentation/report_draft.md, report/static/sections/05_models.tex, report/static/sections/06_findings.tex, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 228 - December 18, 2026 - Prompt 10.2: committed
+
+My message (word for word): Commit now
+
+What the AI did: checked that no file is over 50 MB, then committed and pushed the number audit and the two fixes.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
