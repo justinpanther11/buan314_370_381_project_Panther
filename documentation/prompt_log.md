@@ -4471,3 +4471,34 @@ What the AI did: checked that no file is over 50 MB, then committed and pushed t
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 229 - December 18, 2026 - Prompt 10.3: package for Overleaf
+
+My prompt (word for word):
+Context: The LaTeX project in report/static is ready to compile in Overleaf.
+
+Ask: Create a zip file of report/static containing only what Overleaf needs to compile: the LaTeX files, the bibliography, and the figures the report uses.
+
+Constraints: The main file sits at the top level of the zip. Leave out data, scripts, any compiled PDF and any leftover files from a previous compile.
+
+Verify: List the contents of the zip and its size, and tell me where you saved it.
+
+What the AI did: built report/overleaf_static_report.zip with only the files the report pulls in, found by reading every \input and \includegraphics in the LaTeX files: main.tex and references.bib at the top level, 10 section files, 10 table files and 9 figure PDFs. Left out .gitkeep (the only other file in report/static); report/static holds no data, scripts, compiled PDF or compile leftovers.
+
+Results: 31 files, 274,491 bytes (268 KB). Every file the report asks for is in the zip; none missing.
+
+Files changed: report/overleaf_static_report.zip, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 230 - December 18, 2026 - Prompt 10.3: committed
+
+My message (word for word): Commit now
+
+What the AI did: checked that no file is over 50 MB, then committed and pushed the Overleaf zip.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
