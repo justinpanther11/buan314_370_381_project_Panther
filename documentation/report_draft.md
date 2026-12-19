@@ -108,6 +108,8 @@ Sub-question 12. Of the variables that are not built from each other, average pa
    * Why I believe this predictor will matter is because as you increase your # of prior ultras, your experience will increase, thus contributing to your finish time but as we've seen before it is not 100% a cause for a faster time, avg past placement is more of a correlation but prior ultras will provide us some statistical significance.
    * Direction (more prior ultras → finish time goes up / down): more prior ultras=finish time goes down
 
+4\. Gender: Women's mean finish is 28.94 h (n = 34,770), men's is 28.67 h (n = 148,770). I added gender to the finish-time model for two reasons: to keep both models using the same predictors, and to separate what gender accounts for from what average past placement accounts for when comparing to finish times, since the two move together (r = 0.20, n = 170,630). Even though gender's own association with finish time is small (r = 0.015, n = 183,540), holding it fixed changed the picture: women's raw mean finish time was 0.27 hours slower than men's, but with the other predictors held fixed, the model puts women 0.72 hours faster.
+
 
 
 1. Holding the other predictors fixed, a runner with a past average placement 0.1 higher (worse) is predicted to finish about 0.97 hours longer.
@@ -119,8 +121,6 @@ Sub-question 12. Of the variables that are not built from each other, average pa
 ### 
 
 ### Model 2: top half
-
-\[Why I chose each predictor, from documentation/predictor\_reasons.md:]
 
 1. Average past placement (0 = first, 1 = last)
 
@@ -139,20 +139,50 @@ Sub-question 12. Of the variables that are not built from each other, average pa
    * Why I believe this predictor will matter is because men held 148,770 racers and females held 34,770 racers for 100 milers. With the smaller sample size, r shrinks even though men's top-half was 52.03%	, females top-half was 38.49%, a −13.55 point difference. Its important because gender moves with avg past placement r = 0.20, n = 170,630.
 * Direction (women compared with men → chance of top half goes up / down): Coded 1 = female, 0 = male. with finish time: r = 0.015 (n = 183,540), with top half: r = −0.11 (n = 183,540) It's only negative for females and positive for males because males and negative for top half females because females and non-top-half was coded 1.
 
-\[My reading of model 2 (Prompt 8.5, edited the same way):]
+
 
 6. Holding other predictors constant, an average past placement 0.1 higher correlates with an 11.2 percentage point decrease in predicted probability for the top half.
 7. Holding the other predictors fixed, each additional year of age is associated with a 0.5 percentage point lower probability.
 8. Holding the other predictors fixed, each extra prior ultra is associated with a minimally higher probability, about 0.02 percentage points.
 9. Holding the other predictors fixed, women have a 2 percentage point lower predicted probability of finishing in the top half compared to men. The model achieved a 72.72% classification accuracy on 169,262 rows at the 0.5 cutoff, outperforming a baseline of 50.33% from always guessing the top half, though its performance on new runners may vary.
 
-\[Still to write: the share of predictions outside 0 to 1; the classification table is built from output/tables/model2\_confusion\_table.csv.]
-
-### Scenario predictions
+Model 2's predicted probabilities ranged from −0.27 to 1.11; 4,195 predictions (2.48%) fell below 0 and 1,706 (1.01%) above 1, out of 169,262. They were reported as the model gave them, not capped 
 
 ## 6\. Findings and recommendations
 
-\[The answer to the descriptive statement, what the models add to it, and what the decision-maker should do or look at next.]
+Findings:(Descriptive)
+
+Average prior pct was the strongest association of performance. Runners with better historical placement generally had faster finish times and they had a better chance of finishing in the top half. Runners in the best tenth of avg past pct had a median finish time of 22.16 hours, compared to 29.60 hrs for the worst tenth. That is a difference of 7.44 hrs. Ag ehad a weaker relationship with performance. Top half finishers had a median age of 41, compared to 44 for non top half. The number of prior ultras had almost no linear correlation with top half placing, the relationship was non-linear. The relationship was by group: 0 prior ultras(38.79% top half), 10-24 prior ultras(53.31% top half), and 50+ prior ultras(46.74% top half).
+
+Findings (Predictive):
+
+Average prior placement and finish time: 0.97 hours slower
+
+Avg prior pct and top half:              11.2 percentage points lower
+
+
+
+Age and finish time:                     0.05 hours slower       
+
+Age and top half:           	         0.5 percentage points lower
+
+Number of prior ultras:                  Association with top half and finish time negligible 	
+
+
+
+Model 1 R^2=0.105, RMSE 6.55 hours, model explained 10.5% of the variation in finish times. There is a high prediction error, which could limit how useful it is to the end user.
+
+Model 2 accuracy is 72.7%, with a baseline accuracy of 50.3%, that is a 22.4 percentage point increase, or a 44.53% growth of accuracy! Model 2 shows a significant imporvement and could help runners establish goals (i.e. whether they should compete or more so participate in the race). 
+
+Both models have limitations when predicting finish times and top half for runners with zero prior ultras. 
+
+
+
+Recommendations:
+
+Runners should focus on their avg past pct, rather than focusing on the number of ultras they complete. With an RMSE of 6.55 hrs, it provides limited accuracy on finish time, and on when you will arrive to aid stations. Runners should use predicted finish times for general planning and also look at historical split times for aid stations, this should give helpful insight to crews that must be at different aid stations support the runner while also providing the right gear at the right station (i.e. headlamp, rain jacket, warming layers).
+
+
 
 ## 7\. Limitations
 
@@ -165,7 +195,11 @@ Sub-question 12. Of the variables that are not built from each other, average pa
 
 ## 8\. Next steps
 
-\[How the predictions could be tested and improved in BUAN 381. The prescriptive statement again: the decision, the objective, the constraint, and what further data it would need.]
+The enxt step would be to do a prescriptive analysis to see how many ultramarathons a runner should complete before participating in a 100-mile race to minimize their finish time. The analysis would see how prior ultras , age, avg past pct, and prior 100's affect their finish time. We would have to include the number of ultras to complete before the race, with minimizing (optimizing) predicted finish time, with completing no more than 5 ultras per year. Even though descriptive analytics found that 10-24 prior ultras had the highest top half pct, it doesn't explain everything and it is not proof that completing this many will lead to a lower finish time. There are a lot more factors to consider.
+
+
+
+
 
 ## References
 

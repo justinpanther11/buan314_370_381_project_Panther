@@ -4253,3 +4253,37 @@ What the AI did: committed and pushed documentation/report_draft.md with my save
 Files changed: documentation/prompt_log.md (with my saved documentation/report_draft.md)
 
 Notes:
+
+
+ENTRY 212 - December 18, 2026 - Part 10: wording my reason for gender in model 1
+
+My message (word for word): how do i work=d that i added gender to finish time to be uniform with top half and also because even though it doesn't account for a lot of association, i wanted to separate what i accounted for in gender with what avg past pct associates with finish time, or is that good?
+
+What the AI did: said the reasoning holds and gave the facts that support it: gender moves with average past placement (r = 0.20, n = 170,630); women's raw mean finish time was 0.27 hours slower (28.94 h, n = 34,770, against 28.67 h, n = 148,770), but with the other predictors held fixed the model puts women 0.72 hours faster. Offered one suggested sentence built from my two reasons, labeled as a suggestion for me to change. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 213 - December 18, 2026 - Part 10: what section 6 covers
+
+My message (word for word): is finding and recommeendations for just descrptive ?
+
+What the AI did: answered from the course's section list: section 6 starts from the descriptive statement but also covers what the two models (the predictive statement) add to it and what the runner should do or look at next; the prescriptive statement belongs in section 8, next steps. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 214 - December 18, 2026 - Part 10: draft sections 5 to 8 written
+
+My message (word for word): done
+(Sent with a paste of my whole draft; the draft as pasted is the saved documentation/report_draft.md committed with this entry, so it is not copied here.)
+
+What the AI did: checked the saved file matches the paste; committed and pushed it. Flagged only the gaps that the course's section list requires: the scenario predictions for the cases (the heading and text are no longer in section 5), and section 7 still needing coverage, who is missing, measurement, what description cannot establish, and that each model was judged on the rows it was fitted to.
+
+Files changed: documentation/report_draft.md (my writing), documentation/prompt_log.md
+
+Notes:
