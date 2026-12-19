@@ -4722,3 +4722,56 @@ What the AI did: committed and pushed the Figure 2 rebuild and this log.
 Files changed: docs/index.html, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 246 - December 19, 2026 - Part 11: Prompt 11.3, Figures 5 to 9 rebuilt in the page
+
+My prompt (word for word):
+Context: Figure [5] of my report shows [median finish time and top-half share for finishers missing an average past placement or an age, against the rest (dot plot)]; the prototype is in output/figures. In the page it will be [STATIC]. Its data are already in the page's data block.
+
+Ask: (same as Figure 1) Give it a title that states my finding: [Finishers missing an average past placement or an age were slower and less often in the top half than the rest; those missing an age were slowest (median 30.26 h, n = 2,577).], with labeled axes, units, a legend and a caption with the source and the number of rows.
+
+Caption: Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on 183,540 race finishes with a finish time.
+
+
+Context: Figure [6] of my report shows [the correlation matrix of the targets and predictors, with the rows behind each pair]; the prototype is in output/figures. In the page it will be [STATIC]. Its data are already in the page's data block.
+
+Ask: (same as Figure 1) Give it a title that states my finding: [The strongest pair not built from each other was average past placement and top half, −0.51 (n = 170,627); average past placement and finish time were 0.31 (n = 170,627), and the closest to 0 was top half and prior ultras, −0.002 (n = 183,540).], with labeled axes, units, a legend and a caption with the source and the number of rows.
+
+Caption: Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv; each pair uses the race finishes where both values are known (169,265 to 183,544).
+
+
+Context: Figure [7] of my report shows [Model 1's predicted against actual finish time (hexagons, darker = more finishes)]; the prototype is in output/figures. In the page it will be [STATIC]. Its data are already in the page's data block.
+
+Ask: (same as Figure 1) Give it a title that states my finding: [Model 1 explained only 10.5% of the variation in actual finish times, showing its limited ability to predict finish times.], with labeled axes, units, a legend and a caption with the source and the number of rows.
+
+Caption: Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on 169,262 race finishes with every model value known.
+
+Context: Figure [8] of my report shows [Model 1's prediction errors against predicted finish time (hexagons)]; the prototype is in output/figures. In the page it will be [STATIC]. Its data are already in the page's data block.
+
+Ask: (same as Figure 1) Give it a title that states my finding: [Model 1 had substantial prediction error, with an RMSE of 6.55 hours, limiting its usefulness for race/aid station planning], with labeled axes, units, a legend and a caption with the source and the number of rows.
+
+Caption: Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on 169,262 race finishes with every model value known.
+
+Context: Figure [9] of my report shows [Model 2's predicted probability of the top half, in two panels by what actually happened]; the prototype is in output/figures. In the page it will be [STATIC]. Its data are already in the page's data block.
+
+Ask: (same as Figure 1) Give it a title that states my finding: [Model 2 correctly classified 72.72% of race finishes at the 0.5 cutoff on the data it was fitted to, outperforming the baseline], with labeled axes, units, a legend and a caption with the source and the number of rows.
+
+Caption: Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on 169,262 race finishes with every model value known.
+
+What the AI did: applied the Figure 1 Ask with the Figure 3 Constraints and Verify, without hover because each figure is marked STATIC. Replaced the five placeholders in docs/index.html with Justin's titles, legends, captions and SVG figures drawn by the page's own JavaScript from the data block, in the prototypes' form and colors: Figure 5 dot plot in two panels (missing values gray with white stripes), Figure 6 correlation matrix with color bar, Figures 7 and 8 hexagons shaded on a log scale with the red dashed reference line, Figure 9 two panels of bars with the 0.5 cutoff and lines at 0 and 1. Row counts in the captions are filled from the data block. The Figure 6 caption shows 169,265 to 183,540 from the data block instead of the 183,544 in the prompt. Fixed during checks: a share shown as 49.63% instead of 49.64% (rounding of the stored 49.635), a "-0" tick on Figure 9, and labels cut off at phone width on Figures 5, 7 and 8. Checked in the browser pane: no console errors, no clipped text and no sideways scrolling at 375 px; at phone width Figure 5's panels stack and Figure 6 numbers its rows and columns with a key below. Side-by-side images: scratch/fig5_side_by_side.png to fig9_side_by_side.png (not on GitHub). Gave three values per figure to check from output/tables.
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 247 - December 19, 2026 - Part 11: Figures 5 to 9 checked
+
+My message (word for word): They match, commit
+
+What the AI did: committed and pushed the Figures 5 to 9 rebuild and this log.
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:

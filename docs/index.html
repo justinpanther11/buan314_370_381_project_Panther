@@ -281,15 +281,25 @@
 <p><span class="lead-in">Sub-question 11.</span> Finishers missing an average past placement were less often in the top half (<a href="#fig-5">Figure 5</a>): 38.88% (n = 12,913) against 50.27% (n = 170,627). Finishers missing an age: 37.64% (n = 2,577) against 49.64% (n = 180,963). With avg past pct explaining a strong association with finish time and top half placement, I understand why there's a correlation with missing values in avg past pct and top half finishing.</p>
 
 <figure id="fig-5" data-view="fig11">
-  <div class="placeholder"><strong>Figure 5 goes here</strong>Finish time and top-half share for finishers missing a value and the rest (dot plot). Static.</div>
-  <figcaption>Figure 5: Finish time and top-half share for finishers missing a value and the rest.</figcaption>
+  <p class="chart-title">Finishers missing an average past placement or an age were slower and less often in the top half than the rest; those missing an age were slowest (median 30.26 h, n = 2,577).</p>
+  <ul class="chart-legend">
+    <li><span class="swatch" style="border-radius:50%;border:1.5px solid #191919;background:repeating-linear-gradient(-45deg,#a3a3a3 0 3px,#fff 3px 4.5px)"></span>Value missing</li>
+    <li><span class="swatch" style="border-radius:50%;background:#191919"></span>Value present (the rest)</li>
+    <li><span class="swatch-line"></span>All finishers</li>
+  </ul>
+  <div class="chart" id="fig-5-chart"></div>
+  <figcaption>Figure 5: Median finish time and top-half share for finishers missing an average past placement or an age, against the rest. Each row compares finishers missing that value with the rest; the rows overlap, so "the rest" is a different group in each row. Neither axis starts at 0. Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on <span data-fig5="rows"></span> race finishes with a finish time.</figcaption>
 </figure>
 
 <p><span class="lead-in">Sub-question 12.</span> Of the variables that are not built from each other, average past placement and top half move together most strongly, r = −0.51 (n = 170,627) (<a href="#fig-6">Figure 6</a>, the correlation matrix).</p>
 
 <figure id="fig-6" data-view="fig12">
-  <div class="placeholder"><strong>Figure 6 goes here</strong>Correlation matrix of the targets and predictors, with the rows behind each pair. Static.</div>
-  <figcaption>Figure 6: Correlation matrix of the targets and predictors, with the rows behind each pair.</figcaption>
+  <p class="chart-title">The strongest pair not built from each other was average past placement and top half, −0.51 (n = 170,627); average past placement and finish time were 0.31 (n = 170,627), and the closest to 0 was top half and prior ultras, −0.002 (n = 183,540).</p>
+  <ul class="chart-legend">
+    <li><span class="swatch" style="width:64px;background:linear-gradient(90deg,#0f4a96,#257de0,#84b9f3,#f7f7f7,#f39891,#d74040,#8d181d)"></span><span>Correlation: −1 (blue, negative) to 0 (white) to +1 (red, positive)</span></li>
+  </ul>
+  <div class="chart" id="fig-6-chart"></div>
+  <figcaption>Figure 6: Correlation matrix of the targets and predictors. Each cell is the Pearson correlation for one pair; 0 = no straight-line link, and the diagonal is each variable with itself (1). Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv; each pair uses the race finishes where both values are known (<span data-fig6="min"></span> to <span data-fig6="max"></span>).</figcaption>
 </figure>
 </section>
 
@@ -334,13 +344,23 @@
 <div class="table-wrap" data-table="table_model_fit" data-caption="Table 3: How well each model fits the rows it was fitted to."></div>
 
 <figure id="fig-7" data-view="model1_predicted_vs_actual">
-  <div class="placeholder"><strong>Figure 7 goes here</strong>Model 1: predicted against actual finish time (hexagons, darker = more finishes; dashed line where predicted = actual). Static.</div>
-  <figcaption>Figure 7: Model 1: predicted against actual finish time.</figcaption>
+  <p class="chart-title">Model 1 explained only 10.5% of the variation in actual finish times, showing its limited ability to predict finish times.</p>
+  <ul class="chart-legend">
+    <li><span class="swatch-line" style="border-top-color:#d74040"></span>Predicted = actual</li>
+    <li><span class="swatch" style="width:40px;background:linear-gradient(90deg,#e9edf3,#191919)"></span><span>Finishes in each hexagon (darker = more, log scale)</span></li>
+  </ul>
+  <div class="chart" id="fig-7-chart"></div>
+  <figcaption>Figure 7: Model 1: predicted against actual finish time. Each hexagon counts the finishes with that predicted and actual time. Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on <span data-fig7="rows"></span> race finishes with every model value known.</figcaption>
 </figure>
 
 <figure id="fig-8" data-view="model1_errors_vs_predicted">
-  <div class="placeholder"><strong>Figure 8 goes here</strong>Model 1: prediction errors against predicted finish time (hexagons; dashed line at error 0). Static.</div>
-  <figcaption>Figure 8: Model 1: prediction errors against predicted finish time.</figcaption>
+  <p class="chart-title">Model 1 had substantial prediction error, with an RMSE of 6.55 hours, limiting its usefulness for race/aid station planning</p>
+  <ul class="chart-legend">
+    <li><span class="swatch-line" style="border-top-color:#d74040"></span>Error = 0</li>
+    <li><span class="swatch" style="width:40px;background:linear-gradient(90deg,#e9edf3,#191919)"></span><span>Finishes in each hexagon (darker = more, log scale)</span></li>
+  </ul>
+  <div class="chart" id="fig-8-chart"></div>
+  <figcaption>Figure 8: Model 1: prediction errors against predicted finish time. Each hexagon counts the finishes with that predicted time and error; above 0 = slower than predicted, below 0 = faster. Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on <span data-fig8="rows"></span> race finishes with every model value known.</figcaption>
 </figure>
 
 <h3 id="model2">Model 2: top half</h3>
@@ -384,8 +404,15 @@
 <div class="table-wrap" data-table="table_model2_classification" data-caption="Table 5: Model 2: predicted against actual top half at the 0.5 cutoff."></div>
 
 <figure id="fig-9" data-view="model2_predicted_probability">
-  <div class="placeholder"><strong>Figure 9 goes here</strong>Model 2: predicted probability of the top half, by what actually happened (two panels of bars; dashed line at the 0.5 cutoff). Static.</div>
-  <figcaption>Figure 9: Model 2: predicted probability of the top half, by what actually happened.</figcaption>
+  <p class="chart-title">Model 2 correctly classified 72.72% of race finishes at the 0.5 cutoff on the data it was fitted to, outperforming the baseline</p>
+  <ul class="chart-legend">
+    <li><span class="swatch" style="background:#6b7a1f"></span>Actually finished in the top half</li>
+    <li><span class="swatch" style="background:#b5bf7a"></span>Actually not in the top half</li>
+    <li><span class="swatch-line" style="border-top-color:#191919"></span>0.5 cutoff</li>
+    <li><span class="swatch-line" style="border-top:1px solid #666"></span>Probability 0 and 1</li>
+  </ul>
+  <div class="chart" id="fig-9-chart"></div>
+  <figcaption>Figure 9: Model 2: predicted probability of the top half, by what actually happened. Bars count finishes by predicted probability, with the same bins in both panels. Predictions are not capped: <span data-fig9="below"></span> are below 0 and <span data-fig9="above"></span> above 1. Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on <span data-fig9="rows"></span> race finishes with every model value known.</figcaption>
 </figure>
 
 <h3 id="scenarios">Scenario predictions</h3>
@@ -1100,6 +1127,378 @@
   draw();
   var timer;
   window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
+})();
+</script>
+
+<script>
+/* Figures 5 to 9 (static). Prototypes: output/figures/fig11_missing_vs_not, fig12_correlation_heatmap,
+   model1_predicted_vs_actual, model1_errors_vs_predicted, model2_predicted_probability.
+   Each is drawn as SVG from the page's data block, with the prototype's form and colors. */
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("page-data").textContent || "{}");
+  var LAB = DATA.about.labels;
+  var FONT = "DejaVu Sans, Verdana, sans-serif";
+  var C = { ink: "#191919", soft: "#666666", grid: "#e7e7e7", missing: "#a3a3a3",
+            share: "#b5bf7a", shareDark: "#6b7a1f", red: "#d74040" };
+  var num = function (x) { return Math.round(x).toLocaleString("en-US"); };
+  var r2 = function (x) { return Math.round(x * 100 + 1e-6) / 100; };   /* halves round up, as in Python on the full value */
+  var d2 = function (x) { return r2(x).toFixed(2); };
+  var minus = function (s) { return String(s).replace(/-/g, "−"); };
+  var signed = function (x, d) { return (x < 0 ? "−" : "+") + Math.abs(x).toFixed(d); };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  function fill(attr, value) { var el = document.querySelector("[" + attr + "]"); if (el) el.textContent = value; }
+
+  /* small SVG helpers */
+  function T(x, y, s, o) {
+    o = o || {};
+    return '<text x="' + x + '" y="' + y + '"' + (o.anchor ? ' text-anchor="' + o.anchor + '"' : "") +
+      ' font-size="' + (o.size || 12) + '" fill="' + (o.fill || C.ink) + '"' + (o.bold ? ' font-weight="bold"' : "") +
+      (o.halo ? ' stroke="#fff" stroke-width="4" paint-order="stroke"' : "") +
+      (o.rotate ? ' transform="rotate(-90 ' + x + " " + y + ')"' : "") + ">" + esc(s) + "</text>";
+  }
+  function L(x1, y1, x2, y2, stroke, w, dash) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="' + (w || 1) + '"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>";
+  }
+  function ticks(lo, hi, step) {
+    var out = [];
+    for (var t = Math.ceil(lo / step - 1e-9) * step; t <= hi + 1e-9; t += step) out.push(Math.round(t * 1e6) / 1e6 + 0);   /* + 0 turns -0 into 0 */
+    return out;
+  }
+  function wrap(s, n) {
+    var lines = [], cur = "";
+    String(s).split(" ").forEach(function (w) {
+      if (cur && (cur + " " + w).length > n) { lines.push(cur); cur = w; } else { cur = cur ? cur + " " + w : w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function hexRGB(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function rgbHex(c) { return "#" + c.map(function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); }).join(""); }
+  function ramp(stops, t) {                              /* even stops, straight-line mixing, as in matplotlib */
+    t = Math.min(1, Math.max(0, t));
+    var k = Math.min(stops.length - 2, Math.floor(t * (stops.length - 1))), f = t * (stops.length - 1) - k;
+    var a = hexRGB(stops[k]), b = hexRGB(stops[k + 1]);
+    return rgbHex(a.map(function (v, i) { return v + (b[i] - v) * f; }));
+  }
+  function lightness(h) {                                /* OKLab lightness, as in scripts/project_style.py */
+    var c = hexRGB(h).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    var l = Math.cbrt(0.4122214708 * c[0] + 0.5363325363 * c[1] + 0.0514459929 * c[2]);
+    var m = Math.cbrt(0.2119034982 * c[0] + 0.6806995451 * c[1] + 0.1073969566 * c[2]);
+    var s = Math.cbrt(0.0883024619 * c[0] + 0.2817188376 * c[1] + 0.6299787005 * c[2]);
+    return 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+  }
+  function mount(id, render) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    function draw() { var W = Math.max(300, box.clientWidth); box.innerHTML = render(W, W < 480); }
+    draw();
+    var timer;
+    window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
+  }
+  function open(W, H, label) { return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(label) + '" font-family="' + FONT + '">'; }
+
+  /* ------------------------------------------------------------ Figure 5: missing against the rest */
+  (function () {
+    var v = DATA.fig11;
+    if (!v) return;
+    var rows = v.rows.map(function (r) { return { variable: r[0], group: r[1], n: r[2], med: r[3], nTop: r[4], share: r[5] }; });
+    var get = function (va, g) { return rows.filter(function (r) { return r.variable === va && r.group === g; })[0]; };
+    var VARS = [["Average past placement", ["Average past", "placement"]], ["Age", ["Age"]]];
+    var PANELS = [
+      { key: "med", nkey: "n", ref: v.all_finishers["Median finish time (h)"], step: 1, unit: " h",
+        fmt: function (x) { return d2(x) + " h"; },
+        title: "Median " + LAB.finish_hours.label.replace(" in hours", "").toLowerCase() + " (" + LAB.finish_hours.unit + ")" },
+      { key: "share", nkey: "nTop", ref: v.all_finishers["Share in the top half (%)"], step: 5, unit: " points",
+        fmt: function (x) { return d2(x) + "%"; },
+        title: "Share in the top half of the race (%)" }
+    ];
+    fill("data-fig5", num(v.all_finishers.Rows));
+    mount("fig-5-chart", function (W, small) {
+      var fs = small ? 10 : 11, labW = small ? 90 : 118, gap = 30, top = 40, bottom = 62;
+      var ph = small ? 210 : 290;
+      var pw = small ? W - labW - 10 : (W - labW - gap - 10) / 2;
+      var block = top + ph + bottom;
+      var H = small ? 2 * block + 10 : block;
+      var s = [open(W, H, "Dot plot: median finish time and top-half share for finishers missing average past placement or age, against the rest. " +
+        rows.map(function (r) { return r.variable + " " + r.group + ": median " + r.med.toFixed(2) + " h, " + r.share.toFixed(2) + "% in the top half, n = " + num(r.n); }).join("; ") + ".")];
+      s.push('<defs><pattern id="fig5-hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">' +
+             '<rect width="4" height="4" fill="' + C.missing + '"/>' + L(0, 0, 0, 4, "#fff", 1.5) + "</pattern></defs>");
+      PANELS.forEach(function (P, i) {
+        var ox = small ? labW : labW + i * (pw + gap), oy = small ? i * (block + 10) + top : top;
+        var vals = rows.map(function (r) { return r[P.key]; });
+        var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.45;
+        var d0 = lo - pad, d1 = hi + pad, mid = (d0 + d1) / 2;
+        var px = function (x) { return ox + (x - d0) / (d1 - d0) * pw; };
+        var py = function (k) { return oy + ph - (k + 0.6) / 2.35 * ph; };     /* rows at 1 (top) and 0, as in the prototype */
+        ticks(d0, d1, P.step).forEach(function (t) {
+          s.push(L(px(t), oy, px(t), oy + ph, C.grid));
+          s.push(L(px(t), oy + ph, px(t), oy + ph + 4, C.soft));
+          s.push(T(px(t), oy + ph + fs + 8, t, { anchor: "middle", size: fs, fill: C.soft }));
+        });
+        s.push(L(ox, oy, ox, oy + ph, C.soft));
+        s.push(L(ox, oy + ph, ox + pw, oy + ph, C.soft));
+        s.push(L(px(P.ref), oy, px(P.ref), oy + ph, C.soft, 1, "4 3"));
+        s.push(T(px(P.ref), oy - fs - 8, "All finishers", { anchor: "middle", size: fs - 1, fill: C.soft }));
+        s.push(T(px(P.ref), oy - 6, P.fmt(P.ref), { anchor: "middle", size: fs - 1, fill: C.soft }));
+        VARS.forEach(function (V, j) {
+          var cy = py(1 - j), miss = get(V[0], "missing"), rest = get(V[0], "not missing");
+          var xm = px(miss[P.key]), xr = px(rest[P.key]);
+          if (i === 0 || small) {
+            V[1].forEach(function (line, k) {
+              s.push(T(ox - 10, cy + 4 + (k - (V[1].length - 1) / 2) * (fs + 4), line, { anchor: "end", size: fs + 1, fill: C.soft }));
+            });
+            s.push(L(ox - 4, cy, ox, cy, C.soft));
+          }
+          s.push(L(xm, cy, xr, cy, "#cfcfcf", 3));
+          var g = r2(miss[P.key]) - r2(rest[P.key]), pct = g / r2(rest[P.key]) * 100;
+          var side = function (x) { return x < mid ? ["start", -8] : ["end", 8]; };
+          var a = side(miss[P.key]);
+          s.push(T(xm + a[1], cy - 14 - (fs + 3), P.fmt(miss[P.key]) + ", n = " + num(miss[P.nkey]), { anchor: a[0], size: fs, halo: true }));
+          s.push(T(xm + a[1], cy - 14, signed(g, 2) + P.unit + " (" + signed(pct, 1) + "%)", { anchor: a[0], size: fs, halo: true }));
+          a = side(rest[P.key]);
+          s.push(T(xr + a[1], cy + 14 + fs, P.fmt(rest[P.key]) + ", n = " + num(rest[P.nkey]), { anchor: a[0], size: fs, halo: true }));
+          s.push('<circle cx="' + xr + '" cy="' + cy + '" r="6.5" fill="' + C.ink + '"/>');
+          s.push('<circle cx="' + xm + '" cy="' + cy + '" r="6.5" fill="url(#fig5-hatch)" stroke="' + C.ink + '" stroke-width="1.5"/>');
+        });
+        s.push(T(ox + pw / 2, oy + ph + fs + 30, P.title, { anchor: "middle", size: fs + 1 }));
+        s.push(T(ox + pw / 2, oy + ph + fs + 46, "(axis starts at " + Math.round(d0) + ", not 0)", { anchor: "middle", size: fs }));
+      });
+      s.push("</svg>");
+      return s.join("");
+    });
+  })();
+
+  /* ------------------------------------------------------------ Figure 6: correlation matrix */
+  (function () {
+    var v = DATA.fig12;
+    if (!v) return;
+    var STOPS = ["#0f4a96", "#257de0", "#84b9f3", "#f7f7f7", "#f39891", "#d74040", "#8d181d"];
+    var keys = v.order.map(function (name) { return Object.keys(LAB).filter(function (k) { return LAB[k].label === name; })[0]; });
+    var UNIT = { top_half: "1 = yes, 0 = no", avg_past_pct: "0 = first, 1 = last" };
+    var name = function (k) { return LAB[k].label.split(":")[0].split(",")[0]; };
+    var unit = function (k) { return UNIT[k] || LAB[k].unit; };
+    var n = keys.length, R = [];
+    for (var i = 0; i < n; i++) { R.push([]); for (var j = 0; j < n; j++) R[i].push(i === j ? 1 : null); }
+    v.rows.forEach(function (r) { var a = v.order.indexOf(r[0]), b = v.order.indexOf(r[1]); R[a][b] = R[b][a] = r[2]; });
+    var counts = v.rows.map(function (r) { return r[3]; });
+    fill("data-fig6=\"min\"", num(Math.min.apply(null, counts)));
+    fill("data-fig6=\"max\"", num(Math.max.apply(null, counts)));
+    mount("fig-6-chart", function (W) {
+      var narrow = W < 600, fs = narrow ? 10 : 10.5;
+      var labW = narrow ? 22 : 176, cbW = narrow ? 82 : 96;
+      var grid = Math.min(W - labW - cbW, 470), cell = grid / n, t = 6;
+      var xLines = keys.map(function (k) { return wrap(name(k), 13).concat(["(" + unit(k) + ")"]); });
+      var keyLines = [];
+      if (narrow) {
+        var per = Math.floor((W - 22) / (fs * 0.6));
+        keys.forEach(function (k, i) {
+          wrap((i + 1) + " = " + name(k) + " (" + unit(k) + ")", per).forEach(function (line, j) { keyLines.push({ text: line, first: j === 0 }); });
+        });
+      }
+      var xLabH = narrow ? fs + 12 : Math.max.apply(null, xLines.map(function (a) { return a.length; })) * (fs + 3) + 12;
+      var H = t + grid + xLabH + (narrow ? 10 + keyLines.length * (fs + 5) : 0);
+      var s = [open(W, H, "Correlation matrix of " + keys.map(name).join(", ") + ". " +
+        v.rows.map(function (r) { return name(keys[v.order.indexOf(r[0])]) + " with " + name(keys[v.order.indexOf(r[1])]) + ": " + minus(r[2].toFixed(2)) + " (n = " + num(r[3]) + ")"; }).join("; ") + ".")];
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) {
+          var col = ramp(STOPS, (R[i][j] + 1) / 2), x = labW + j * cell, y = t + i * cell;
+          s.push('<rect x="' + x + '" y="' + y + '" width="' + (cell + 0.5) + '" height="' + (cell + 0.5) + '" fill="' + col + '"/>');
+          s.push(T(x + cell / 2, y + cell / 2 + (narrow ? 4 : 5), minus(R[i][j].toFixed(2)),
+                   { anchor: "middle", size: narrow ? 12 : 15, fill: lightness(col) < 0.6 ? "#fff" : C.ink }));
+        }
+        if (narrow) {
+          s.push(T(labW - 8, t + i * cell + cell / 2 + 4, i + 1, { anchor: "end", size: fs + 1, fill: C.soft }));
+          s.push(T(labW + i * cell + cell / 2, t + grid + fs + 6, i + 1, { anchor: "middle", size: fs + 1, fill: C.soft }));
+        } else {
+          var yl = wrap(name(keys[i]), 20).concat(["(" + unit(keys[i]) + ")"]);
+          yl.forEach(function (line, k) {
+            s.push(T(labW - 10, t + i * cell + cell / 2 + 4 + (k - (yl.length - 1) / 2) * (fs + 3), line, { anchor: "end", size: fs, fill: C.soft }));
+          });
+          xLines[i].forEach(function (line, k) {
+            s.push(T(labW + i * cell + cell / 2, t + grid + fs + 8 + k * (fs + 3), line, { anchor: "middle", size: fs - 0.5, fill: C.soft }));
+          });
+        }
+      }
+      /* color bar */
+      var cbx = labW + grid + (narrow ? 12 : 20), cbw = narrow ? 10 : 14, cbh = grid * 0.86, cby = t + (grid - cbh) / 2;
+      s.push('<defs><linearGradient id="fig6-grad" x1="0" y1="1" x2="0" y2="0">' +
+             STOPS.map(function (c, k) { return '<stop offset="' + (k / (STOPS.length - 1)) + '" stop-color="' + c + '"/>'; }).join("") + "</linearGradient></defs>");
+      s.push('<rect x="' + cbx + '" y="' + cby + '" width="' + cbw + '" height="' + cbh + '" fill="url(#fig6-grad)"/>');
+      [-1, -0.5, 0, 0.5, 1].forEach(function (val) {
+        var yy = cby + cbh - (val + 1) / 2 * cbh;
+        s.push(L(cbx + cbw, yy, cbx + cbw + 4, yy, C.soft));
+        s.push(T(cbx + cbw + 7, yy + 4, minus(val), { size: fs, fill: C.soft }));
+      });
+      var lx = cbx + cbw + (narrow ? 44 : 50), ly = cby + cbh / 2;
+      if (narrow) {
+        s.push(T(lx - 7, ly, "Correlation", { anchor: "middle", size: fs, rotate: true }));
+        s.push(T(lx + 6, ly, "(blue = negative, red = positive)", { anchor: "middle", size: fs - 1, rotate: true }));
+      } else {
+        s.push(T(lx, ly, "Correlation (blue = negative, red = positive)", { anchor: "middle", size: fs, rotate: true }));
+      }
+      if (narrow) {
+        keyLines.forEach(function (kl, k) {
+          s.push(T(kl.first ? 0 : 10, t + grid + xLabH + 10 + k * (fs + 5), kl.text, { size: fs, fill: C.soft }));
+        });
+      }
+      s.push("</svg>");
+      return s.join("");
+    });
+  })();
+
+  /* ------------------------------------------------------------ Figures 7 and 8: Model 1 hexagons */
+  var DENSITY = ["#e9edf3", C.ink];
+  function hexFigure(id, v, o) {
+    if (!v) return;
+    var maxC = Math.max.apply(null, v.rows.map(function (r) { return r[2]; }));
+    var hx = Math.max.apply(null, v.hexagon_corners.map(function (c) { return Math.abs(c[0]); }));
+    var hy = Math.max.apply(null, v.hexagon_corners.map(function (c) { return Math.abs(c[1]); }));
+    var dom = o.domain(hx, hy);
+    var yName = v.y.split(", ");
+    mount(id, function (W, small) {
+      var fs = small ? 10 : 11.5;
+      var m = { l: small ? (yName.length > 1 ? 52 : 40) : (yName.length > 1 ? 66 : 54), t: 8, b: small ? 42 : 48 };
+      var cbArea = small ? 74 : 80;
+      var pw = Math.min(W - m.l - cbArea - 4, o.square ? 480 : 9999);
+      var ph = o.square ? pw : Math.min(Math.round(pw * 0.72), 420);
+      var H = m.t + ph + m.b;
+      var px = function (x) { return m.l + (x - dom.x[0]) / (dom.x[1] - dom.x[0]) * pw; };
+      var py = function (y) { return m.t + ph - (y - dom.y[0]) / (dom.y[1] - dom.y[0]) * ph; };
+      var s = [open(W, H, o.aria)];
+      ticks(dom.x[0], dom.x[1], o.xstep).forEach(function (tk) {
+        s.push(L(px(tk), m.t, px(tk), m.t + ph, C.grid));
+        s.push(L(px(tk), m.t + ph, px(tk), m.t + ph + 4, C.soft));
+        s.push(T(px(tk), m.t + ph + fs + 7, minus(tk), { anchor: "middle", size: fs, fill: C.soft }));
+      });
+      ticks(dom.y[0], dom.y[1], o.ystep).forEach(function (tk) {
+        s.push(L(m.l, py(tk), m.l + pw, py(tk), C.grid));
+        s.push(L(m.l - 4, py(tk), m.l, py(tk), C.soft));
+        s.push(T(m.l - 7, py(tk) + 4, minus(tk), { anchor: "end", size: fs, fill: C.soft }));
+      });
+      v.rows.forEach(function (r) {
+        var col = ramp(DENSITY, Math.log(r[2]) / Math.log(maxC));
+        var d = v.hexagon_corners.map(function (c, k) { return (k ? "L" : "M") + px(r[0] + c[0]).toFixed(1) + " " + py(r[1] + c[1]).toFixed(1); }).join("") + "Z";
+        s.push('<path d="' + d + '" fill="' + col + '" stroke="' + col + '" stroke-width="0.6"/>');
+      });
+      s.push(o.ref(px, py, dom));
+      s.push(L(m.l, m.t, m.l, m.t + ph, C.soft));
+      s.push(L(m.l, m.t + ph, m.l + pw, m.t + ph, C.soft));
+      s.push(T(m.l + pw / 2, H - 8, v.x, { anchor: "middle", size: fs + 1.5 }));
+      var yx = small ? 11 : 15;
+      if (yName.length > 1) {
+        s.push(T(yx, m.t + ph / 2, yName[0], { anchor: "middle", size: fs + 1.5, rotate: true }));
+        s.push(T(yx + fs + 6, m.t + ph / 2, yName[1], { anchor: "middle", size: fs + 1.5, rotate: true }));
+      } else {
+        s.push(T(yx, m.t + ph / 2, yName[0], { anchor: "middle", size: fs + 1.5, rotate: true }));
+      }
+      /* color bar on a log scale, as in the prototype */
+      var cbx = m.l + pw + 14, cbw = small ? 10 : 14, cbh = Math.min(ph * 0.9, ph - 10), cby = m.t + (ph - cbh) / 2;
+      s.push('<defs><linearGradient id="' + id + '-grad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + DENSITY[0] +
+             '"/><stop offset="1" stop-color="' + DENSITY[1] + '"/></linearGradient></defs>');
+      s.push('<rect x="' + cbx + '" y="' + cby + '" width="' + cbw + '" height="' + cbh + '" fill="url(#' + id + '-grad)" stroke="' + C.soft + '" stroke-width="0.8"/>');
+      [1, 10, 100, 1000, 10000].filter(function (d) { return d <= maxC; }).forEach(function (d) {
+        var yy = cby + cbh - Math.log(d) / Math.log(maxC) * cbh;
+        s.push(L(cbx + cbw, yy, cbx + cbw + 4, yy, C.soft));
+        s.push(T(cbx + cbw + 6, yy + 4, num(d), { size: fs - 1, fill: C.soft }));
+      });
+      if (small) {
+        s.push(T(cbx + cbw + 36, cby + cbh / 2, "Finishes in each hexagon", { anchor: "middle", size: fs - 1, rotate: true }));
+        s.push(T(cbx + cbw + 47, cby + cbh / 2, "(log scale)", { anchor: "middle", size: fs - 1, rotate: true }));
+      } else {
+        s.push(T(cbx + cbw + 52, cby + cbh / 2, "Finishes in each hexagon (log scale)", { anchor: "middle", size: fs - 1, rotate: true }));
+      }
+      s.push("</svg>");
+      return s.join("");
+    });
+  }
+  var m1 = DATA.model1_predicted_vs_actual, m1e = DATA.model1_errors_vs_predicted;
+  if (m1) {
+    fill("data-fig7", num(m1.fit["Rows used"]));
+    hexFigure("fig-7-chart", m1, {
+      square: true, xstep: 10, ystep: 10,
+      domain: function () { return { x: m1.axis_range, y: m1.axis_range }; },
+      ref: function (px, py) { var a = m1.axis_range; return L(px(a[0]), py(a[0]), px(a[1]), py(a[1]), C.red, 1.5, "6 4"); },
+      aria: "Hexagon plot of Model 1's predicted finish time against the actual finish time for " + num(m1.fit["Rows used"]) +
+            " finishes; R-squared " + m1.fit["R-squared"] + ". Darker hexagons hold more finishes; a dashed line marks predicted = actual."
+    });
+  }
+  if (m1e) {
+    fill("data-fig8", num(m1e.fit["Rows used"]));
+    hexFigure("fig-8-chart", m1e, {
+      square: false, xstep: 5, ystep: 10,
+      domain: function (hx, hy) {                        /* data extent plus 5% on each side, as matplotlib does */
+        var xs = m1e.rows.map(function (r) { return r[0]; }), ys = m1e.rows.map(function (r) { return r[1]; });
+        var x0 = Math.min.apply(null, xs) - hx, x1 = Math.max.apply(null, xs) + hx;
+        var y0 = Math.min.apply(null, ys) - hy, y1 = Math.max.apply(null, ys) + hy;
+        return { x: [x0 - (x1 - x0) * 0.05, x1 + (x1 - x0) * 0.05], y: [y0 - (y1 - y0) * 0.05, y1 + (y1 - y0) * 0.05] };
+      },
+      ref: function (px, py, dom) { return L(px(dom.x[0]), py(0), px(dom.x[1]), py(0), C.red, 1.5, "6 4"); },
+      aria: "Hexagon plot of Model 1's prediction error (actual minus predicted, hours) against the predicted finish time for " +
+            num(m1e.fit["Rows used"]) + " finishes; RMSE " + m1e.fit["RMSE (hours)"].toFixed(2) + " hours. A dashed line marks error 0."
+    });
+  }
+
+  /* ------------------------------------------------------------ Figure 9: Model 2 predicted probability */
+  (function () {
+    var v = DATA.model2_predicted_probability;
+    if (!v) return;
+    var E = v.bin_edges, span = E[E.length - 1] - E[0];
+    var d0 = E[0] - span * 0.05, d1 = E[E.length - 1] + span * 0.05;
+    var COLS = [C.shareDark, C.share];
+    fill("data-fig9=\"rows\"", num(v.fit["Rows used"]));
+    fill("data-fig9=\"below\"", num(v.fit["Below 0"]));
+    fill("data-fig9=\"above\"", num(v.fit["Above 1"]));
+    mount("fig-9-chart", function (W, small) {
+      var fs = small ? 10 : 11.5, m = { l: small ? 46 : 60, r: 8 };
+      var titleH = small ? 36 : 24, ph = small ? 150 : 190, between = 16, bottom = small ? 56 : 46;
+      var pw = W - m.l - m.r;
+      var H = 2 * (titleH + ph) + between + bottom;
+      var px = function (x) { return m.l + (x - d0) / (d1 - d0) * pw; };
+      var s = [open(W, H, "Two histograms of Model 2's predicted probability of finishing in the top half: " +
+        v.panels.map(function (P) { return P.panel.toLowerCase() + " (n = " + num(P.Rows) + "; " + num(P["Predicted 0.5 or more"]) + " predicted 0.5 or more)"; }).join(" and ") + ".")];
+      v.panels.forEach(function (P, i) {
+        var top = i * (titleH + ph + between) + titleH, counts = P["Finishes per bin"];
+        var ymax = Math.max.apply(null, counts) * 1.05;
+        var py = function (y) { return top + ph - y / ymax * ph; };
+        var head = P.panel + " (n = " + num(P.Rows) + "; " + num(P["Predicted 0.5 or more"]) + " predicted 0.5 or more)";
+        if (small) {
+          s.push(T(0, top - fs - 12, P.panel, { size: fs, bold: true }));
+          s.push(T(0, top - 8, "(n = " + num(P.Rows) + "; " + num(P["Predicted 0.5 or more"]) + " predicted 0.5 or more)", { size: fs, bold: true }));
+        } else {
+          s.push(T(m.l, top - 8, head, { size: fs, bold: true }));
+        }
+        ticks(0, ymax, 1000).forEach(function (tk) {
+          s.push(L(m.l, py(tk), m.l + pw, py(tk), C.grid));
+          s.push(T(m.l - 7, py(tk) + 4, num(tk), { anchor: "end", size: fs, fill: C.soft }));
+        });
+        counts.forEach(function (c, k) {
+          if (!c) return;
+          var x0 = px(E[k]) + 0.3, x1 = px(E[k + 1]) - 0.3;
+          s.push('<rect x="' + x0.toFixed(1) + '" y="' + py(c).toFixed(1) + '" width="' + Math.max(0.5, x1 - x0).toFixed(1) + '" height="' + (py(0) - py(c)).toFixed(1) + '" fill="' + COLS[i] + '"/>');
+        });
+        [0, 1].forEach(function (e) { s.push(L(px(e), top, px(e), top + ph, C.soft, 0.8)); });
+        s.push(L(px(0.5), top, px(0.5), top + ph, C.ink, 1.5, "6 4"));
+        if (i === 0) s.push(T(px(0.5) + 5, top + fs + 4, "cutoff 0.5", { size: fs - 1, halo: true }));
+        s.push(L(m.l, top, m.l, top + ph, C.soft));
+        s.push(L(m.l, top + ph, m.l + pw, top + ph, C.soft));
+        ticks(-0.2, d1, 0.2).forEach(function (tk) {
+          s.push(L(px(tk), top + ph, px(tk), top + ph + 4, C.soft));
+          if (i === 1) s.push(T(px(tk), top + ph + fs + 7, minus(tk.toFixed(1)), { anchor: "middle", size: fs, fill: C.soft }));
+        });
+        s.push(T(small ? 11 : 15, top + ph / 2, "Finishes", { anchor: "middle", size: fs + 1, rotate: true }));
+      });
+      if (small) {
+        s.push(T(m.l + pw / 2, H - fs - 10, v.x, { anchor: "middle", size: fs + 1 }));
+        s.push(T(m.l + pw / 2, H - 6, "(lines at 0 and 1)", { anchor: "middle", size: fs }));
+      } else {
+        s.push(T(m.l + pw / 2, H - 6, v.x + " (lines at 0 and 1)", { anchor: "middle", size: fs + 1.5 }));
+      }
+      s.push("</svg>");
+      return s.join("");
+    });
+  })();
 })();
 </script>
 </body>
