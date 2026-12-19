@@ -4530,3 +4530,24 @@ What the AI did: checked the PDF: 26 pages, with both Prompt 10.2 fixes (41 and 
 Files changed: report/static_report.pdf, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 233 - December 18, 2026 - Part 10: correction to Entry 232
+
+What the AI did: Entry 232 is wrong: the copy failed because the downloaded PDF was no longer in Downloads, so report/static_report.pdf was not created and commit e2b0c34 holds only the prompt log. The PDF check in Entry 232 (26 pages, both fixes) did happen. Asked for the PDF again.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 234 - December 18, 2026 - Part 10: compiled PDF saved
+
+My message (word for word): I'll re-download it
+(then the PDF, overleaf_static_report (1).pdf, saved in my Project folder)
+
+What the AI did: checked the PDF again (26 pages, 41 and 44.47% present, old numbers absent), copied it to report/static_report.pdf, confirmed the copy exists, then committed and pushed it together with the Entry 233 correction.
+
+Files changed: report/static_report.pdf, documentation/prompt_log.md
+
+Notes:
