@@ -4696,3 +4696,29 @@ What the AI did: committed and pushed the Figure 4 build and this log.
 Files changed: docs/index.html, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 244 - December 19, 2026 - Part 11: Prompt 11.3, Figure 2 rebuilt in the page
+
+My prompt (word for word):
+Context: Figure [2] of my report shows [age of top-half finishers and the rest, for all finishers, men and women (box plots)]; the prototype is in output/figures. In the page it will be [INTERACTIVE: the reader can hover over or tap each box to see the group's number of finishers, mean, median, quartiles and whisker ends]. Its data are already in the page's data block.
+
+Ask: (same as Figure 1) Give it a title that states my finding: [Top-half finishers were younger by 3.12 years (mean 41.31, n = 89,821, vs 44.43, n = 91,142), and the gap held for both men (−3.37) and women (−2.69).], with labeled axes, units, a legend and a caption with the source and the number of rows.
+Caption: Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on 180,963 race finishes with a known age and top-half value
+
+What the AI did: read "(same as Figure 1)" as the Figure 1 Ask, with the Figure 3 Constraints and Verify. Replaced the Figure 2 placeholder in docs/index.html with six box plots drawn as SVG by the page's own JavaScript from the data block (fig07): same form and colors as the prototype (gray all finishers, violet men, orange women; filled box = top half, white box = not; median line, mean dot, whiskers at 1.5 x the box height, a dashed line after all finishers, each group's name and mean gap above it, finishers under each box, vertical axis from 14 to 85 years). Added Justin's title, a legend, axis titles and the caption, with the rows filled from the data block. Hover, tap or keyboard focus on a box shows the finishers, mean age (2 decimals), median, 25th to 75th percentile and whisker ends, in years. At phone width each mean gap goes on two lines. Checked in the browser pane: mean gaps -3.12, -3.37 and -2.69, no console errors, no text past the chart edge and no sideways scrolling at 375 px. Side-by-side image: scratch/fig2_side_by_side.png (not on GitHub). Gave three values to check from output/tables/fig07_summary.csv.
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 245 - December 19, 2026 - Part 11: Figure 2 checked
+
+My message (word for word): They match, commit
+
+What the AI did: committed and pushed the Figure 2 rebuild and this log.
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:

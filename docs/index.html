@@ -238,8 +238,18 @@
 <p><span class="lead-in">Sub-question 7.</span> Top-half finishers were younger (<a href="#fig-2">Figure 2</a>): median age 41 (n = 89,821) against 44 for the rest (n = 91,142). The gap holds for men (41 against 45) and for women (40 against 43). Checking whether experience explains it, “it does not explain the age gap”; checking by gender, the difference between men and women is “very similar to where it does not explain the age gap”. My take is that younger racers may just have a physical acuity that dominates the 3 year age gap.</p>
 
 <figure id="fig-2" data-view="fig07">
-  <div class="placeholder"><strong>Figure 2 goes here</strong>Age of top-half finishers and the rest, for all finishers, men and women (box plots). Interactive: hover or tap a box.</div>
-  <figcaption>Figure 2: Age of top-half finishers and the rest, for all finishers, men and women.</figcaption>
+  <p class="chart-title">Top-half finishers were younger by 3.12 years (mean 41.31, n = 89,821, vs 44.43, n = 91,142), and the gap held for both men (−3.37) and women (−2.69).</p>
+  <ul class="chart-legend">
+    <li><span class="swatch" style="background:#7a7a7a"></span>All finishers</li>
+    <li><span class="swatch" style="background:#6a4ce2"></span>Men</li>
+    <li><span class="swatch" style="background:#cf550d"></span>Women</li>
+    <li><span class="swatch" style="background:#7a7a7a"></span><span>Filled box: top half</span></li>
+    <li><span class="swatch" style="background:#fff;border:2px solid #7a7a7a"></span><span>White box: not top half</span></li>
+    <li><span class="swatch" style="background:#fff;border:2px solid #191919;border-radius:50%"></span><span>Dot: mean age; line across the box: median</span></li>
+  </ul>
+  <p class="chart-hint">Hover over, tap or tab to a box to see its numbers.</p>
+  <div class="chart" id="fig-2-chart"></div>
+  <figcaption>Figure 2: Age of top-half finishers and the rest, for all finishers, men and women. Boxes span the middle 50% of ages; whiskers reach 1.5 × the box height (single ages beyond them are not drawn). Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on <span data-fig2="rows"></span> race finishes with a known age and top-half value</figcaption>
 </figure>
 
 <p><span class="lead-in">Sub-question 8.</span> The share in the top half rises with prior ultras and then falls (<a href="#fig-3">Figure 3</a>): 38.79% at 0 prior ultras (n = 11,985), a peak of 53.31% at 10–24 (n = 51,141), and 46.74% at 50 or more (n = 14,085). My take is that experience is gained to where racers naturally fall in the top half more often, but due to not placing, on avg, closer to 1st place, purely prior ultras cannot associate strongly with top-half at all #'s of prior ultras.</p>
@@ -957,6 +967,136 @@
   }
 
   legendButtons();
+  draw();
+  var timer;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
+})();
+</script>
+
+<script>
+/* Figure 2 (prototype: output/figures/fig07_age_by_top_half_and_gender): age of top-half finishers and the rest,
+   for all finishers, men and women, as box plots. Same form and colors as the prototype; hover, tap or keyboard
+   focus on a box shows its finishers, mean, median, quartiles and whisker ends. */
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("page-data").textContent || "{}");
+  var v = DATA.fig07, box = document.getElementById("fig-2-chart");
+  if (!v || !box) return;
+  var LAB = DATA.about.labels;
+  var GROUPS = ["All finishers", "Men", "Women"];
+  var COL = { "All finishers": "#7a7a7a", "Men": "#6a4ce2", "Women": "#cf550d" };
+  var C = { ink: "#191919", soft: "#666666", grid: "#e7e7e7" };
+  var num = function (x) { return x.toLocaleString("en-US"); };
+  var r2 = function (x) { return Math.round(x * 100) / 100; };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var ageName = LAB.age.label.split(":")[0], ageUnit = LAB.age.unit;
+
+  var boxes = v.rows.map(function (r) {
+    return { group: r[0], finish: r[1], n: r[2], mean: r[3], q1: r[4], med: r[5], q3: r[6], lo: r[7], hi: r[8] };
+  });
+  var get = function (g, f) { return boxes.filter(function (b) { return b.group === g && b.finish === f; })[0]; };
+  var gap = {};
+  GROUPS.forEach(function (g) { gap[g] = r2(r2(get(g, "Top half").mean) - r2(get(g, "Not top half").mean)); });
+  document.querySelector('[data-fig2="rows"]').textContent = num(get("All finishers", "Top half").n + get("All finishers", "Not top half").n);
+
+  var tip = document.createElement("div");
+  tip.className = "tooltip";
+  tip.hidden = true;
+  tip.setAttribute("role", "status");
+  box.appendChild(tip);
+
+  function draw() {
+    var W = Math.max(300, box.clientWidth), small = W < 480;
+    var H = small ? 440 : 480;
+    var m = { l: small ? 40 : 56, r: 6, t: 8, b: small ? 92 : 88 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var maxHi = Math.max.apply(null, boxes.map(function (b) { return b.hi; }));
+    var labelY = maxHi + 3, y0 = 14, y1 = labelY + 9;           /* as in the prototype */
+    var y = function (val) { return m.t + ph - (val - y0) / (y1 - y0) * ph; };
+    var slot = pw / 8.3;                                          /* positions 0,1 | 3,4 | 6,7 as in the prototype */
+    var x = function (p) { return m.l + slot * (p + 0.65); };
+    var bw = slot * 0.7;
+    var fs = small ? 10 : 12;
+    var s = [];
+    s.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Box plots of age by top half for all finishers, men and women. ' +
+           boxes.map(function (b) { return b.group + ", " + b.finish.toLowerCase() + ": median " + b.med + ", mean " + b.mean.toFixed(2) + ", n = " + num(b.n); }).join("; ") +
+           '." font-family="DejaVu Sans, Verdana, sans-serif">');
+    for (var t = 20; t <= 80; t += 10) {
+      s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + C.grid + '"/>');
+      s.push('<text x="' + (m.l - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="' + fs + '" fill="' + C.soft + '">' + t + "</text>");
+    }
+    /* dashed line setting "all finishers" apart from the two gender groups */
+    s.push('<line x1="' + x(2) + '" x2="' + x(2) + '" y1="' + m.t + '" y2="' + y(y0) + '" stroke="' + C.soft + '" stroke-dasharray="5 4"/>');
+    var ticks = [];
+    GROUPS.forEach(function (g, gi) {
+      var col = COL[g];
+      ["Top half", "Not top half"].forEach(function (f, hi) {
+        var b = get(g, f), p = gi * 3 + hi, cx = x(p), top = f === "Top half";
+        s.push('<g class="hit" tabindex="0" data-g="' + g + '" data-f="' + f + '" aria-label="' + esc(g + ", " + f.toLowerCase()) + ": " + num(b.n) + " finishers, mean age " + b.mean.toFixed(2) + ", median " + b.med + '">');
+        s.push('<rect x="' + (cx - slot / 2) + '" y="' + m.t + '" width="' + slot + '" height="' + ph + '" fill="transparent"/>');
+        s.push('<line x1="' + cx + '" x2="' + cx + '" y1="' + y(b.hi) + '" y2="' + y(b.q3) + '" stroke="' + col + '" stroke-width="1.5"/>');
+        s.push('<line x1="' + cx + '" x2="' + cx + '" y1="' + y(b.q1) + '" y2="' + y(b.lo) + '" stroke="' + col + '" stroke-width="1.5"/>');
+        [b.hi, b.lo].forEach(function (w) {
+          s.push('<line x1="' + (cx - bw / 4) + '" x2="' + (cx + bw / 4) + '" y1="' + y(w) + '" y2="' + y(w) + '" stroke="' + col + '" stroke-width="1.5"/>');
+        });
+        s.push('<rect class="bar" x="' + (cx - bw / 2) + '" y="' + y(b.q3) + '" width="' + bw + '" height="' + (y(b.q1) - y(b.q3)) + '" fill="' + (top ? col : "#fff") + '" stroke="' + col + '" stroke-width="2"/>');
+        s.push('<line x1="' + (cx - bw / 2 + 2) + '" x2="' + (cx + bw / 2 - 2) + '" y1="' + y(b.med) + '" y2="' + y(b.med) + '" stroke="' + (top ? "#fff" : col) + '" stroke-width="2.5"/>');
+        s.push('<circle cx="' + cx + '" cy="' + y(b.mean) + '" r="' + (small ? 3.5 : 4.5) + '" fill="#fff" stroke="' + C.ink + '" stroke-width="1.5"/>');
+        s.push("</g>");
+        ticks.push({ p: p, lines: top ? ["Top", "half"] : ["Not top", "half"], n: b.n });
+      });
+      /* group name and its mean gap, all at one height above the highest whisker */
+      var gx = x(gi * 3 + 0.5);
+      s.push('<text x="' + gx + '" y="' + (y(labelY) - fs - (small ? 14 : 6)) + '" text-anchor="middle" font-size="' + (fs + 1) + '" font-weight="bold" fill="' + C.ink + '">' + esc(g) + "</text>");
+      var gapText = (gap[g] < 0 ? "−" : "+") + Math.abs(gap[g]).toFixed(2) + " years";
+      if (small) {
+        s.push('<text x="' + gx + '" y="' + (y(labelY) - fs) + '" text-anchor="middle" font-size="' + (fs - 1) + '" fill="' + C.ink + '">mean gap</text>');
+        s.push('<text x="' + gx + '" y="' + (y(labelY) + 1) + '" text-anchor="middle" font-size="' + (fs - 1) + '" fill="' + C.ink + '">' + gapText + "</text>");
+      } else {
+        s.push('<text x="' + gx + '" y="' + y(labelY) + '" text-anchor="middle" font-size="' + fs + '" fill="' + C.ink + '">mean gap ' + gapText + "</text>");
+      }
+    });
+    /* axes */
+    s.push('<line x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + y(y0) + '" stroke="' + C.soft + '"/>');
+    s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(y0) + '" y2="' + y(y0) + '" stroke="' + C.soft + '"/>');
+    ticks.forEach(function (tk) {
+      tk.lines.concat([num(tk.n)]).forEach(function (line, j) {
+        s.push('<text x="' + x(tk.p) + '" y="' + (y(y0) + (j + 1) * (fs + 3) + 2) + '" text-anchor="middle" font-size="' + (fs - 1) + '" fill="' + C.soft + '">' + line + "</text>");
+      });
+    });
+    s.push('<text x="' + (m.l + pw / 2) + '" y="' + (H - fs - 10) + '" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + C.ink + '">' + esc(LAB.top_half.label.split(":")[0]) + "</text>");
+    s.push('<text x="' + (m.l + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="' + (fs - 1) + '" fill="' + C.soft + '">(the number is the runners in each box)</text>');
+    s.push('<text transform="translate(' + (small ? 11 : 16) + "," + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + C.ink + '">' + esc(ageName) + " (" + esc(ageUnit) + ")</text>");
+    s.push("</svg>");
+
+    Array.prototype.slice.call(box.querySelectorAll("svg")).forEach(function (n) { n.remove(); });
+    box.insertAdjacentHTML("afterbegin", s.join(""));
+    tip.hidden = true;
+
+    Array.prototype.slice.call(box.querySelectorAll(".hit")).forEach(function (g) {
+      var b = get(g.getAttribute("data-g"), g.getAttribute("data-f"));
+      var p = GROUPS.indexOf(b.group) * 3 + (b.finish === "Top half" ? 0 : 1);
+      function show() {
+        tip.innerHTML = '<div class="tip-head">' + esc(b.group) + ", " + esc(b.finish.toLowerCase()) + "</div>" +
+          "Finishers: " + num(b.n) + "<br>" +
+          esc(ageName) + ", mean: " + b.mean.toFixed(2) + " " + esc(ageUnit) + "<br>" +
+          "Median: " + b.med + " " + esc(ageUnit) + "<br>" +
+          "Middle 50% (25th to 75th percentile): " + b.q1 + " to " + b.q3 + " " + esc(ageUnit) + "<br>" +
+          "Whiskers: " + b.lo + " to " + b.hi + " " + esc(ageUnit);
+        tip.hidden = false;
+        var px = x(p) / W * box.clientWidth, py = y(b.q3) / H * box.clientHeight;
+        tip.style.left = Math.min(Math.max(px - tip.offsetWidth / 2, 0), box.clientWidth - tip.offsetWidth) + "px";
+        tip.style.top = Math.max(py - tip.offsetHeight - 10, 0) + "px";
+      }
+      g.addEventListener("mouseenter", show);
+      g.addEventListener("focus", show);
+      g.addEventListener("click", show);
+      g.addEventListener("mouseleave", function () { tip.hidden = true; });
+      g.addEventListener("blur", function () { tip.hidden = true; });
+      g.addEventListener("keydown", function (e) { if (e.key === "Escape") tip.hidden = true; });
+    });
+  }
+
   draw();
   var timer;
   window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
