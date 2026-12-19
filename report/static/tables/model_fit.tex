@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{How well each model fits the rows it was fitted to.}
+\label{tab:model_fit}
+\small
+\begin{tabular}{lrr}
+\toprule
+Measure & Model 1: finish time & Model 2: top half \\
+\midrule
+R-squared & 0.105 & 0.273 \\
+Typical prediction error (RMSE) & 6.55 hours & -- \\
+Rows used & 169,262 & 169,262 \\
+Share classified correctly at 0.5 & -- & 72.72\% \\
+Always guessing the more common category & -- & 50.33\% \\
+Smallest and largest prediction & -- & -0.27 to 1.11 \\
+Predictions below 0 & -- & 4,195 (2.48\%) \\
+Predictions above 1 & -- & 1,706 (1.01\%) \\
+\bottomrule
+\end{tabular}
+\end{table}

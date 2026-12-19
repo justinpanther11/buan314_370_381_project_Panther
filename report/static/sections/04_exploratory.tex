@@ -1,0 +1,72 @@
+\section{Exploratory analysis}
+
+\paragraph{Sub-question 1.} 100-mile finish times have a median of 27.91 hours and a mean of 28.72 hours (n = 183,540), ranging from 11.2 to 82.4 hours with a long right tail: 9,337 finishes are unusually slow. 49.47\% of finishers (90,791 of 183,540) are in the top half of their race.
+
+\paragraph{Sub-question 2.} Finishers have a median age of 43 and a mean of 42.88 (n = 180,967; 2,577 missing, 1.40\%). Ages range from 10 to 90, the middle half is 36 to 49, and 698 finishers are unusually old (above 68.5).
+
+\paragraph{Sub-question 3.} Finishers bring a median of 9 prior ultras and a mean of 17.67 (n = 183,544; none missing). The middle half is 3 to 21 and the maximum is 1,454. 11,986 finishers (6.53\%) have 0 prior ultras; the 99th percentile is 130, and 14,546 are unusually high (above 48).
+
+\paragraph{Sub-question 4.} Average past placement has a median of 0.4386 and a mean of 0.4444 (n = 170,630; 12,914 missing, 7.04\%). It ranges from 0.0018 to 1, the middle half is 0.27 to 0.61, and there are no unusual values.
+
+\paragraph{Sub-question 5.} Runners with a lower (better) average past placement finished faster (Figure~\ref{fig:fig05}): r = 0.31 (n = 170,627), and the median finish time rises from 22.16 hours in the best tenth (n = 8,858) to 29.60 hours in the worst (n = 2,620). Since avg past pct doesn't know how many prior ultras someone has done, just to record the average, depending on the amount of prior ultras that this statistic is based off of will determine how solid or shaky this can be. With r=0.31 this is a moderately strong association with finish time.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig05_finish_by_avg_past_placement}
+\caption{Median finish time by tenth of average past placement.}
+\label{fig:fig05}
+\end{figure}
+
+
+\paragraph{Sub-question 6.} Finish time barely moves with the number of prior ultras overall: r = −0.05 (n = 183,540). My interpretation is that this is due to prior ultras not being associated with how you place; you can be a ``back of the pack'' runner that has completed 10-24 ultras. 10-24 prior ultras has more association with finishing in the top-half than it does your finish time.
+
+\paragraph{Sub-question 7.} Top-half finishers were younger (Figure~\ref{fig:fig07}): median age 41 (n = 89,821) against 44 for the rest (n = 91,142). The gap holds for men (41 against 45) and for women (40 against 43). Checking whether experience explains it, ``it does not explain the age gap''; checking by gender, the difference between men and women is ``very similar to where it does not explain the age gap''. My take is that younger racers may just have a physical acuity that dominates the 3 year age gap.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig07_age_by_top_half_and_gender}
+\caption{Age of top-half finishers and the rest, for all finishers, men and women.}
+\label{fig:fig07}
+\end{figure}
+
+
+\paragraph{Sub-question 8.} The share in the top half rises with prior ultras and then falls (Figure~\ref{fig:fig08}): 38.79\% at 0 prior ultras (n = 11,985), a peak of 53.31\% at 10–24 (n = 51,141), and 46.74\% at 50 or more (n = 14,085). My take is that experience is gained to where racers naturally fall in the top half more often, but due to not placing, on avg, closer to 1st place, purely prior ultras cannot associate strongly with top-half at all \#'s of prior ultras.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig08_top_half_by_prior_ultras}
+\caption{Share of finishers in the top half by number of prior ultras.}
+\label{fig:fig08}
+\end{figure}
+
+
+\paragraph{Sub-question 9.} The drop in median finish time with more prior ultras is largest for younger runners and nearly gone for the oldest (Figure~\ref{fig:fig09}): under 30, from 28.38 hours at 0 prior ultras to 25.11 hours at 25–49 (a 3.27-hour drop); 30–39, 28.28 to 25.63 hours (2.65); 40–49, 28.62 to 26.84 hours (1.78); 50–59, 28.85 to 28.17 hours (0.68); 60 and over, 28.99 to 28.85 hours (0.14).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig09_finish_by_prior_ultras_and_age}
+\caption{Median finish time by number of prior ultras, for each age group.}
+\label{fig:fig09}
+\end{figure}
+
+
+\paragraph{Sub-question 10.} The median finish time rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s. ``everyone got slower even same races'', and ``the field didn't just widen''. My take is that races developed over time to require safer routes, safer culture was standardized. This median finish time has lengthened across older races over time as well as newer races that have came out since, this is not a new race phenomenon.
+
+\paragraph{Sub-question 11.} Finishers missing an average past placement were less often in the top half (Figure~\ref{fig:fig11}): 38.88\% (n = 12,913) against 50.27\% (n = 170,627). Finishers missing an age: 37.64\% (n = 2,577) against 49.64\% (n = 180,963). With avg past pct explaining a strong association with finish time and top half placement, I understand why there's a correlation with missing values in avg past pct and top half finishing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig11_missing_vs_not}
+\caption{Finish time and top-half share for finishers missing a value and the rest.}
+\label{fig:fig11}
+\end{figure}
+
+
+\paragraph{Sub-question 12.} Of the variables that are not built from each other, average past placement and top half move together most strongly, r = −0.51 (n = 170,627) (Figure~\ref{fig:fig12}, the correlation matrix).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig12_correlation_heatmap}
+\caption{Correlation matrix of the targets and predictors, with the rows behind each pair.}
+\label{fig:fig12}
+\end{figure}

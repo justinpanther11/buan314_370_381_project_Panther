@@ -31,10 +31,6 @@ Predictive: When a runner signs up for a 100 mile race, they can use only their 
 
 
 
-Predictive: When a runner signs up for a 100 mile race, they can use only their own history from earlier calendar years (# of prior ultras, # of prior 100 milers, avg prior placing, age) to run a regression to predict finish time in hours and to predict the yes/no target of finishing in the top half. Why this is valuable to a runner is because they can be strategic on when to tell their crew to be at specific aid stations, how to pace themselves and when to pack their light going into the night, how long until they need to charge their light on the run or swap light batteries. Why it's valuable for the yes/no target of top half is because they can choose to compete or just finish strong. One row is an athlete\_id + race\_id (2 variables, a composite key) and the population is race finishes (183,544) in 100 mile races from 1870 to 2022 worldwide.
-
-
-
 Prescriptive: The runner can determine the number of ultras that should be performed before going into any 100 miler, this will minimize finish time (in hours), the limit is 5 ultras per year to avoid injury. This is valuable for a runner so they can plan accordingly and sign up for the # of ultras that the data states will bring down finish time prior to attending a 100 miler to minimize finish time. one row being an athlete\_id+race\_id (2 variables-composite key) and the population is race finishes (183,544) in 100 mile races from 1870 to 2022 worldwide.
 
 ## 2\. Data
@@ -174,7 +170,7 @@ Most ultras but slowest predicted finish time and lowest top half probability, e
 
 Case IV:
 
-Repeat 100-mile winner, second fast predicted finish and second highest top half probability. 
+Repeat 100-mile winner, second fast predicted finish and second highest top half probability.
 
 
 
@@ -216,10 +212,10 @@ Runners should focus on their avg past pct, rather than focusing on the number o
 
 ## 7\. Limitations
 
-* Age gap (sub-question 7): top-half finishers were about 3 years younger, and the data cannot say why. Checking experience, "it does not explain the age gap"; checking gender, it is "very similar to where it does not explain the age gap". Top half finishers were three years younger than bottom half finishers. After examining prior ultras and gender, neither appears to explain the age gap. The data I have available cannot establish why younger runner performed better than older runners. 
-* Finish times over time (sub-question 10): the median rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s, and the data cannot say why: "everyone got slower even same races" and "the field didn't just widen". 
+* Age gap (sub-question 7): top-half finishers were about 3 years younger, and the data cannot say why. Checking experience, "it does not explain the age gap"; checking gender, it is "very similar to where it does not explain the age gap". Top half finishers were three years younger than bottom half finishers. After examining prior ultras and gender, neither appears to explain the age gap. The data I have available cannot establish why younger runner performed better than older runners.
+* Finish times over time (sub-question 10): the median rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s, and the data cannot say why: "everyone got slower even same races" and "the field didn't just widen".
 
-Coverage: The dataset covers 183,544 recorded 100-mile finishes from 1870-2022 in the world. 
+Coverage: The dataset covers 183,544 recorded 100-mile finishes from 1870-2022 in the world.
 
 Missing: Runners who did not finish their races are not included in the dataset. Although the dataset contains 11,986 finishers with zero prior ultras, these observations were excluded from the predictive models because they did not have an average prior placement.
 

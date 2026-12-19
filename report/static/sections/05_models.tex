@@ -1,0 +1,129 @@
+\section{Predictive models}
+
+Prediction is made: when the runner signs up for the race, before it starts.
+
+\subsection{Model 1: finish time}
+
+\begin{enumerate}
+\item Average past placement (0 = first, 1 = last)
+\begin{itemize}
+\item Why I believe this predictor will matter is because taking the average on how you've done over all past races will average out the reliability of that placement and grow to be stronger as the number of races increase.
+\item Direction (higher average past placement → finish time goes up / down): lower avg past placement means lower finish time.
+\end{itemize}
+\item Age (years, in the race year)
+\begin{itemize}
+% JUSTIN: unclear, and section 4 gives the top-half median age as 41: "the median age for top half was 3 years was 43".
+\item Why I believe this predictor will matter is because as we have seen the median age for top half was 3 years was 43 this will provide significant information
+\item Direction (older → finish time goes up / down): older you get i believe finish time went up
+\end{itemize}
+\item Prior ultras (count from earlier calendar years)
+\begin{itemize}
+\item Why I believe this predictor will matter is because as you increase your \# of prior ultras, your experience will increase, thus contributing to your finish time but as we've seen before it is not 100\% a cause for a faster time, avg past placement is more of a correlation but prior ultras will provide us some statistical significance.
+\item Direction (more prior ultras → finish time goes up / down): more prior ultras=finish time goes down
+\end{itemize}
+\item Gender: Women's mean finish is 28.94 h (n = 34,770), men's is 28.67 h (n = 148,770). I added gender to the finish-time model for two reasons: to keep both models using the same predictors, and to separate what gender accounts for from what average past placement accounts for when comparing to finish times, since the two move together (r = 0.20, n = 170,630). Even though gender's own association with finish time is small (r = 0.015, n = 183,540), holding it fixed changed the picture: women's raw mean finish time was 0.27 hours slower than men's, but with the other predictors held fixed, the model puts women 0.72 hours faster.
+\end{enumerate}
+\begin{enumerate}
+\item Holding the other predictors fixed, a runner with a past average placement 0.1 higher (worse) is predicted to finish about 0.97 hours longer.
+\item Holding the other predictors fixed, each additional year of age correlates with a predicted finish time increase of approximately 0.05 hours (3 minutes).
+\item Holding the other predictors fixed, each prior ultra run is associated with a predicted finish time about 0.01 hours shorter, so 10 more prior ultras are associated with a predicted finish about 8 minutes faster.
+\item Holding the other predictors fixed, women are predicted to finish approximately 0.72 hours faster than men.
+\item The model accounts for about 10.5\% of the variation in finish times (R² = 0.105) across 169,262 instances, with a typical prediction error (RMSE) of around 6.55 hours.
+\end{enumerate}
+
+% JUSTIN: the fitted equation (Equation~\ref{eq:model1}), Table~\ref{tab:model1_estimates}, Table~\ref{tab:model_fit} and Figures~\ref{fig:model1_pva} and~\ref{fig:model1_err} are placed here but not yet mentioned in your text; add a mention or tell me to remove it.
+
+\input{tables/model1_equation}
+
+\input{tables/model1_estimates}
+
+\input{tables/model_fit}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/model1_predicted_vs_actual}
+\caption{Model 1: predicted against actual finish time.}
+\label{fig:model1_pva}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/model1_errors_vs_predicted}
+\caption{Model 1: prediction errors against predicted finish time.}
+\label{fig:model1_err}
+\end{figure}
+
+
+\subsection{Model 2: top half}
+
+\begin{enumerate}
+\item Average past placement (0 = first, 1 = last)
+\begin{itemize}
+\item Why I believe this predictor will matter is because the average past placement shows how consistent someone ended up in the top half based off of the amount of prior ultras they participated in, the more prior ultras they completed merged with how they did, can paint a picture more and more reliably of the probability of them being in the top-half next race.
+\item Direction (higher average past placement → chance of top half goes up / down): lower avg past placement correlates with chance of top half going up.
+\end{itemize}
+\item Age (years, in the race year)
+\begin{itemize}
+\item Why I believe this predictor will matter is because age as it goes up has caused finish times to go up, with an R=0.10 for finish time and =-0.17 for age and top-half.
+\item Direction (older → chance of top half goes up / down): the older you are the chances of being in the top half go down, it is a weak negative relationship
+\end{itemize}
+\item Prior ultras (count from earlier calendar years)
+\begin{itemize}
+\item Why I believe this predictor will matter is because besides the R=-0.05 with prior ultras and finish time and =-0.002 with top-half and prior ultras, when you analyze prior ultras by groups, you see that there is a relationship. top-half share went from 38.79\% at 0 prior ultras (n = 11,985) up to 53.31\% at 10–24 (n = 51,141), then down to 46.74\% at 50+ (n = 14,085) so this explains the almost canceled out R value.
+\item Direction (more prior ultras → chance of top half goes up / down): as the number of ultras go up, the finish time and chances of top half go up in the 10-24 prior ultras range mostly but then lower when reaching 50+, so it is a curve.
+\end{itemize}
+\item Gender (categorical: women compared with men)
+\begin{itemize}
+\item Why I believe this predictor will matter is because men held 148,770 racers and females held 34,770 racers for 100 milers. With the smaller sample size, r shrinks even though men's top-half was 52.03\% , females top-half was 38.49\%, a −13.55 point difference. Its important because gender moves with avg past placement r = 0.20, n = 170,630.
+% JUSTIN: unclear to me: "It's only negative for females and positive for males because ...".
+\item Direction (women compared with men → chance of top half goes up / down): Coded 1 = female, 0 = male. with finish time: r = 0.015 (n = 183,540), with top half: r = −0.11 (n = 183,540) It's only negative for females and positive for males because males and negative for top half females because females and non-top-half was coded 1.
+\end{itemize}
+\end{enumerate}
+\begin{enumerate}
+\item Holding other predictors constant, an average past placement 0.1 higher correlates with an 11.2 percentage point decrease in predicted probability for the top half.
+\item Holding the other predictors fixed, each additional year of age is associated with a 0.5 percentage point lower probability.
+\item Holding the other predictors fixed, each extra prior ultra is associated with a minimally higher probability, about 0.02 percentage points.
+\item Holding the other predictors fixed, women have a 2 percentage point lower predicted probability of finishing in the top half compared to men. The model achieved a 72.72\% classification accuracy on 169,262 rows at the 0.5 cutoff, outperforming a baseline of 50.33\% from always guessing the top half, though its performance on new runners may vary.
+\end{enumerate}
+Model 2's predicted probabilities ranged from −0.27 to 1.11; 4,195 predictions (2.48\%) fell below 0 and 1,706 (1.01\%) above 1, out of 169,262. They were reported as the model gave them, not capped
+
+% JUSTIN: the fitted equation (Equation~\ref{eq:model2}), Table~\ref{tab:model2_estimates}, Table~\ref{tab:model2_classification} and Figure~\ref{fig:model2_prob} are placed here but not yet mentioned in your text; add a mention or tell me to remove it.
+
+\input{tables/model2_equation}
+
+\input{tables/model2_estimates}
+
+\input{tables/model2_classification}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/model2_predicted_probability}
+\caption{Model 2: predicted probability of the top half, by what actually happened.}
+\label{fig:model2_prob}
+\end{figure}
+
+
+\subsection{Scenario predictions}
+
+All four cases are inside the range of the data (Table~\ref{tab:scenario_predictions}). Case 1, a newer ultrarunner (average past placement 0.15, age 28, 1 prior ultra, male): 25.32 hours, 0.91 chance of the top half. Case 2, an experienced runner (0.30, 40, 15, female): 26.44 hours, 0.66. Case 3, a veteran (0.45, 55, 60, male): 28.73 hours, 0.45. Case 4, a repeat 100-mile winner (0.23, 44, 7, female): 26.11 hours, 0.72.
+
+My take is:
+
+\paragraph{Case I.}
+
+Despite having only one ultra under their belt, the runner has the fastest predicted time for finishing. This is also not surprising due to younger age,  and strong avg prior placement.
+
+\paragraph{Case II.}
+
+The runner has more experience than Case I but slower predicted finish time and lower top half probability.
+
+\paragraph{Case III.}
+
+Most ultras but slowest predicted finish time and lowest top half probability, experience is not translating to best performer.
+
+\paragraph{Case IV.}
+
+Repeat 100-mile winner, second fast predicted finish and second highest top half probability.
+
+\input{tables/scenario_predictions}

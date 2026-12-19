@@ -1,0 +1,25 @@
+\section{Findings and recommendations}
+
+\subsection*{Findings:(Descriptive)}
+
+Average prior pct was the strongest association of performance. Runners with better historical placement generally had faster finish times and they had a better chance of finishing in the top half. Runners in the best tenth of avg past pct had a median finish time of 22.16 hours, compared to 29.60 hrs for the worst tenth. That is a difference of 7.44 hrs. Ag ehad a weaker relationship with performance. Top half finishers had a median age of 41, compared to 44 for non top half. The number of prior ultras had almost no linear correlation with top half placing, the relationship was non-linear. The relationship was by group: 0 prior ultras(38.79\% top half), 10-24 prior ultras(53.31\% top half), and 50+ prior ultras(46.74\% top half).
+
+\subsection*{Findings (Predictive)}
+
+\begin{tabular}{ll}
+Average prior placement and finish time & 0.97 hours slower \\
+Avg prior pct and top half & 11.2 percentage points lower \\
+Age and finish time & 0.05 hours slower \\
+Age and top half & 0.5 percentage points lower \\
+Number of prior ultras & Association with top half and finish time negligible \\
+\end{tabular}
+
+Model 1 R\textsuperscript{2}=0.105, RMSE 6.55 hours, model explained 10.5\% of the variation in finish times. There is a high prediction error, which could limit how useful it is to the end user.
+
+Model 2 accuracy is 72.7\%, with a baseline accuracy of 50.3\%, that is a 22.4 percentage point increase, or a 44.53\% growth of accuracy! Model 2 shows a significant imporvement and could help runners establish goals (i.e. whether they should compete or more so participate in the race).
+
+Both models have limitations when predicting finish times and top half for runners with zero prior ultras.
+
+\subsection*{Recommendations}
+
+Runners should focus on their avg past pct, rather than focusing on the number of ultras they complete. With an RMSE of 6.55 hrs, it provides limited accuracy on finish time, and on when you will arrive to aid stations. Runners should use predicted finish times for general planning and also look at historical split times for aid stations, this should give helpful insight to crews that must be at different aid stations support the runner while also providing the right gear at the right station (i.e. headlamp, rain jacket, warming layers).

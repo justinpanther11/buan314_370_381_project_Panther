@@ -4310,3 +4310,122 @@ What the AI did: checked that the saved file matches the paste and that every se
 Files changed: documentation/report_draft.md (my writing), documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 217 - December 18, 2026 - Prompt 10.1: typeset my draft
+
+My prompt (word for word):
+Context: My draft of the report text is in [documentation/report_draft.md.], with a heading for each required section. The figures are in output/figures and the tables in output/tables.
+
+Ask: Build a LaTeX project in report/static: a main file, one file per section, a bibliography file with the data citation, and copies of the figures it uses. Number and caption every figure and table and refer to each one in the text where I mention it. Build the tables directly from the files in output/tables. Put the codebook and wrangling log in the appendices.
+
+Constraints: Use my sentences as written. Mark anything you think is unclear with a comment for me; do not rewrite it. Type no number by hand. Use only packages available on Overleaf. No code listings anywhere in the report.
+
+Verify: List every figure and table with the place in the text that refers to it, and anything in my draft you could not place.
+
+What the AI did: built report/static with main.tex (title page, contents, sections, references, appendices A to C), one .tex file per section holding my draft sentences as written (only LaTeX formatting added), references.bib with the data citation from documentation/data_provenance.md, and scripts/27_report_tables.py, which builds the 8 tables and 2 model equations from output/tables, documentation/codebook.md and documentation/wrangling_log.md and copies the 9 figures the report uses. My mentions such as (Figure 5) became numbered cross-references. Notes for me are LaTeX comments starting with "% JUSTIN:". The script was not run in the project yet; I run it. Added it to the README script table.
+
+Results: 6 figures and 3 tables are referred to where I mention them; 3 figures, 5 tables and both equations are placed but not yet mentioned in my text (flagged). Not placed: the fig12 dot chart (correlations with targets). The executive summary is 333 words against the course limit of 250 (flagged).
+
+Files changed: report/static/main.tex, report/static/references.bib, report/static/sections/ (10 files), scripts/27_report_tables.py, README.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 218 - December 18, 2026 - Prompt 10.1: duplicate removed
+
+My prompt (word for word): take the preditice statment duplicate out now, then we'll run the code and do you need my overleaf account of will i be pasting code into a new project?
+
+What the AI did: removed the second, identical copy of the Predictive problem statement from documentation/report_draft.md and rebuilt report/static/sections/01_business_problem.tex from the draft (one Predictive statement left; the flag comment is gone). Answered that no Overleaf account access is needed: I upload a zip of report/static as a new project.
+
+Files changed: documentation/report_draft.md, report/static/sections/01_business_problem.tex, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 218 - December 18, 2026 - Prompt 10.1: duplicate removed
+
+My prompt (word for word): take the preditice statment duplicate out now, then we'll run the code and do you need my overleaf account of will i be pasting code into a new project?
+
+What the AI did: removed the second, identical copy of the Predictive problem statement from documentation/report_draft.md and rebuilt report/static/sections/01_business_problem.tex from the draft (one Predictive statement left; the flag comment is gone). Answered that no Overleaf account access is needed: I upload a zip of report/static as a new project.
+
+Files changed: documentation/report_draft.md, report/static/sections/01_business_problem.tex, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 219 - December 18, 2026 - Prompt 10.1: references
+
+My prompt (word for word): fix the reference section first then ill do it
+
+What the AI did: added to report/static/references.bib, from documentation/sources.md and documentation/software_versions.txt, the study describing where the data came from (Thuany et al., 2025; details from the DOI record), DUV Ultra Marathon Statistics (spot checks and race-name checks), the Wikipedia page for the 100-mile record behind the 11-hour minimum, Python and its packages, and Claude Code; listed all six in the References section of main.tex and removed the flag comment.
+
+Files changed: report/static/references.bib, report/static/main.tex, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 220 - December 18, 2026 - Prompt 10.1: tables built
+
+My message (word for word): done
+
+What the AI did: read the run of scripts/27_report_tables.py (10 table files written, 9 figures copied); checked that every file the report inputs exists and every cross-reference has a target (22 labels, none missing); zipped report/static (35 files) into scratch/overleaf_static_report.zip for upload to Overleaf.
+
+Files changed: report/static/tables/ (10 files), report/static/figures/ (9 files), scratch/overleaf_static_report.zip (not on GitHub), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 221 - December 18, 2026 - Prompt 10.1: first Overleaf compile
+
+My message (word for word): (a screenshot of the Overleaf project and the compiled PDF, overleaf_static_report no 1.pdf)
+
+What the AI did: confirmed the project compiled (27 pages, title page shown); the 3 warnings on lines 24, 27 and 28 of main.tex are LaTeX saying those characters were already defined, so those 3 lines were removed from report/static/main.tex (the same 3 lines to delete in Overleaf). Could not read the PDF pages without a PDF reader package; asked to install one.
+
+Files changed: report/static/main.tex, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 222 - December 18, 2026 - Prompt 10.1: PDF checked
+
+My message (word for word): Install pypdf
+
+What the AI did: installed pypdf (asked first; it is used only to read the compiled PDF, not by any project script) and read overleaf_static_report no 1.pdf page by page. 27 pages: title 1, executive summary 2, contents 3, sections 1 to 8 on pages 4 to 20 (17 pages), references 21, appendices 22 to 27. The course aims for 10 to 14 pages before the references and appendices. Pages 14, 15 and 17 hold little but a figure, because every figure is printed at full page width.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 223 - December 18, 2026 - Prompt 10.1: figures shrunk
+
+My message (word for word): Shrink the figures
+
+What the AI did: set all 9 figures to 70% of the text width (they were full width) in report/static/sections/04_exploratory.tex (6 figures) and 05_models.tex (3 figures), to bring the body toward the course's 10 to 14 pages. No words changed.
+
+Files changed: report/static/sections/04_exploratory.tex, report/static/sections/05_models.tex, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 224 - December 18, 2026 - Prompt 10.1: second Overleaf compile
+
+My message (word for word): (the recompiled PDF, overleaf_static_report.pdf)
+
+What the AI did: read the new PDF page by page. 26 pages (was 27): title 1, executive summary 2, contents 3, sections 1 to 8 on pages 4 to 19 (16 pages, was 17), references 20, appendices 21 to 26.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 225 - December 18, 2026 - Prompt 10.1: done
+
+My message (word for word): Leave it as is
+
+What the AI did: kept the layout as compiled (26 pages, body 16 pages); committed and pushed the Prompt 10.1 work after checking that no file is over 50 MB.
+
+Files changed: documentation/prompt_log.md
+
+Notes:

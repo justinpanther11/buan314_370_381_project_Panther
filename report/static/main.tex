@@ -1,0 +1,83 @@
+% Ready for 100? Static report. Compile in Overleaf with pdfLaTeX (the default).
+% Text: Justin Panther's own words, from documentation/report_draft.md.
+% Tables, equations and figure copies: written by scripts/27_report_tables.py from output/tables and output/figures.
+% Lines starting with "% JUSTIN:" are notes for Justin; they do not print.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[round]{natbib}
+\usepackage{newunicodechar}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% characters in the draft that pdfLaTeX needs spelled out
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ---------------------------------------------------------------- title page
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Ready for 100?\par}
+\vspace{0.6cm}
+{\Large How age, prior ultras and past placing relate to 100-mile ultramarathon results\par}
+\vspace{2cm}
+{\large Justin Panther\par}
+\vspace{0.3cm}
+BUAN 314-370 · University of San Diego · Fall 2026\par
+\vspace{2cm}
+Repository: \url{https://github.com/justinpanther11/buan314_370_381_project_Panther}\par
+\vspace{0.2cm}
+Interactive report: to come\par
+% JUSTIN: add the interactive report address here once it exists (Part 11).
+\end{titlepage}
+
+\input{sections/00_summary}
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{sections/01_business_problem}
+\input{sections/02_data}
+\input{sections/03_preparing}
+\input{sections/04_exploratory}
+\input{sections/05_models}
+\input{sections/06_findings}
+\input{sections/07_limitations}
+\input{sections/08_next_steps}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\nocite{villiger2023,thuany2025,duv,sorokin,python,claude}
+
+\clearpage
+\appendix
+\section{Codebook}\label{app:codebook}
+Every variable in the processed file \texttt{data/processed/hundred\_mile\_finishes.csv}, from \texttt{documentation/codebook.md} (Table~\ref{tab:codebook}).
+\input{tables/codebook}
+
+\clearpage
+\section{Wrangling log}\label{app:wrangling}
+Every cleaning step in the order it was applied, from \texttt{documentation/wrangling\_log.md} (Table~\ref{tab:wrangling_log}).
+\input{tables/wrangling_log}
+
+\clearpage
+\input{sections/appendix_c_ai_use}
+
+\end{document}

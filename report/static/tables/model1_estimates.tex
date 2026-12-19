@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Model 1: finish time in hours. Ordinary least squares on the 169,262 rows with every model value known (14,282 rows left out).}
+\label{tab:model1_estimates}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Predictor & Estimate & Standard error & $t$ & $p$-value \\
+\midrule
+Intercept & 22.5056 & 0.0808 & 278.41 & $<$0.001 \\
+Average past placement (0 = first, 1 = last) & 9.6844 & 0.0761 & 127.25 & $<$0.001 \\
+Age (years) & 0.0488 & 0.0019 & 25.64 & $<$0.001 \\
+Prior ultras (count) & -0.0136 & 0.0006 & -23.49 & $<$0.001 \\
+Female (1 = female, 0 = male) & -0.7218 & 0.0415 & -17.38 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

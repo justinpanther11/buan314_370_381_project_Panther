@@ -47,7 +47,7 @@ You need only Python installed.
 4. Run the master script: `py run_all.py` (Mac/Linux: `python3 run_all.py`).
 5. Find the results in `output/tables`, `output/figures` and `documentation/`; the list of every file the run wrote is in `output/run_all_report.txt`.
 
-**Expected run time:** about 19 minutes (18.7 minutes, 1,120 s, on a Windows laptop on December 17, 2026, 28 steps, with the raw file already downloaded). The first run also downloads about 830 MB, which adds time depending on the connection. The slowest step is 12_cleaning_plan_counts.py (about 4.7 minutes).
+**Expected run time:** about 19 minutes (18.7 minutes, 1,120 s, on a Windows laptop on December 17, 2026, 28 steps, before 27_report_tables.py was added; with the raw file already downloaded). The first run also downloads about 830 MB, which adds time depending on the connection. The slowest step is 12_cleaning_plan_counts.py (about 4.7 minutes).
 
 ## Folder map
 
@@ -57,7 +57,7 @@ requirements.txt      Python packages and versions
 data/
   raw/                downloaded data, never changed (not in the repository; step 01 gets it)
   processed/          hundred_mile_finishes.csv, written by step 13
-scripts/              numbered steps 01-26, plus project_style.py and view_tables.py
+scripts/              numbered steps 01-27, plus project_style.py and view_tables.py
 output/
   tables/             every summary table and model result (CSV)
   figures/            every figure (PNG and PDF)
@@ -101,7 +101,8 @@ Run order is the step number; the master script runs them in this order. "Raw" i
 | 25 | 24_explorer_table.py | Summary table for the explorer in the HTML report. | Processed | output/tables/explorer_summary.csv | pandas, numpy |
 | 26 | 25_predictor_candidates.py | Evidence for candidate predictors (fits nothing). | Processed | output/tables/p8_1a, p8_1b | pandas |
 | 27 | 26_models.py | Model 1 (finish time) and Model 2 (top half, linear probability model), ordinary linear regression on all usable rows; scenario predictions. | Processed, codebook | output/tables/model1_*, model2_*, scenario_predictions.csv; output/figures/model1_*, model2_* (PNG, PDF) | pandas, numpy, matplotlib, statsmodels |
-| 28 | view_tables.py (helper) | Writes every table into one text file for reading. | Processed, output/tables | output/all_tables.txt | pandas |
+| 28 | 27_report_tables.py | Tables, model equations and figure copies for the LaTeX report, read from the saved files. | output/tables, output/figures, codebook, wrangling log | report/static/tables, report/static/figures | pandas |
+| 29 | view_tables.py (helper) | Writes every table into one text file for reading. | Processed, output/tables | output/all_tables.txt | pandas |
 
 ## AI-use statement
 

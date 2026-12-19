@@ -1,0 +1,21 @@
+\section{Limitations}
+
+% JUSTIN: the age-gap bullet makes the same point twice in a row (your quote, then the same in new words); keep one if you want it shorter.
+
+\begin{itemize}
+
+\item Age gap (sub-question 7): top-half finishers were about 3 years younger, and the data cannot say why. Checking experience, ``it does not explain the age gap''; checking gender, it is ``very similar to where it does not explain the age gap''. Top half finishers were three years younger than bottom half finishers. After examining prior ultras and gender, neither appears to explain the age gap. The data I have available cannot establish why younger runner performed better than older runners.
+
+\item Finish times over time (sub-question 10): the median rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s, and the data cannot say why: ``everyone got slower even same races'' and ``the field didn't just widen''.
+
+\end{itemize}
+
+\paragraph{Coverage.} The dataset covers 183,544 recorded 100-mile finishes from 1870-2022 in the world.
+
+\paragraph{Missing.} Runners who did not finish their races are not included in the dataset. Although the dataset contains 11,986 finishers with zero prior ultras, these observations were excluded from the predictive models because they did not have an average prior placement.
+
+\paragraph{Measurement.} A single athlete\_id may be associated with 2 different individuals, which would affect the accuracy of prior race experience.
+
+\paragraph{Causation.} We have identified relationship in this project, not cause and effect.
+
+Both predictive models were evaluated on the same 169,262 observations they were fitted on, meaning their performance may be worse when predicting outcomes for new runners.
