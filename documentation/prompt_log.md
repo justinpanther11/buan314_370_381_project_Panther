@@ -4516,3 +4516,17 @@ What the AI did: the GitHub command-line tool is not installed, so I created the
 Files changed: README.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 232 - December 18, 2026 - Part 10: compiled PDF saved
+
+My messages (word for word):
+ok so what do i do off record
+dont i already have that? reply short off record
+(then the recompiled PDF, overleaf_static_report (1).pdf)
+
+What the AI did: checked the PDF: 26 pages, with both Prompt 10.2 fixes (41 and 44.47%) and neither old number. Copied it to report/static_report.pdf (course step: copy the PDF into report/), committed and pushed.
+
+Files changed: report/static_report.pdf, documentation/prompt_log.md
+
+Notes:
