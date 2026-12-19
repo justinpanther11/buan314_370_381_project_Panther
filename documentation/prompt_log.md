@@ -4610,3 +4610,33 @@ What the AI did: the shortening blank was left unfilled, so it was treated as no
 Files changed: docs/index.html, scripts/28_page_data.py, output/page_data.json, documentation/wrangling_log.md, README.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 238 - December 19, 2026 - Part 11: Prompt 11.3, Figure 3 rebuilt in the page
+
+My prompt (word for word):
+Context: Figure [3] of my report shows [share of finishers in the top half by number of prior ultras]; the prototype is in output/figures. In the page it will be [NTERACTIVE: the runners can explore the relationship between experience and performance the reader can hover over each bar to see the number of prior ultras, percentage of top half andnumber of observations in that group]. Its data are already in the page's data block.
+
+Ask: Rebuild this figure in its placeholder using the page's own CSS and JavaScript, so that it shows the same data in the same form as the prototype, and add the interaction if one is planned. Give it a title that states my finding: [Top-half finish rates peak at 10-24 prior ultras before declining], with labeled axes, units, a legend and a caption with the source and the number of rows. x axis: # of prior ultras completed, y-axis: share of finishers in the top half (%), legend: dark green will be highest share, and a dashed line represents overall top share half of 49.47%
+Caption: Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on 183,540 race finishes with a known top-half value
+
+Constraints: No charting library and no image file. Any text shown on hover uses the codebook labels and units with sensibly rounded numbers, never raw variable names. Same colors as the prototype. Change nothing else on the page.
+
+Verify: Show the prototype and the page version side by side. Tell me three values to read off the page version and what each should be, taken from the processed data and not from the page.
+
+What the AI did: replaced the Figure 3 placeholder in docs/index.html with a bar chart drawn as SVG by the page's own JavaScript from the data block (fig08): same form and colors as the prototype (light olive bars, the highest share in dark olive, values on the bars, dashed all-finishers line, the +14.52 and -6.57 point brackets, finishers under each group, bars from 0). Added Justin's title, axis titles, a legend (share, highest share, dashed all-finishers line at 49.47%) and caption (with the figure name in front and the rows filled from the data block). Hover, tap or keyboard focus on a bar shows a box with the codebook label and unit for prior ultras, the share in the top half to 2 decimals and the finishers in the top half of the group's total. At phone width the in-chart all-finishers label is left to the legend and the axis note wraps. Checked in the browser pane: no console errors, no sideways scrolling at 375 px. Made a side-by-side image of the prototype and the page version (scratch/fig3_side_by_side.png, not on GitHub). Gave three values to check, from output/tables/fig08_summary.csv (written from the processed data by scripts/23_figures.py).
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 239 - December 19, 2026 - Part 11: Figure 3 checked
+
+My message (word for word): They match, commit
+
+What the AI did: committed and pushed the Figure 3 rebuild and this log.
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:
