@@ -4287,3 +4287,26 @@ What the AI did: checked the saved file matches the paste; committed and pushed 
 Files changed: documentation/report_draft.md (my writing), documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 215 - December 18, 2026 - Part 10: scenario predictions put back in section 5
+
+My message (word for word): put the scenario predictions in there with the 4 cases and my take is... if you wish to format it that way, and then i will work on section 7 then we'll be good
+
+What the AI did: added a "Scenario predictions" heading to the end of section 5 of documentation/report_draft.md with the four cases and their predictions from output/tables/scenario_predictions.csv (25.32 h and 0.91; 26.44 h and 0.66; 28.73 h and 0.45; 26.11 h and 0.72; all inside the range of the data), followed by "My take is..." for me to finish. Nothing else in the file changed.
+
+Files changed: documentation/report_draft.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 216 - December 18, 2026 - Part 10: draft complete and committed
+
+My message (word for word): Commit after you give the green check and let me know when it is a good time to compact
+(Sent with a paste of my whole draft; the draft as pasted is the saved documentation/report_draft.md committed with this entry, so it is not copied here.)
+
+What the AI did: checked that the saved file matches the paste and that every section the course requires now has content, including the two section 7 items flagged in Entry 214 (models judged on the rows they were fitted to; first-timers in the data but left out of the models); committed and pushed; said that after this commit is a good point to compact.
+
+Files changed: documentation/report_draft.md (my writing), documentation/prompt_log.md
+
+Notes:

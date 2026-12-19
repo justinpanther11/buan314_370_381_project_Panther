@@ -55,7 +55,7 @@ Sub-question 3. Finishers bring a median of 9 prior ultras and a mean of 17.67 (
 
 Sub-question 4. Average past placement has a median of 0.4386 and a mean of 0.4444 (n = 170,630; 12,914 missing, 7.04%). It ranges from 0.0018 to 1, the middle half is 0.27 to 0.61, and there are no unusual values.
 
-Sub-question 5. Runners with a lower (better) average past placement finished faster (Figure 5): r = 0.31 (n = 170,627), and the median finish time rises from 22.16 hours in the best tenth (n = 8,858) to 29.60 hours in the worst (n = 2,620). Since avg past pct doesn't know how many prior ultras someone has done, just to record the average, depending on the amount of prior ultras that this statistic is based off of will determine how solid or shaky this can be. With r=0.31 this is a moderately strong association with finish time. 
+Sub-question 5. Runners with a lower (better) average past placement finished faster (Figure 5): r = 0.31 (n = 170,627), and the median finish time rises from 22.16 hours in the best tenth (n = 8,858) to 29.60 hours in the worst (n = 2,620). Since avg past pct doesn't know how many prior ultras someone has done, just to record the average, depending on the amount of prior ultras that this statistic is based off of will determine how solid or shaky this can be. With r=0.31 this is a moderately strong association with finish time.
 
 
 
@@ -63,7 +63,7 @@ Sub-question 6. Finish time barely moves with the number of prior ultras overall
 
 
 
-Sub-question 7. Top-half finishers were younger (Figure 7): median age 41 (n = 89,821) against 44 for the rest (n = 91,142). The gap holds for men (41 against 45) and for women (40 against 43). Checking whether experience explains it, "it does not explain the age gap"; checking by gender, the difference between men and women is "very similar to where it does not explain the age gap". My take is that younger racers may just have a physical acuity that dominates the 3 year age gap. 
+Sub-question 7. Top-half finishers were younger (Figure 7): median age 41 (n = 89,821) against 44 for the rest (n = 91,142). The gap holds for men (41 against 45) and for women (40 against 43). Checking whether experience explains it, "it does not explain the age gap"; checking by gender, the difference between men and women is "very similar to where it does not explain the age gap". My take is that younger racers may just have a physical acuity that dominates the 3 year age gap.
 
 
 
@@ -71,7 +71,7 @@ Sub-question 8. The share in the top half rises with prior ultras and then falls
 
 
 
-Sub-question 9. The drop in median finish time with more prior ultras is largest for younger runners and nearly gone for the oldest (Figure 9): under 30, from 28.38 hours at 0 prior ultras to 25.11 hours at 25–49 (a 3.27-hour drop); 30–39, 28.28 to 25.63 hours (2.65); 40–49, 28.62 to 26.84 hours (1.78); 50–59, 28.85 to 28.17 hours (0.68); 60 and over, 28.99 to 28.85 hours (0.14). 
+Sub-question 9. The drop in median finish time with more prior ultras is largest for younger runners and nearly gone for the oldest (Figure 9): under 30, from 28.38 hours at 0 prior ultras to 25.11 hours at 25–49 (a 3.27-hour drop); 30–39, 28.28 to 25.63 hours (2.65); 40–49, 28.62 to 26.84 hours (1.78); 50–59, 28.85 to 28.17 hours (0.68); 60 and over, 28.99 to 28.85 hours (0.14).
 
 
 
@@ -79,11 +79,11 @@ Sub-question 10. The median finish time rose from 23.30 hours in the 1980s to 28
 
 
 
-Sub-question 11. Finishers missing an average past placement were less often in the top half (Figure 11): 38.88% (n = 12,913) against 50.27% (n = 170,627). Finishers missing an age: 37.64% (n = 2,577) against 49.64% (n = 180,963). With avg past pct explaining a strong association with finish time and top half placement, I understand why there's a correlation with missing values in avg past pct and top half finishing. 
+Sub-question 11. Finishers missing an average past placement were less often in the top half (Figure 11): 38.88% (n = 12,913) against 50.27% (n = 170,627). Finishers missing an age: 37.64% (n = 2,577) against 49.64% (n = 180,963). With avg past pct explaining a strong association with finish time and top half placement, I understand why there's a correlation with missing values in avg past pct and top half finishing.
 
 
 
-Sub-question 12. Of the variables that are not built from each other, average past placement and top half move together most strongly, r = −0.51 (n = 170,627) (Figure 12, the correlation matrix). 
+Sub-question 12. Of the variables that are not built from each other, average past placement and top half move together most strongly, r = −0.51 (n = 170,627) (Figure 12, the correlation matrix).
 
 
 
@@ -146,7 +146,37 @@ Sub-question 12. Of the variables that are not built from each other, average pa
 8. Holding the other predictors fixed, each extra prior ultra is associated with a minimally higher probability, about 0.02 percentage points.
 9. Holding the other predictors fixed, women have a 2 percentage point lower predicted probability of finishing in the top half compared to men. The model achieved a 72.72% classification accuracy on 169,262 rows at the 0.5 cutoff, outperforming a baseline of 50.33% from always guessing the top half, though its performance on new runners may vary.
 
-Model 2's predicted probabilities ranged from −0.27 to 1.11; 4,195 predictions (2.48%) fell below 0 and 1,706 (1.01%) above 1, out of 169,262. They were reported as the model gave them, not capped 
+Model 2's predicted probabilities ranged from −0.27 to 1.11; 4,195 predictions (2.48%) fell below 0 and 1,706 (1.01%) above 1, out of 169,262. They were reported as the model gave them, not capped
+
+### Scenario predictions
+
+All four cases are inside the range of the data (Table: scenario predictions). Case 1, a newer ultrarunner (average past placement 0.15, age 28, 1 prior ultra, male): 25.32 hours, 0.91 chance of the top half. Case 2, an experienced runner (0.30, 40, 15, female): 26.44 hours, 0.66. Case 3, a veteran (0.45, 55, 60, male): 28.73 hours, 0.45. Case 4, a repeat 100-mile winner (0.23, 44, 7, female): 26.11 hours, 0.72.
+
+My take is:
+
+Case I:
+
+Despite having only one ultra under their belt, the runner has the fastest predicted time for finishing. This is also not surprising due to younger age,  and strong avg prior placement.
+
+
+
+Case II:
+
+The runner has more experience than Case I but slower predicted finish time and lower top half probability.
+
+
+
+Case III:
+
+Most ultras but slowest predicted finish time and lowest top half probability, experience is not translating to best performer.
+
+
+
+Case IV:
+
+Repeat 100-mile winner, second fast predicted finish and second highest top half probability. 
+
+
 
 ## 6\. Findings and recommendations
 
@@ -162,19 +192,19 @@ Avg prior pct and top half:              11.2 percentage points lower
 
 
 
-Age and finish time:                     0.05 hours slower       
+Age and finish time:                     0.05 hours slower
 
 Age and top half:           	         0.5 percentage points lower
 
-Number of prior ultras:                  Association with top half and finish time negligible 	
+Number of prior ultras:                  Association with top half and finish time negligible
 
 
 
 Model 1 R^2=0.105, RMSE 6.55 hours, model explained 10.5% of the variation in finish times. There is a high prediction error, which could limit how useful it is to the end user.
 
-Model 2 accuracy is 72.7%, with a baseline accuracy of 50.3%, that is a 22.4 percentage point increase, or a 44.53% growth of accuracy! Model 2 shows a significant imporvement and could help runners establish goals (i.e. whether they should compete or more so participate in the race). 
+Model 2 accuracy is 72.7%, with a baseline accuracy of 50.3%, that is a 22.4 percentage point increase, or a 44.53% growth of accuracy! Model 2 shows a significant imporvement and could help runners establish goals (i.e. whether they should compete or more so participate in the race).
 
-Both models have limitations when predicting finish times and top half for runners with zero prior ultras. 
+Both models have limitations when predicting finish times and top half for runners with zero prior ultras.
 
 
 
@@ -186,16 +216,24 @@ Runners should focus on their avg past pct, rather than focusing on the number o
 
 ## 7\. Limitations
 
-\[My own words from the analysis, placed here at my request; the facts behind each are in documentation/limitations.md.]
+* Age gap (sub-question 7): top-half finishers were about 3 years younger, and the data cannot say why. Checking experience, "it does not explain the age gap"; checking gender, it is "very similar to where it does not explain the age gap". Top half finishers were three years younger than bottom half finishers. After examining prior ultras and gender, neither appears to explain the age gap. The data I have available cannot establish why younger runner performed better than older runners. 
+* Finish times over time (sub-question 10): the median rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s, and the data cannot say why: "everyone got slower even same races" and "the field didn't just widen". 
 
-* Age gap (sub-question 7): top-half finishers were about 3 years younger, and the data cannot say why. Checking experience, "it does not explain the age gap"; checking gender, it is "very similar to where it does not explain the age gap".
-* Finish times over time (sub-question 10): the median rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s, and the data cannot say why: "everyone got slower even same races" and "the field didn't just widen".
+Coverage: The dataset covers 183,544 recorded 100-mile finishes from 1870-2022 in the world. 
 
-\[Coverage, who is missing, measurement, what description cannot establish, and the fact that each model was judged on the rows it was fitted to.]
+Missing: Runners who did not finish their races are not included in the dataset. Although the dataset contains 11,986 finishers with zero prior ultras, these observations were excluded from the predictive models because they did not have an average prior placement.
+
+Measurement: A single athlete\_id may be associated with 2 different individuals, which would affect the accuracy of prior race experience.
+
+Causation: We have identified relationship in this project, not cause and effect.
+
+Both predictive models were evaluated on the same 169,262 observations they were fitted on, meaning their performance may be worse when predicting outcomes for new runners.
 
 ## 8\. Next steps
 
 The enxt step would be to do a prescriptive analysis to see how many ultramarathons a runner should complete before participating in a 100-mile race to minimize their finish time. The analysis would see how prior ultras , age, avg past pct, and prior 100's affect their finish time. We would have to include the number of ultras to complete before the race, with minimizing (optimizing) predicted finish time, with completing no more than 5 ultras per year. Even though descriptive analytics found that 10-24 prior ultras had the highest top half pct, it doesn't explain everything and it is not proof that completing this many will lead to a lower finish time. There are a lot more factors to consider.
+
+Ultimately we could try to test this model on a separate dataset and see how good it does at predicting future 100-milers.
 
 
 
