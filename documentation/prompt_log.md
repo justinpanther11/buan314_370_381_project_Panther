@@ -4502,3 +4502,17 @@ What the AI did: checked that no file is over 50 MB, then committed and pushed t
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 231 - December 18, 2026 - Part 10: report repository for Overleaf
+
+My messages (word for word):
+yes create it
+done, will i need to provide this link to my professor as well as the other github repo for my deliverable?
+(Before these, the course steps were pasted: create a second public repository, buan314-370-report-lastname, holding only the contents of report/static; link GitHub in Overleaf; import; sync with pull and push; copy the final PDF into report/.)
+
+What the AI did: the GitHub command-line tool is not installed, so I created the empty public repository justinpanther11/buan314-370-report-panther on github.com myself; the AI added it as the remote "report" and pushed only report/static to its main branch with git subtree (commit fb75f40: main.tex, references.bib, sections, tables, figures, .gitkeep). The project repository's history was not changed. Added the report repository's address to the README deliverables table. Answered: the course asks for one submitted link, the project repository; everything else is reached from its README, so the report repository is linked there.
+
+Files changed: README.md, documentation/prompt_log.md
+
+Notes:

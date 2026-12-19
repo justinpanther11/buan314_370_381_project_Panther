@@ -9,6 +9,7 @@ Justin Panther · BUAN 314-370 · University of San Diego · Fall 2026
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | _link to come_ |
+| Static report LaTeX source (Overleaf) | https://github.com/justinpanther11/buan314-370-report-panther (a copy of report/static; update it with `git subtree push --prefix=report/static report main`) |
 | Interactive report (GitHub Pages) | _link to come_ |
 
 ## Problem statements
