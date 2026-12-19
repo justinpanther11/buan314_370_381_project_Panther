@@ -121,6 +121,15 @@
     z-index: 2;
   }
   .tooltip[hidden] { display: none; }
+  .chart-toggles { gap: 6px 8px; }
+  .chart-toggles button {
+    font: inherit; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--grid); border-radius: 14px;
+    padding: 4px 10px; cursor: pointer; min-height: 32px;
+  }
+  .chart-toggles button[aria-pressed="false"] { color: var(--ink-soft); text-decoration: line-through; }
+  .chart-toggles button[aria-pressed="false"] .swatch { opacity: 0.25; }
+  .chart-toggles .show-all { border-style: dashed; }
   .tooltip .tip-head { font-weight: bold; margin-bottom: 2px; }
   @media (max-width: 520px) {
     body { font-size: 15px; }
@@ -250,8 +259,11 @@
 <p><span class="lead-in">Sub-question 9.</span> The drop in median finish time with more prior ultras is largest for younger runners and nearly gone for the oldest (<a href="#fig-4">Figure 4</a>): under 30, from 28.38 hours at 0 prior ultras to 25.11 hours at 25–49 (a 3.27-hour drop); 30–39, 28.28 to 25.63 hours (2.65); 40–49, 28.62 to 26.84 hours (1.78); 50–59, 28.85 to 28.17 hours (0.68); 60 and over, 28.99 to 28.85 hours (0.14).</p>
 
 <figure id="fig-4" data-view="fig09">
-  <div class="placeholder"><strong>Figure 4 goes here</strong>Median finish time by number of prior ultras, one line per age group. Interactive: click or tap an age group in the legend to hide or show it; hover or tap a point.</div>
-  <figcaption>Figure 4: Median finish time by number of prior ultras, for each age group.</figcaption>
+  <p class="chart-title">The reduction in median finish time associated with prior ultras was greatest among younger runners and smallest among older runners.</p>
+  <div class="chart-legend chart-toggles" id="fig-4-legend" role="group" aria-label="Age groups: click to hide or show"></div>
+  <p class="chart-hint">Click or tap an age group to hide or show its line; double-click to show only that group. Hover over, tap or tab to a point to see its numbers.</p>
+  <div class="chart" id="fig-4-chart"></div>
+  <figcaption>Figure 4: Median finish time by number of prior ultras, for each age group. Each line is named at its right end with its greatest drop: from 0 prior ultras to its lowest median, marked with a ring. The vertical axis starts at 24 h, not 0; the prior-ultras groups differ in width. Source: The Big Dataset of Ultra-Marathon Running (Kaggle, aiaiaidavid), processed file hundred_mile_finishes.csv, based on <span data-fig4="rows"></span> race finishes with a known age</figcaption>
 </figure>
 
 <p><span class="lead-in">Sub-question 10.</span> The median finish time rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s. “everyone got slower even same races”, and “the field didn't just widen”. My take is that races developed over time to require safer routes, safer culture was standardized. This median finish time has lengthened across older races over time as well as newer races that have came out since, this is not a new race phenomenon.</p>
@@ -774,6 +786,177 @@
     });
   }
 
+  draw();
+  var timer;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
+})();
+</script>
+
+<script>
+/* Figure 4 (prototype: output/figures/fig09_finish_by_prior_ultras_and_age): median finish time by prior-ultras group,
+   one line per age group, same colors and axes as the prototype. Legend buttons hide or show a line (double-click: only
+   that line); hover, tap or keyboard focus on a point shows its numbers. Each line's end label gives its greatest drop. */
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("page-data").textContent || "{}");
+  var v = DATA.fig09, box = document.getElementById("fig-4-chart"), legend = document.getElementById("fig-4-legend");
+  if (!v || !box || !legend) return;
+  var LAB = DATA.about.labels;
+  var AGES = ["under 30", "30-39", "40-49", "50-59", "60+"];
+  var PRIORS = ["0", "1-4", "5-9", "10-24", "25-49", "50+"];
+  var COL = { "under 30": "#5ec962", "30-39": "#1fa088", "40-49": "#2c728e", "50-59": "#424086", "60+": "#440154" };
+  var C = { ink: "#191919", soft: "#666666", grid: "#e7e7e7" };
+  var FOCUS = { "under 30": true, "60+": true };      /* the greatest and the smallest drop, drawn thicker */
+  var dash = function (s) { return s.replace("-", "–"); };
+  var num = function (x) { return x.toLocaleString("en-US"); };
+  var r2 = function (x) { return Math.round(x * 100) / 100; };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+
+  var pts = {};
+  AGES.forEach(function (a) { pts[a] = []; });
+  v.rows.forEach(function (r) { pts[r[0]][PRIORS.indexOf(r[1])] = { age: r[0], prior: r[1], n: r[2], med: r[3] }; });
+  document.querySelector('[data-fig4="rows"]').textContent = num(v.rows.reduce(function (s, r) { return s + r[2]; }, 0));
+
+  /* each group's greatest drop: from 0 prior ultras to its lowest median (differences of the rounded medians) */
+  var drop = {};
+  AGES.forEach(function (a) {
+    var low = 0;
+    pts[a].forEach(function (p, i) { if (p.med < pts[a][low].med) low = i; });
+    var h = r2(r2(pts[a][0].med) - r2(pts[a][low].med));
+    drop[a] = { at: low, hours: h, pct: 100 * h / r2(pts[a][0].med) };
+  });
+  var smallest = v.rows.reduce(function (b, r) { return r[2] < b[2] ? r : b; });
+
+  var shown = {};
+  AGES.forEach(function (a) { shown[a] = true; });
+
+  function legendButtons() {
+    legend.innerHTML = "";
+    AGES.forEach(function (a) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-pressed", shown[a] ? "true" : "false");
+      b.innerHTML = '<span class="swatch" style="background:' + COL[a] + '"></span>' + esc(dash(a));
+      b.addEventListener("click", function () { shown[a] = !shown[a]; update(); });
+      b.addEventListener("dblclick", function () { AGES.forEach(function (o) { shown[o] = o === a; }); update(); });
+      legend.appendChild(b);
+    });
+    var all = document.createElement("button");
+    all.type = "button";
+    all.className = "show-all";
+    all.textContent = "Show all";
+    all.addEventListener("click", function () { AGES.forEach(function (o) { shown[o] = true; }); update(); });
+    legend.appendChild(all);
+  }
+  function update() {
+    Array.prototype.forEach.call(legend.querySelectorAll("button[aria-pressed]"), function (b, i) {
+      b.setAttribute("aria-pressed", shown[AGES[i]] ? "true" : "false");
+    });
+    draw();
+  }
+
+  var tip = document.createElement("div");
+  tip.className = "tooltip";
+  tip.hidden = true;
+  tip.setAttribute("role", "status");
+  box.appendChild(tip);
+
+  function draw() {
+    var W = Math.max(300, box.clientWidth), small = W < 480;
+    var H = small ? 380 : 420;
+    var labelRoom = small ? 112 : 210;                        /* room on the right for the line names */
+    var m = { l: small ? 44 : 56, r: labelRoom, t: 12, b: small ? 72 : 70 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var all = v.rows.map(function (r) { return r[3]; });
+    var y0 = Math.floor(Math.min.apply(null, all) - 0.3), y1 = Math.max.apply(null, all) + 0.2;   /* as in the prototype */
+    var y = function (val) { return m.t + ph - (val - y0) / (y1 - y0) * ph; };
+    var step = pw / (PRIORS.length - 1 + 0.3);
+    var x = function (i) { return m.l + step * (i + 0.15); };
+    var fs = small ? 10 : 12;
+    var s = [];
+    s.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Line chart: median finish time by prior-ultras group for each age group. ' +
+           AGES.map(function (a) { return dash(a) + ": " + pts[a].map(function (p) { return dash(p.prior) + " " + p.med.toFixed(2) + " h"; }).join(", "); }).join("; ") +
+           '." font-family="DejaVu Sans, Verdana, sans-serif">');
+    for (var t = Math.ceil(y0); t <= y1; t += 1) {
+      s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + C.grid + '"/>');
+      s.push('<text x="' + (m.l - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="' + fs + '" fill="' + C.soft + '">' + t + "</text>");
+    }
+    /* lines: thin ones first, the two focus lines on top */
+    var order = AGES.filter(function (a) { return !FOCUS[a]; }).concat(AGES.filter(function (a) { return FOCUS[a]; }));
+    order.forEach(function (a) {
+      if (!shown[a]) return;
+      var f = FOCUS[a], p = pts[a];
+      s.push('<polyline points="' + p.map(function (q, i) { return x(i) + "," + y(q.med); }).join(" ") + '" fill="none" stroke="' + COL[a] +
+             '" stroke-width="' + (f ? 3 : 1.6) + '" stroke-linejoin="round"/>');
+      var d = drop[a];
+      s.push('<circle cx="' + x(d.at) + '" cy="' + y(p[d.at].med) + '" r="' + (f ? 9 : 7.5) + '" fill="none" stroke="' + COL[a] + '" stroke-width="1.6"/>');
+      p.forEach(function (q, i) {
+        s.push('<g class="hit" tabindex="0" data-age="' + a + '" data-i="' + i + '" data-med="' + q.med + '" data-n="' + q.n + '" aria-label="' + esc(dash(a)) + ", " + esc(dash(q.prior)) +
+               " prior ultras: median " + q.med.toFixed(2) + " hours, " + num(q.n) + ' finishers">');
+        s.push('<circle cx="' + x(i) + '" cy="' + y(q.med) + '" r="12" fill="transparent"/>');
+        s.push('<circle class="dot" cx="' + x(i) + '" cy="' + y(q.med) + '" r="' + (f ? 5 : 3.5) + '" fill="' + COL[a] + '" stroke="#fff" stroke-width="1.5"/>');
+        s.push("</g>");
+      });
+    });
+    /* line names at the right end, with each group's greatest drop; nudged apart so they never overlap */
+    var labs = AGES.filter(function (a) { return shown[a]; }).map(function (a) {
+      var d = drop[a];
+      var text = dash(a) + ": −" + d.hours.toFixed(2) + " h" + (small ? "" : " (−" + d.pct.toFixed(1) + "%)");
+      return { a: a, y: y(pts[a][5].med), text: text };
+    }).sort(function (p, q) { return p.y - q.y; });
+    var gap = fs + 4;
+    for (var i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < gap) labs[i].y = labs[i - 1].y + gap;
+    labs.forEach(function (l) {
+      s.push('<text x="' + (x(5) + 12) + '" y="' + (l.y + 4) + '" font-size="' + fs + '" font-weight="' + (FOCUS[l.a] ? "bold" : "normal") + '" fill="' + C.ink + '">' + esc(l.text) + "</text>");
+    });
+    /* the smallest point is labeled where it is drawn */
+    if (shown[smallest[0]]) {
+      var si = PRIORS.indexOf(smallest[1]);
+      s.push('<text x="' + (x(si) - 8) + '" y="' + (y(smallest[3]) - 8) + '" text-anchor="end" font-size="' + (fs - 1) + '" fill="' + C.soft + '">n = ' + num(smallest[2]) + "</text>");
+    }
+    if (!AGES.some(function (a) { return shown[a]; })) {
+      s.push('<text x="' + (m.l + pw / 2) + '" y="' + (m.t + ph / 2) + '" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + C.soft + '">No age group chosen: click one above, or Show all.</text>');
+    }
+    /* axes */
+    s.push('<line x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + y(y0) + '" stroke="' + C.soft + '"/>');
+    s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + y(y0) + '" y2="' + y(y0) + '" stroke="' + C.soft + '"/>');
+    PRIORS.forEach(function (p, i) {
+      s.push('<text x="' + x(i) + '" y="' + (y(y0) + fs + 6) + '" text-anchor="middle" font-size="' + fs + '" fill="' + C.soft + '">' + dash(p) + "</text>");
+    });
+    var xl = small ? ["Number of ultras the runner finished in earlier", "calendar years, any distance (races, grouped)"]
+                   : ["Number of ultras the runner finished in earlier calendar years,", "any distance (races, grouped)"];
+    xl.forEach(function (line, j) {
+      s.push('<text x="' + (m.l + pw / 2) + '" y="' + (H - (xl.length - j) * (fs + 5) + 6) + '" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + C.ink + '">' + esc(line) + "</text>");
+    });
+    s.push('<text transform="translate(' + (small ? 12 : 16) + "," + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="' + (fs + 1) + '" fill="' + C.ink + '">Median finish time (' + esc(LAB.finish_hours.unit) + ")</text>");
+    s.push("</svg>");
+
+    Array.prototype.slice.call(box.querySelectorAll("svg")).forEach(function (n) { n.remove(); });
+    box.insertAdjacentHTML("afterbegin", s.join(""));
+    tip.hidden = true;
+
+    Array.prototype.slice.call(box.querySelectorAll(".hit")).forEach(function (g) {
+      var a = g.getAttribute("data-age"), i = +g.getAttribute("data-i"), q = pts[a][i];
+      function show() {
+        tip.innerHTML = '<div class="tip-head">Age group: ' + esc(dash(a)) + "</div>" +
+          esc(LAB.prior_ultras.label) + ": " + esc(dash(q.prior)) + " " + esc(LAB.prior_ultras.unit) + "<br>" +
+          "Median finish time: " + q.med.toFixed(2) + " " + esc(LAB.finish_hours.unit) + "<br>" +
+          "Finishers: " + num(q.n);
+        tip.hidden = false;
+        var px = x(i) / W * box.clientWidth, py = y(q.med) / H * box.clientHeight;
+        tip.style.left = Math.min(Math.max(px - tip.offsetWidth / 2, 0), box.clientWidth - tip.offsetWidth) + "px";
+        tip.style.top = (py - tip.offsetHeight - 14 > 0 ? py - tip.offsetHeight - 14 : py + 16) + "px";
+      }
+      g.addEventListener("mouseenter", show);
+      g.addEventListener("focus", show);
+      g.addEventListener("click", show);
+      g.addEventListener("mouseleave", function () { tip.hidden = true; });
+      g.addEventListener("blur", function () { tip.hidden = true; });
+      g.addEventListener("keydown", function (e) { if (e.key === "Escape") tip.hidden = true; });
+    });
+  }
+
+  legendButtons();
   draw();
   var timer;
   window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });

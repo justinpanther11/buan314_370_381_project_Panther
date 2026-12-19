@@ -4666,3 +4666,33 @@ What the AI did: committed and pushed the Figure 1 rebuild and this log.
 Files changed: docs/index.html, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 242 - December 19, 2026 - Part 11: Prompt 11.3, Figure 4 built in the page
+
+My message (word for word):
+this should suffice to fix figure 4
+Issue: Figure 4 on the webpage does not match Figure 4 in my original report. The title compares zero prior ultras with 50+ prior ultras instead of showing where each age group experienced its greatest reduction in median finish time.
+
+Ask: Correct Figure 4 so that its data, lines, colors, age groups, axes, and findings match the original prototype. Keep all planned interactive features.
+
+Corrected title: The reduction in median finish time associated with prior ultras was greatest among younger runners and smallest among older runners.
+
+Verify: Compare the webpage figure with the original prototype side by side and confirm that all plotted values match the processed data. Change nothing else on the page.
+
+What the AI did: Figure 4 was still a placeholder on the page (the 0 to 50+ title was the prototype's, in the suggested prompt), so it was built now. Replaced the placeholder in docs/index.html with a line chart drawn as SVG by the page's own JavaScript from the data block (fig09): same data, five age-group lines, colors, x groups and vertical axis (24 h to just above the highest median) as the prototype, the smallest point labeled n = 96. Justin's corrected title. Each line is named at its right end with its greatest drop, from 0 prior ultras to its lowest median, matching the Sub-question 9 text (under 30 -3.27 h at 25-49, 30-39 -2.65 h, 40-49 -1.78 h, 50-59 -0.68 h at 25-49, 60+ -0.14 h), with the lowest point ringed; under 30 and 60+ (greatest and smallest drop) drawn thicker, where the prototype thickened 30-39 and 60+. Planned interaction: legend buttons hide or show a line, double-click shows only that group, Show all brings all back; hover, tap or keyboard focus on a point shows age group, prior-ultras group, median finish time and finishers. Caption with source and rows from the data block (180,963). Checked in the browser pane: no console errors, toggles work, no sideways scrolling at 375 px. Verify: all 30 plotted points equal output/tables/fig09_summary.csv (written from the processed data by scripts/23_figures.py), medians within 0.0001 h and counts exact. Side-by-side image: scratch/fig4_side_by_side.png (not on GitHub).
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 243 - December 19, 2026 - Part 11: Figure 4 checked
+
+My message (word for word): Looks right, commit
+
+What the AI did: committed and pushed the Figure 4 build and this log.
+
+Files changed: docs/index.html, documentation/prompt_log.md
+
+Notes:
