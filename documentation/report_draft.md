@@ -59,31 +59,31 @@ Sub-question 5. Runners with a lower (better) average past placement finished fa
 
 
 
-Sub-question 6. Finish time barely moves with the number of prior ultras overall: r = −0.05 (n = 183,540). My interpre
+Sub-question 6. Finish time barely moves with the number of prior ultras overall: r = −0.05 (n = 183,540). My interpretation is that this is due to prior ultras not being associated with how you place; you can be a "back of the pack" runner that has completed 10-24 ultras. 10-24 prior ultras has more association with finishing in the top-half than it does your finish time.
 
 
 
-Sub-question 7. Top-half finishers were younger (Figure 7): median age 41 (n = 89,821) against 44 for the rest (n = 91,142). The gap holds for men (41 against 45) and for women (40 against 43). Checking whether experience explains it, "it does not explain the age gap"; checking by gender, the difference between men and women is "very similar to where it does not explain the age gap". \[My take: ...]
+Sub-question 7. Top-half finishers were younger (Figure 7): median age 41 (n = 89,821) against 44 for the rest (n = 91,142). The gap holds for men (41 against 45) and for women (40 against 43). Checking whether experience explains it, "it does not explain the age gap"; checking by gender, the difference between men and women is "very similar to where it does not explain the age gap". My take is that younger racers may just have a physical acuity that dominates the 3 year age gap. 
 
 
 
-Sub-question 8. The share in the top half rises with prior ultras and then falls (Figure 8): 38.79% at 0 prior ultras (n = 11,985), a peak of 53.31% at 10–24 (n = 51,141), and 46.74% at 50 or more (n = 14,085). \[My take: ...]
+Sub-question 8. The share in the top half rises with prior ultras and then falls (Figure 8): 38.79% at 0 prior ultras (n = 11,985), a peak of 53.31% at 10–24 (n = 51,141), and 46.74% at 50 or more (n = 14,085). My take is that experience is gained to where racers naturally fall in the top half more often, but due to not placing, on avg, closer to 1st place, purely prior ultras cannot associate strongly with top-half at all #'s of prior ultras.
 
 
 
-Sub-question 9. The drop in median finish time with more prior ultras is largest for younger runners and nearly gone for the oldest (Figure 9): under 30, from 28.38 hours at 0 prior ultras to 25.11 hours at 25–49 (a 3.27-hour drop); 30–39, 28.28 to 25.63 hours (2.65); 40–49, 28.62 to 26.84 hours (1.78); 50–59, 28.85 to 28.17 hours (0.68); 60 and over, 28.99 to 28.85 hours (0.14). \[My take: ...]
+Sub-question 9. The drop in median finish time with more prior ultras is largest for younger runners and nearly gone for the oldest (Figure 9): under 30, from 28.38 hours at 0 prior ultras to 25.11 hours at 25–49 (a 3.27-hour drop); 30–39, 28.28 to 25.63 hours (2.65); 40–49, 28.62 to 26.84 hours (1.78); 50–59, 28.85 to 28.17 hours (0.68); 60 and over, 28.99 to 28.85 hours (0.14). 
 
 
 
-Sub-question 10. The median finish time rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s. "everyone got slower even same races", and "the field didn't just widen". \[My take: ...]
+Sub-question 10. The median finish time rose from 23.30 hours in the 1980s to 28.78 hours in the 2020s. "everyone got slower even same races", and "the field didn't just widen". My take is that races developed over time to require safer routes, safer culture was standardized. This median finish time has lengthened across older races over time as well as newer races that have came out since, this is not a new race phenomenon.
 
 
 
-Sub-question 11. Finishers missing an average past placement were less often in the top half (Figure 11): 38.88% (n = 12,913) against 50.27% (n = 170,627). Finishers missing an age: 37.64% (n = 2,577) against 49.64% (n = 180,963). \[My take: ...]
+Sub-question 11. Finishers missing an average past placement were less often in the top half (Figure 11): 38.88% (n = 12,913) against 50.27% (n = 170,627). Finishers missing an age: 37.64% (n = 2,577) against 49.64% (n = 180,963). With avg past pct explaining a strong association with finish time and top half placement, I understand why there's a correlation with missing values in avg past pct and top half finishing. 
 
 
 
-Sub-question 12. Of the variables that are not built from each other, average past placement and top half move together most strongly, r = −0.51 (n = 170,627) (Figure 12, the correlation matrix). \[My take: ...]
+Sub-question 12. Of the variables that are not built from each other, average past placement and top half move together most strongly, r = −0.51 (n = 170,627) (Figure 12, the correlation matrix). 
 
 
 
