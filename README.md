@@ -10,7 +10,6 @@ Justin Panther · BUAN 314-370 · University of San Diego · Fall 2026
 |---|---|
 | Static report (PDF) | _link to come_ |
 | Interactive report (GitHub Pages) | _link to come_ |
-| Recorded presentation (video) | _link to come_ |
 
 ## Problem statements
 

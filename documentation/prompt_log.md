@@ -4106,3 +4106,139 @@ What the AI did: ran the end-of-session checklist: listed the files changed sinc
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 200 - December 18, 2026 - How average past placement is built
+
+My message (word for word): what variable did i mix with prior ultras to create avg past placement
+
+What the AI did: answered from documentation/codebook.md that avg_past_pct is not built from prior_ultras: it is the mean of race_pct (place by finish time divided by ranked finishers in that race, step 23) over the runner's distance races in earlier calendar years (step 24). prior_ultras (step 21) is a separate count; the two share only the runner's history from earlier years. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 201 - December 18, 2026 - Part 10: executive summary, first draft
+
+My message (word for word; the draft part is also in documentation/report_draft.md under "Executive summary"):
+This project is for a runner that just signed up for a 100M race. They may want to know what their finish time could be, or if they are going to finish in the top half of the race. Those are exactly the two targets; finish time being the numeric target and top-half being the yes-or-no target. We created columns based on broader data with smaller R value. For example I created 'avg_past_placement', XXX, XXX(input the others). When regressing on data, I ensured that the two variables we found association with I had dropped any missing values. Finding 1 was avg past placement associating the strongest with top-half, R=-0.51 (n=170,627). Avg_past_placement and finish time were 0.31 (n=170,627). Finding 2 was the age gap with top half finishes. The meidan top half age was 43 and non top half median age was 46, a 3 year gap. Finding 3 was the top half share associated with prior ultras, R value was almost exactly zero being at -0.002, but interestingly, in groups, 0 prior ultras went from 38.8% to 53.3% in the 10-24 prior ultras group, back down to 46.7% in the 50+ prior ultras group.The weakest association top half and prior ultras at -0.002. This is an example of why I created avg past placement. With only looking at one race at a time in past placement it was limiting the reliability of the results, thus lowering the R value, but once we took races past placing in previous calendar years than the current race, this painted a better picture and allowed us to have a higher R value. My model can predict what is in its data range and cannot what is not, we narrowed our scope to 100mile races from the wider lens of all ultramarathons totaling 7.5M raw observations, narrowing to 183,544 observations between 1870-2022. Model 1 R² = 0.105 with RMSE ≈ 6.55 h. Model 2 is 72.7% accurate vs. a 50.3% baseline, when guessing yes every time, judged on the same rows it was fit to.
+
+
+
+  based on everything i write in this summary i will provide a recommendation and then i prompt you to read and critique me on my first draft, we will do this 1-2 more times
+
+What the AI did: replaced "XXX, XXX(input the others)" in documentation/report_draft.md with the other variables the cleaning script built, taken from documentation/codebook.md: finish_hours, race_pct, top_half, prior_ultras, prior_100s, age, female, race_size, distance_mi and race_kind. Changed no other words. Held the critique until I ask for it.
+
+Files changed: documentation/report_draft.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 202 - December 18, 2026 - Part 10: critique of the executive summary, first draft
+
+My message (word for word):
+This project is for a runner that just signed up for a 100M race. They may want to know what their finish time could be, or if they are going to finish in the top half of the race. Those are exactly the two targets; finish time being the numeric target and top-half being the yes-or-no target. We created columns based on broader data with smaller R value. For example I created 'avg_past_placement', 'finish_hours', 'race_pct', 'top_half', 'prior_ultras', 'prior_100s', 'age', 'female', 'race_size', 'distance_mi' and 'race_kind'. When regressing on data, I ensured that the two variables we found association with I had dropped any missing values. Finding 1 was avg past placement associating the strongest with top-half, R=-0.51 (n=170,627). Avg_past_placement and finish time were 0.31 (n=170,627). Finding 2 was the age gap with top half finishes. The meidan top half age was 43 and non top half median age was 46, a 3 year gap. Finding 3 was the top half share associated with prior ultras, R value was almost exactly zero being at -0.002, but interestingly, in groups, 0 prior ultras went from 38.8% to 53.3% in the 10-24 prior ultras group, back down to 46.7% in the 50+ prior ultras group.The weakest association top half and prior ultras at -0.002. This is an example of why I created avg past placement. With only looking at one race at a time in past placement it was limiting the reliability of the results, thus lowering the R value, but once we took races past placing in previous calendar years than the current race, this painted a better picture and allowed us to have a higher R value. My model can predict what is in its data range and cannot what is not, we narrowed our scope to 100mile races from the wider lens of all ultramarathons totaling 7.5M raw observations, narrowing to 183,544 observations between 1870-2022. Model 1 R² = 0.105 with RMSE ≈ 6.55 h. Model 2 is 72.7% accurate vs. a 50.3% baseline, when guessing yes every time, judged on the same rows it was fit to.
+
+critique this first draft
+
+What the AI did: listed problems only, without rewriting: 348 words against the 250-word limit; no recommendation yet; the median ages are 41 (top half, 89,821 rows) and 44 (not, 91,142 rows), not 43 and 46 (output/tables/q07_age_by_top_half.csv); the variable is avg_past_pct, not avg_past_placement; R used for correlations (r); counts missing behind the 38.8%, 53.3% and 46.7% and the -0.002; the -0.002 sentence repeated; the claim about why average past placement raises the correlation is not something the analysis tested; "dropped any missing values" describes rows left out of the model fits (14,282 of 183,544), not the data, and covers all five model variables; what the models cannot predict is vague (no first-timers, predictions outside 0 to 1, most finish-time variation unexplained); unclear phrases ("100M", "columns based on broader data with smaller R value"); a list of 11 column names for a manager reader; typos. Numbers confirmed: -0.51 and 0.31 (n = 170,627), 38.8/53.3/46.7%, 183,544 rows, 1870 to 2022, R² 0.105, RMSE 6.55 h, 72.7% vs 50.3%. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 203 - December 18, 2026 - Part 10: check of one revised sentence
+
+My message (word for word): how is "rows missing a value were only left out of the model fits; there were 14,282 missing values out of 183,544. It covered all five model variables." ?
+
+What the AI did: listed problems only: 14,282 is the number of rows left out, not missing values (the missing values add up to 15,495, because 1,213 rows miss more than one: 4 finish times or top half, 12,914 average past placement, 2,577 age); "It" in the last sentence has no clear subject; the five variables are not named. Confirmed: rows left out of the fits, not removed from the data, and the 169,262 rows used are the same for both models. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 204 - December 18, 2026 - Part 10: facts for section 3, preparing the data
+
+My message (word for word): read what i have so far in the file, i saved it, im on preparing the data, lets continue even if you have something to say about the summary or 1, and 2
+
+What the AI did: read documentation/report_draft.md (section 3 still holds only the course reminder) and, from documentation/wrangling_log.md, listed the facts for the section without writing it: the row flow 7,461,195 to 7,461,145 (step 15, 50 exact copies) to 7,270,818 (step 28, 190,327 split rows) to 183,544 (step 27, the 183,641 100-mile rows minus 97 shared-ID rows), and the decisions that kept rows but changed values or columns (order of steps, the 99 to 101 mile rule, average speed dropped for leakage, birth-year fill 25,414, 4 finish times under 11 hours, 228 zero times, timed races not ranked, no imputation of average past placement). Did not comment on the summary or sections 1 and 2. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 205 - December 18, 2026 - Part 10: leakage; facts for section 4, exploratory analysis
+
+My message (word for word): why would it be bad to have leakage? like avg speed
+
+move onto 4
+
+What the AI did: explained leakage (average speed is distance divided by finish time, so on a 100-mile race it is finish time written another way; it is unknown at sign-up, so a model using it would look nearly perfect on the data and could not be used for a new race). For section 4 (still only the course reminder), listed the 12 sub-questions from documentation/eda_plan.md with the report figure for each (figures 5, 7, 8, 9, 11 and 12) and the numbers behind them from output/tables (fig05, fig07, fig08, fig09, fig11 summaries; q01a, q01b, q05a, q06a). Did not write the section. Changed nothing.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 206 - December 18, 2026 - Part 10: section 4 facts as bullets
+
+My message (word for word): bulletize 1-12 identical to how you have it broken up by sub question, figure, then key numbers
+
+What the AI did: rewrote the Entry 205 table of the 12 sub-questions as bullets (sub-question, figure, key numbers), with the same content. Changed nothing in the project.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 207 - December 18, 2026 - Part 10: section 4 facts as one paragraph
+
+My message (word for word): now take those bullets and make a paragraph without changing a single word
+
+What the AI did: joined the Entry 206 bullets into one paragraph, keeping every word and number; only line breaks and punctuation between items changed. Changed nothing in the project.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 208 - December 18, 2026 - Part 10: recording removed; typo fixed
+
+My message (word for word): remove the recording from the readme and title page
+and also fix exaplin with explain
+
+(The professor dropped the recording requirement for this project; I said so in an off-record message.)
+
+What the AI did: removed the "Recorded presentation (video)" row from the deliverables table in README.md; the title page in documentation/report_draft.md already had no recording line, so it was left as it is. Changed "exaplin" to "explain" in both places it appeared in documentation/report_draft.md (sections 4 and 7). documentation/limitations.md and the prompt log keep my words as first recorded.
+
+Files changed: README.md, documentation/report_draft.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 209 - December 18, 2026 - Part 10: draft edits put back after a Notepad save
+
+My message (word for word): notepad is closed, put them back
+
+(Before this: I pasted the draft and asked whether it was the most up-to-date one; saving from Notepad had overwritten three AI edits made at my request off the record.)
+
+What the AI did: put back into documentation/report_draft.md, without touching my own text: the section 4 working draft (sub-questions 1 to 12 with numbers from output/tables, my quotes for 7 and 10, and "[My take: ...]" placeholders); the two limitation bullets with my quotes in section 7, in place of the old bracket note; and "explain" for "exaplin". The Predictive statement still appears twice in section 1 (not changed).
+
+Files changed: documentation/report_draft.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 210 - December 18, 2026 - Part 10: section 4 commit and quick tips
+
+My message (word for word): 4 is done, commit, and give quick grammer tips and slight quick fixed. do not give a laundry list of finxes and critiques, there is a lot to do in little time, and if there is time to fix once we get closer to postmortem we can make tough decisions to revisit completely necessary fixes that would dock too many points from the project to afford to lose
+
+What the AI did: read section 4 of documentation/report_draft.md as saved on disk: my reading is in sub-question 5, sub-question 6 ends at "My interpre", and sub-questions 7 to 12 still show "[My take: ...]", so the latest writing may not be saved yet. Gave three short grammar tips only. Committed the draft as saved and pushed.
+
+Files changed: documentation/prompt_log.md (the draft and README changes since the last commit are included in this commit)
+
+Notes:
