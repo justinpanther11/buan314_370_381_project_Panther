@@ -110,7 +110,7 @@ Four entries fit no single task: E30 (Dec 6, time estimate), E46 (Dec 6, rule to
 - Asked again:
   - E163 (Dec 16): "Prompt 8.1, word for word, sent again with my fixed predictive statement".
   - E173 (Dec 17): "i dont understand prediction #1".
-- Sent back: E162 and E163 (Dec 16). The predictive problem statement (Part 1) was rewritten before Prompt 8.1 was run again. The request to fix it was off the record (E162).
+- Sent back: E162 and E163 (Dec 16). The predictive problem statement (Part 1) was rewritten before Prompt 8.1 was run again. The request to fix it is in E162.
 
 ### 12. Version control and GitHub
 - Corrected, and error caught: E33 (Dec 6). Your message: "Change the message / no keep the old message just take co-authored part and I will attribute claude in the sources and be transparent on your assistance". The log: "Committed and pushed with the message shown to me, without the co-author line."

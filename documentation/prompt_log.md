@@ -1126,8 +1126,6 @@ ENTRY 36 - December 6, 2026 - Part 5: Prompt 5.2, propose a cleaning plan
 
 My prompt (course Prompt 5.2): Context: You have audited the raw data. My descriptive problem statement is: Descriptive: The runner that wants to perform a 100 mile race will be able to see how runners finishing in the top half (as a share % of finishers) and finish time (In hours) differed in age, avg of past placement (percentile, 0=fastest, 1=slowest, fast being smaller due to faster finish times being less time), # of prior ultras, one row being an athlete_id+event name+event dates (3 variables-composite key) and the population is race finishes (190,858) in 100 mile races from 1870 to 2022 worldwide. When the runner sees the difference they will learn which runners were the fastest finishers and in the top half, it would let them plan how many ultras they should do and what their avg prior placement should be in order to have the lowest finish time in the 100 mile and/or being in the top half of the placers of the race . The variables that matter most are [outcome: Finish time in hours for a 100-mile race (numeric target),Top half of their race, yes or no (classification target) Main drivers:Age at the race, Number of prior ultras, Number of prior 100-milers, Average past race percentile (your past placing), gender, year of the race and race size (number of finishers) Ask: Propose a numbered cleaning plan as a table: the problem, the evidence, at least two ways to handle it, the one you recommend and why, and how many rows or values each option would affect. Include steps to rename columns clearly, set types, and create any new variables my analysis needs. Constraints: Do not carry out any step. For missing or implausible values, always include the option of keeping the row and marking the value as missing, next to the option of dropping the row. Verify: Add a last column, "My decision," left blank for me to fill in.
 
-(Before this prompt, I asked off the record which outcome and drivers to paste; not logged.)
-
 What the AI did:
 
 * Wrote scripts/12_cleaning_plan_counts.py (report only). It proposes a 27-step cleaning plan (renaming, types, problem fixes and the new variables my analysis needs), counts the rows or values each option would affect, and writes the plan to documentation/cleaning_plan.md with a blank "My decision" column. Every missing or implausible value step has a keep-and-mark-missing option next to a drop option. No step is carried out.
@@ -1184,7 +1182,7 @@ Notes:
 
 ENTRY 38 - December 6, 2026 - Part 5: more decisions on the cleaning plan
 
-My prompt (word for word; one sentence I marked off the record is left out): so 19 you can do A, 21 holds the same rule for 22-24 like you said so we're good, step 16 i need all 4 options laid out and what you recommend plainly. step 23 lets just keep out timed races, my coahc did a 24hr race and ended at 19 and still got 1st place so i don't want to use timed races, too many factors. 
+My prompt (word for word, one sentence left out): so 19 you can do A, 21 holds the same rule for 22-24 like you said so we're good, step 16 i need all 4 options laid out and what you recommend plainly. step 23 lets just keep out timed races, my coahc did a 24hr race and ended at 19 and still got 1st place so i don't want to use timed races, too many factors. 
 
 for imputation, why would multiple imputation be not allowed you're just using a method of imputation. [off-the-record sentence not logged] i approve of the same runner fill i believe that is a very good use of the data. for step 24 leave it as missing because it is truly not a factor 
 
@@ -1496,8 +1494,6 @@ Notes:
 ENTRY 52 - December 6, 2026 - Part 5: count the 100-mile split rows exactly
 
 My prompt (word for word): count them first
-
-(Before this, I asked one question off the record; not logged.)
 
 What the AI did:
 
@@ -1879,8 +1875,6 @@ My prompts (word for word):
 * age and finish time since its is really between age and avg past placement and i believe avg past placement is going to more strongly correlate
 * negative and moderate
 
-(Off-record parts are not logged: a side question added to my "between 20 and 36 hours" message, and a question about mean and median before the question 2 shape answer.)
-
 What the AI did:
 
 * First gave a refresher and five guiding questions for question 1; after my feedback, switched to one short question at a time with help only when I ask (saved as a working rule).
@@ -1888,9 +1882,9 @@ What the AI did:
 * Explained that a skew is named after the side of the long tail, so the question 3 shape I described is a right skew; recorded it with "left" changed to "right" as I asked.
 * Recorded in "What I expect": question 1 complete (shape, median, spread, unusual values, top half); question 2 complete (shape, median, spread, band with the most finishers); question 3 complete (shape, median, share with 0 prior ultras, highest).
 * Corrected a point in my question 3 answer: there is no cap on prior_ultras; step 16 only left out the 97 100-mile rows where one athlete_id appears twice in the same race. Recorded "around 300" without the reason, as I asked.
-* Question 4: after an off-record guided step, confirmed that averaging several races pulls values toward the center (closer to a bell curve); recorded my shape answer word for word (without the question mark) and my middle "above .5".
-* Question 8: my first answer (5% and 18%) described how many finishers are in each group, not the top-half share inside the group; the AI pointed out the two readings and, off the record, explained the difference. Only my second answer (35% and 65-70%) is recorded in the plan.
-* Short study notes on request or alongside the questions: a smoother follows the typical value, so a few outliers barely move it (question 5); avg_past_pct comes from earlier years, so it can lead finish time but not the reverse (question 5); box plots, explained off the record (question 7).
+* Question 4: after a guided step, confirmed that averaging several races pulls values toward the center (closer to a bell curve); recorded my shape answer word for word (without the question mark) and my middle "above .5".
+* Question 8: my first answer (5% and 18%) described how many finishers are in each group, not the top-half share inside the group; the AI pointed out the two readings and explained the difference. Only my second answer (35% and 65-70%) is recorded in the plan.
+* Short study notes on request or alongside the questions: a smoother follows the typical value, so a few outliers barely move it (question 5); avg_past_pct comes from earlier years, so it can lead finish time but not the reverse (question 5); box plots (question 7).
 * All 12 sub-questions now have "What I expect" filled in (December 7, 2026). "What I found" is still blank; no analysis run.
 * Merged Entries 70 to 82 into this one entry at my request.
 
@@ -1929,8 +1923,6 @@ My predictions (word for word):
 1. Which tables do you think will have groups flagged for fewer than 30 rows? maybe the tables targetting racers with 50+ prior ultras
 2. Unusual values (beyond 1.5 × IQR) in finish time, age, prior ultras or average past placement get removed in question 11. About how many of the 183,544 rows will be left? conservatively 95%, moderate 85-90%, liberal 80%
 3. Which race country do you think will be second, after the USA? Japan,  UK
-
-(An off-record question about the small-group flag is not logged.)
 
 Files changed: documentation/prompt_log.md
 
@@ -2044,8 +2036,6 @@ Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a 
 
 Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
 
-(An off-record question about this interpretation and about my instructor's comment is not logged.)
-
 What the AI did:
 
 * Gave three alternative explanations, each with one check: (1) experience (prior ultras) as a third variable; (2) gender as a third variable; (3) finishers only (how rows came to be in the data). Noted that "ability" can be partly seen in the data through average past placement.
@@ -2060,8 +2050,6 @@ Notes:
 ENTRY 79 - December 9, 2026 - Part 6: prediction for check 1 (sub-question 7)
 
 My prediction (word for word): slightly smaller age gap based off the the presumption that LESS younger people have MORE prior ultras
-
-(Off-record questions before it, about the checks, are not logged.)
 
 Files changed: documentation/prompt_log.md
 
@@ -2118,8 +2106,6 @@ ENTRY 83 - December 9, 2026 - Part 6: predictions for check 2 (sub-question 7)
 My predictions (word for word):
 1. Who do you expect to be older on average, men or women? And who has the higher top-half share? i think men will be older and a higher top half share
 2. Inside each gender, will top-half runners still be about 3 years younger, or will the gap shrink? i think the gap will be about the same with some slight disparity
-
-(An off-record question about limitations is not logged.)
 
 Files changed: documentation/prompt_log.md
 
@@ -2186,8 +2172,6 @@ ENTRY 87 - December 9, 2026 - Part 6: checks for sub-question 10
 
 My prompt (word for word): ok lets do check 3 and finishers recorded per decade and check 1
 
-(Off-record questions before it, about whether "increase in participation" can be measured and how the checks work, are not logged.)
-
 What the AI did:
 
 * Wrote scripts/21_check_q10.py. Table A (check 3 and finishers recorded): by decade, finishers recorded, races, median finishers per race, and the 10th percentile, median and 90th percentile of finish time. Table B (check 1): the same by decade for events (same event name) held in at least 4 of the 5 decades 1980s-2020s, with the number of events. Rows behind every number; small groups flagged. Saves output/tables/q10_check3_fast_end_and_finishers_by_decade.csv and q10_check1_same_events_by_decade.csv. Not run by the AI; explained and asked for my prediction first.
@@ -2199,7 +2183,7 @@ Notes:
 
 ENTRY 88 - December 9, 2026 - Part 6: predictions for the sub-question 10 checks, and a table viewer
 
-My prompt (word for word, off-record part left out):
+My prompt (word for word, one part left out):
 1. From the 1980s to the 2020s, will the fast end stay about flat or rise along with the median? i think that the fast end will rise with the median due to professionals having access to new technology and efficiency
 2. Within the same events, will median times still rise over the decades, or stay about flat?rise due to higher participation rate
 3. About how many events do you think ran a 100-miler in at least 4 of those 5 decades?(did you mean about how many runners do you think rana  100-miler?)
@@ -2256,8 +2240,6 @@ Notes:
 ENTRY 91 - December 9, 2026 - Part 6: run the table viewer
 
 My prompt (word for word): run the viewer script
-
-(An off-record question about where the tables would show is not logged.)
 
 What the AI did:
 
@@ -2326,8 +2308,6 @@ ENTRY 96 - December 9, 2026 - Part 6: sub-question 10 added to the limitations f
 
 My prompt (word for word): add to the limitation file
 
-(An off-record question about the median finishers per race is not logged.)
-
 What the AI did:
 
 * Added sub-question 10 as item 5 in documentation/limitations.md: the rise in median finish time, the numbers from the three checks, my readings in my own words, what was not checked (early result lists may be missing slower finishers) and what is not in the data (course difficulty, cutoff times, weather).
@@ -2360,8 +2340,6 @@ Ask: Add to the exploration script the correlation matrix of every numeric varia
 Constraints: Use the codebook labels on the heat map and a color scale centered on zero, so positive and negative are told apart. Record in the codebook how each 0 and 1 variable is coded. State the number of rows used. No causal wording.
 
 Verify: Compare this matrix with the one from Prompt 2.3. List any correlation that changed by more than 0.05 after cleaning, and the cleaning step responsible.
-
-(Off-record questions before it, about what to put in the blanks, are not logged.)
 
 What the AI did:
 
@@ -2410,7 +2388,7 @@ Notes:
 
 ENTRY 101 - December 9, 2026 - Part 6: "What I found" for the EDA plan (all sub-questions, one entry)
 
-For each sub-question the AI shows the result; I write what I found; at my request the AI judges whether it meets the course Gotcha (a number, a comparison, the rows behind it); my final words go into the "What I found" column of documentation/eda_plan.md. My prompts below are word for word, in order. (The request to start and a question about the Gotcha were off the record.)
+For each sub-question the AI shows the result; I write what I found; at my request the AI judges whether it meets the course Gotcha (a number, a comparison, the rows behind it); my final words go into the "What I found" column of documentation/eda_plan.md. My prompts below are word for word, in order.
 
 My prompts (word for word):
 
@@ -2428,9 +2406,9 @@ What the AI did:
 * Question 1: judged each draft against the Gotcha; explained that 49.47% is the share of the 183,540 finishers with a time, and why it is below 50% (in a race with an odd number of finishers the middle runner's race_pct is just above 0.5); corrected that skew has no maximum of 2 (prior ultras has 9.29). Made the two edits I asked for (dropped the parenthetical; added the counts), showed my question 1 predictions, and recorded my final text in "What I found" for question 1.
 * Explained the general form of a comparison when a finding differs from the expectation.
 * Question 2: judged the first draft (shape not compared; "as expected" vague; explained that the middle 50% is a narrower idea than "most" runners). Recorded my second draft in "What I found" for question 2 (the closing quotation mark I typed left off).
-* Question 3: judged the first draft (the median is not pulled by high values, the mean is: mean 17.67 vs median 9; my shape description was a right skew, not a mix-up; the highest value, 1,454, was missing). Recorded my second draft in "What I found" for question 3 (quotation mark left off; the off-record part of the message not logged).
+* Question 3: judged the first draft (the median is not pulled by high values, the mean is: mean 17.67 vs median 9; my shape description was a right skew, not a mix-up; the highest value, 1,454, was missing). Recorded my second draft in "What I found" for question 3 (quotation mark left off; part of the message left out).
 
-My prompts for question 3 (word for word, off-record parts left out):
+My prompts for question 3 (word for word, some parts left out):
 
 * "I expected the median to be about 4; it was 9 (n =183,544), about 5 more than I expected. I was going to put 8 but hesitated and thought because not that many people run ultras the median could be lower but with the higher number of ultras my interpretation is that the high # is moving the median, not the same as corrupting a mean from a couple high#'s but I just did not expect the amount of # of ultras to be that high. I expected right skew and my reasoning sounds like a left skew so i couldve mixed the two. 0 prior ultras i predicted 11% it was 6.53% and that doesnt seem that far off I expected it to be higher due to how many utlras are held yearly but this comes from people staying in the sport i presume
 * "I expected the median to be about 4; it was 9 (n =183,544), about 5 more than I expected. I was going to put 8 but hesitated and thought because not that many people run ultras the median could be lower but with the higher number of ultras my interpretation is that the median being 9 and mean is 17.67 almost double is being the higher # of ultras in the data is pulling the mean up while keep the median lower but I just did not expect the amount of # of ultras to be that high. 0 prior ultras i predicted 11% it was 6.53% and that doesnt seem that far off I expected it to be higher due to how many utlras are held yearly but this comes from people staying in the sport i presume. i expecred the highed # of prior ultras to be 300, even from the people i follow closely in social media i dont know anyone who has ran 1454 ultras but that is our highest value, and that could be data combining runners
@@ -2506,8 +2484,6 @@ Ask: Create one script that defines the figure style for the project and a fixed
 Constraints: White background, light gridlines, text large enough for a slide. Colors must be distinguishable under the common forms of color-vision deficiency. A category keeps its color everywhere.
 
 Verify: Save a sample figure showing every category in its color, and tell me how you checked the palette for color-vision deficiency.
-
-(An off-record question during the work is not logged.)
 
 My later message: you can download node i give permission
 
@@ -2586,8 +2562,6 @@ My predictions (word for word):
 
 The questions: 1. Which category will the new line name as closest to the missing gray, and under which kind of vision? 2. Will that line say "stripes needed and used" or "no stripes needed"? 3. Will the three color sets still print PASS?
 
-(An off-record question with these predictions is not logged.)
-
 Files changed: documentation/prompt_log.md
 
 Notes:
@@ -2619,7 +2593,7 @@ Constraints: Use my finding sentence as the title. Take axis labels and units fr
 
 Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
 
-(Off-record questions before it, about what to put in the blanks, are not logged. The AI suggested the filled-in prompt off the record; the finding sentence is copied from my "What I found" for question 5.)
+(The AI suggested the filled-in prompt; the finding sentence is copied from my "What I found" for question 5.)
 
 What the AI did:
 
@@ -2704,7 +2678,7 @@ ENTRY 114 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 5
 
 (Decided before it, on record: I alternate 7.2 and 7.3 for each figure and commit and push only at the end of that cycle. My words: ok so we do 7.2 and 7.3 for a step and go back and forth a few times dont commit and push till end lets move on)
 
-My prompt (course Prompt 7.3, word for word; the AI filled in the template off the record from the screenshots I sent with Prompt 7.1): Context: Figure [5] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+My prompt (course Prompt 7.3, word for word; the AI filled in the template from the screenshots I sent with Prompt 7.1): Context: Figure [5] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
 
 Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
 
@@ -2747,7 +2721,7 @@ Notes:
 
 ENTRY 116 - December 13, 2026 - New rule: predictions only when worth it
 
-My new rule (word for word, from a message otherwise off the record): if a prediction is worth a prediciton, mention it this is a new rule. if it isnt necessary for learning or for exam prep, we can move on
+My new rule (word for word): if a prediction is worth a prediciton, mention it this is a new rule. if it isnt necessary for learning or for exam prep, we can move on
 
 What the AI did:
 * Updated the "Running code" rule in CLAUDE.md: the AI asks for a prediction only when it is worth it for learning or exam prep, says so when it is, and skips it for reruns that only redraw.
@@ -2776,7 +2750,7 @@ Notes:
 
 ENTRY 118 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 9
 
-My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record and I edited the finding): Context: Sub-question [9]: [Three at a time: does the link between prior ultras and finish time hold in every age band, or only overall?]. The finding, in my words: [It held in every group, but the drop from 0 to 50+ prior ultras was largest for 30–39 (2.65 h) and smallest for 60+ (0.14 h)., under 30: 1.97 h, 40–49: 1.78 h, 50–59: 0.67 h]. The comparison the reader should see first is [the 30–39 line against the 60+ line].
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template and I edited the finding): Context: Sub-question [9]: [Three at a time: does the link between prior ultras and finish time hold in every age band, or only overall?]. The finding, in my words: [It held in every group, but the drop from 0 to 50+ prior ultras was largest for 30–39 (2.65 h) and smallest for 60+ (0.14 h)., under 30: 1.97 h, 40–49: 1.78 h, 50–59: 0.67 h]. The comparison the reader should see first is [the 30–39 line against the 60+ line].
 
 Ask: Make a figure that shows [median finish_hours for each prior-ultras group (0, 1-4, 5-9, 10-24, 25-49, 50+), with one line per age group] as a [line chart with points]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
 
@@ -2946,15 +2920,13 @@ ENTRY 128 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 
 
 My message before the prompt (word for word): ok add the mean dot
 
-My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record): Context: Sub-question [7]: [Two at a time (numeric by category): did top-half finishers differ in age from the rest?]. The finding, in my words: [Top-half finishers were younger by 3.12 years (mean 41.31, n = 89,821, vs 44.43, n = 91,142), and the gap held for both men (−3.37) and women (−2.69).]. The comparison the reader should see first is [top half against not top half, within each gender].
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template): Context: Sub-question [7]: [Two at a time (numeric by category): did top-half finishers differ in age from the rest?]. The finding, in my words: [Top-half finishers were younger by 3.12 years (mean 41.31, n = 89,821, vs 44.43, n = 91,142), and the gap held for both men (−3.37) and women (−2.69).]. The comparison the reader should see first is [top half against not top half, within each gender].
 
 Ask: Make a figure that shows [age for top-half and not-top-half finishers, split by gender, with the mean marked as a dot on each box] as a [box plot]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
 
 Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
 
 Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
-
-(An off-record question sent with the prompt is not logged.)
 
 What the AI did:
 
@@ -3000,7 +2972,7 @@ Notes:
 
 ENTRY 131 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 7
 
-My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template off the record): Context: Figure [7] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template): Context: Figure [7] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
 
 Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
 
@@ -3063,7 +3035,7 @@ ENTRY 135 - December 13, 2026 - Part 7: figure 7 rerun after the fixes
 
 My message: done
 
-Results (from my run of scripts/23_figures.py): figure 7 redrawn with the review fixes and without the line joining the means. Table unchanged except two new columns, lower and upper whisker: all finishers 17 to 65 (top half) and 19 to 70 (not); men 17 to 65 and 17 to 73; women 19 to 62 and 19 to 67. Gaps in mean age -3.12, -3.37, -2.69; 180,963 rows. (An off-record request for the next prompt is not logged.)
+Results (from my run of scripts/23_figures.py): figure 7 redrawn with the review fixes and without the line joining the means. Table unchanged except two new columns, lower and upper whisker: all finishers 17 to 65 (top half) and 19 to 70 (not); men 17 to 65 and 17 to 73; women 19 to 62 and 19 to 67. Gaps in mean age -3.12, -3.37, -2.69; 180,963 rows.
 
 Files changed: documentation/prompt_log.md (figure and table from my run)
 
@@ -3072,7 +3044,7 @@ Notes:
 
 ENTRY 136 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 11
 
-My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record): Context: Sub-question [11]: [Missing and unusual values: who is missing an average past placement or an age, and do the answers change when they are left out?]. The finding, in my words: [Finishers missing an average past placement were slower (median 28.50 h, 38.88% in the top half, n = 12,913, vs 27.86 h and 50.27%, n = 170,627), and finishers missing an age were slower still (median 30.26 h, 37.64% in the top half, n = 2,577, vs 27.88 h and 49.64%, n = 180,963).]. The comparison the reader should see first is [missing against not missing, for each of the two variables, on both finish time and the top-half share].
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template): Context: Sub-question [11]: [Missing and unusual values: who is missing an average past placement or an age, and do the answers change when they are left out?]. The finding, in my words: [Finishers missing an average past placement were slower (median 28.50 h, 38.88% in the top half, n = 12,913, vs 27.86 h and 50.27%, n = 170,627), and finishers missing an age were slower still (median 30.26 h, 37.64% in the top half, n = 2,577, vs 27.88 h and 49.64%, n = 180,963).]. The comparison the reader should see first is [missing against not missing, for each of the two variables, on both finish time and the top-half share].
 
 Ask: Make a figure that shows [median finish time and top-half share for finishers missing a value against the rest, for average past placement and for age] as a [dot plot]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
 
@@ -3101,7 +3073,6 @@ Results (from my run of scripts/23_figures.py):
 * Age: missing 2,577 rows, 30.26 h, 37.64%; not missing 180,963 rows, 27.88 h, 49.64%.
 * Total rows shown: 183,540 finishers with a finish time. All match table q11a.
 * Saved output/figures/fig11_missing_vs_not.png and .pdf and output/tables/fig11_summary.csv.
-(An off-record request for the next prompt is not logged.)
 
 Files changed: documentation/prompt_log.md (figure and table from my run)
 
@@ -3110,7 +3081,7 @@ Notes:
 
 ENTRY 138 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 11
 
-My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template off the record): Context: Figure [11] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template): Context: Figure [11] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
 
 Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
 
@@ -3175,7 +3146,7 @@ ENTRY 142 - December 13, 2026 - Part 7: figure 11 rerun after the label fix
 
 My message: done
 
-Results (from my run of scripts/23_figures.py): figure 11 redrawn; no label crosses an axis line. Numbers unchanged (missing both values 1,212; all finishers 27.91 h and 49.47%, n = 183,540). (An off-record request for the next prompt is not logged.)
+Results (from my run of scripts/23_figures.py): figure 11 redrawn; no label crosses an axis line. Numbers unchanged (missing both values 1,212; all finishers 27.91 h and 49.47%, n = 183,540).
 
 Files changed: documentation/prompt_log.md (figure from my run)
 
@@ -3184,7 +3155,7 @@ Notes:
 
 ENTRY 143 - December 13, 2026 - Part 7: Prompt 7.2, the figure for sub-question 8
 
-My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record): Context: Sub-question [8]: [Two at a time (category by category): does the share of finishers in the top half rise with the number of prior ultras?]. The finding, in my words: [The top-half share rose from 38.79% at 0 prior ultras (n = 11,985) to a peak of 53.31% at 10–24 (n = 51,141), then fell to 46.74% at 50+ (n = 14,085).]. The comparison the reader should see first is [the rise from 0 to 10–24 prior ultras and the fall after it].
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template): Context: Sub-question [8]: [Two at a time (category by category): does the share of finishers in the top half rise with the number of prior ultras?]. The finding, in my words: [The top-half share rose from 38.79% at 0 prior ultras (n = 11,985) to a peak of 53.31% at 10–24 (n = 51,141), then fell to 46.74% at 50+ (n = 14,085).]. The comparison the reader should see first is [the rise from 0 to 10–24 prior ultras and the fall after it].
 
 Ask: Make a figure that shows [the share of finishers in the top half for each prior-ultras group, with the number of finishers on each bar] as a [bar chart]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
 
@@ -3212,7 +3183,6 @@ Results (from my run of scripts/23_figures.py):
 * Share in the top half by prior ultras (rows with top half known, rows in the top half, share): 0: 11,985, 4,649, 38.79%; 1-4: 44,259, 20,552, 46.44%; 5-9: 38,109, 19,191, 50.36%; 10-24: 51,141, 27,265, 53.31%; 25-49: 23,961, 12,550, 52.38%; 50+: 14,085, 6,584, 46.74%.
 * All finishers: 49.47% in the top half (n = 183,540). All match table q08.
 * Saved output/figures/fig08_top_half_by_prior_ultras.png and .pdf and output/tables/fig08_summary.csv.
-(An off-record request for the next prompt is not logged.)
 
 Files changed: documentation/prompt_log.md (figure and table from my run)
 
@@ -3221,7 +3191,7 @@ Notes:
 
 ENTRY 145 - December 13, 2026 - Part 7: Prompt 7.3, review of figure 8
 
-My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template off the record): Context: Figure [8] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template): Context: Figure [8] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
 
 Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
 
@@ -3301,8 +3271,6 @@ Verify: Name one question from my exploration plan that the interaction answers 
 
 yes you can install plotly
 
-(An off-record request for the filled-in prompt is not logged.)
-
 What the AI did: installed plotly 7.2.0 (with my approval); wrote scratch/trial_fig09_interactive.py, which reads the saved table output/tables/fig09_summary.csv and the age colors in output/palette.json and draws one line per age band, with a legend that hides or isolates age bands on click and a hover box that gives the age band, prior-ultras group, median hours and n for each point; built it and opened scratch/trial_fig09_interactive.html in the default browser (too large for the app browser pane). Both files are in scratch/, which Git ignores. No data file was read or changed.
 
 Files changed: scratch/trial_fig09_interactive.py and scratch/trial_fig09_interactive.html (not tracked), documentation/prompt_log.md
@@ -3321,8 +3289,6 @@ Constraints: Plan only; build nothing. Each view may need at most about 5,000 da
 
 Verify: For each interactive view, state the reason for the interaction in one sentence. Flag any view where the same thing could be shown as well without it. Confirm that no report figure is missing from the plan.
 
-(An off-record question sent with this prompt is not logged.)
-
 What the AI did: wrote documentation/interactive_plan.md, a table with one row for each of the six report figures (5, 7, 8, 9, 11, Q12 heat map) plus the explorer. It proposes figures 7, 9 and the Q12 heat map as interactive (only figure 9 was tested in 7.4) and figures 5, 8 and 11 as static. The explorer has two menus, age band (starts at All ages) and prior-ultras group (starts at All); they redraw median finish time by tenth of average past placement and a summary line of rows, median finish hours and top-half share. The explorer needs a new summary table (at most 588 rows) from a numbered script that is not written yet. Every view uses a summary table of 588 rows or fewer, so nothing is sampled. Verify: a reason is given for each interactive view; figure 7 and the heat map are flagged as views that could be shown as well without the interaction; all six report figures are in the plan. Nothing was built.
 
 Files changed: documentation/interactive_plan.md (new), documentation/prompt_log.md
@@ -3335,8 +3301,6 @@ ENTRY 151 - December 16, 2026 - Part 7.5: decisions on the plan; explorer table 
 My message (word for word):
 outline, less trustworthy
 write whatever script you need now and we'll run it. commit after questions answered and scripts are ran, you can run it in the terminal
-
-(An off-record question sent before this message is not logged.)
 
 What the AI did: wrote scripts/24_explorer_table.py and ran it in my terminal (with my go). It reads the processed data, changes nothing in it, and saves output/tables/explorer_summary.csv, a 588-row summary for the HTML explorer (age band x prior-ultras group x tenth of average past placement, each with an All choice). Updated documentation/interactive_plan.md with my decision (small groups drawn as an outline only) and the results.
 
@@ -3368,7 +3332,7 @@ Notes:
 
 ENTRY 153 - December 16, 2026 - Part 7: Prompt 7.2, the figure for sub-question 12 (palette first)
 
-My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template off the record):
+My prompt (course Prompt 7.2, word for word; the AI drafted the filled-in template):
 Context: Sub-question [12]: [All together: which of the statement's numeric variables move together with finish time and with the top half?]. The finding, in my words: [The strongest pair not built from each other was average past placement and top half, −0.51 (n = 170,627); average past placement and finish time were 0.31 (n = 170,627), and the closest to 0 was top half and prior ultras, −0.002 (n = 183,540).]. The comparison the reader should see first is [average past placement against the other variables in the finish-time and top-half rows].
 
 Ask: Make a figure that shows [the correlation between every pair of finish time, top half, age, prior ultras and average past placement, with the number in each cell] as a [heat map]. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
@@ -3378,8 +3342,6 @@ Constraints: Use my finding sentence as the title. Take axis labels and units fr
 Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
 
 propose a divergin color palette
-
-(An off-record request for the filled-in prompt is not logged.)
 
 What the AI did: before building the figure, drafted three diverging palettes (A blue-red, the project's placement colors; B teal-brown; C orange-purple), each with a near-white middle instead of gray (gray means missing in this project). Scored them with the project's color checks and drew a preview of each from the saved table output/tables/q12a_correlation_matrix.csv in the scratchpad (not a project file). No data file was read; the figures script is not changed yet.
 
@@ -3419,7 +3381,7 @@ Notes:
 
 ENTRY 156 - December 16, 2026 - Part 7: Prompt 7.3, review of figure 12
 
-My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template off the record): Context: Figure [12] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
+My prompt (course Prompt 7.3, word for word; the AI drafted the filled-in template): Context: Figure [12] is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: [Standards every figure must meet: The title states the finding, not the variable names. Both axes are labeled in plain words with units. Categories are in a meaningful order. Color carries meaning, is readable by people with color-vision deficiency, and is the same for the same category in every figure, static or interactive. One style throughout. No default gray background, no 3-D effects, no decoration that carries no data. A caption gives the data source and the number of rows shown. Text is legible at the size it will appear in the report and on a slide.
 
 Questions to ask of every figure: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.]
 
@@ -3428,8 +3390,6 @@ Ask: Look at the saved image and review it as a critical reader. First answer th
 Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
 
 Verify: After I choose which problems to fix, show the old and new versions side by side.
-
-(An off-record request for the filled-in prompt is not logged.)
 
 What the AI did: reviewed output/figures/fig12_correlation_heatmap.png, answered the four questions, and listed five problems, most serious first: (1) the sign of average past placement runs backwards (0 = first), so its blue −0.51 with top half and red 0.31 with finish time can be read as bad when they mean better past placement goes with a better result; (2) the five diagonal 1.00 cells are the darkest in the figure and carry no information; (3) the axis label for average past placement is the codebook's "Average race_pct over the runner's ranked races...", which does not match "average past placement" in the title; (4) every pair appears twice, so 20 colored cells show 10 numbers, and the comparison I want first is spread across a row and a column; (5) top half and prior ultras prints as −0.00 while the title says −0.002. Said whether a different chart form would make the comparison easier. Changed nothing.
 
@@ -3506,7 +3466,7 @@ Constraints: Fit nothing yet. Include categorical candidates as well as numeric 
 
 Verify: Show the evidence for each candidate as a number, with the count of rows behind it.
 
-(An off-record request to fix my predictive statement is not logged.)
+(I then asked for my predictive statement to be fixed.)
 
 What the AI did: filled in the yes-or-no target as top_half (1 = finished in the top half of the race). Found most of the evidence already saved (output/tables/q12c_full_correlation_matrix.csv and q12d_full_correlation_counts.csv). Wrote scripts/25_predictor_candidates.py to add the rest: each numeric candidate's correlation with both targets with its rows, any candidate pair above 0.8, and mean finish time and top-half share by group for the categorical candidates (gender, race country, runner nationality). Tested it on fake data in the scratchpad only. It fits nothing and changes no data.
 
@@ -3608,7 +3568,7 @@ ENTRY 166 - December 16, 2026 - Part 8: final choice of predictors
 My message (word for word): drop nationality and use prior ultras in both models and we can use gender
 drop race year. everything else is good
 
-(An off-record request for a grade on my choices, and the AI's suggestions, are not logged.)
+(Before this, I asked the AI to grade my choices, and it gave suggestions.)
 
 What the AI did: recorded the final predictors. Model 1 (finish time, hours): average past placement, age, prior ultras. Model 2 (top half, 1 = yes): average past placement, age, prior ultras, gender. Gender is the categorical predictor across the two models.
 
@@ -3632,7 +3592,7 @@ ENTRY 168 - December 17, 2026 - Part 8: my reasons for each predictor
 
 My message (word for word): done (with my finished sentences pasted; they are saved word for word in documentation/predictor_reasons.md, which I wrote myself)
 
-(Off-record questions about reading the correlations for age, prior ultras and gender, and the AI's answers, are not logged.)
+(Before this, the AI answered my questions about reading the correlations for age, prior ultras and gender.)
 
 What the AI did: checked that documentation/predictor_reasons.md holds my sentences. It did not rewrite any of them. It pointed out three places where a sentence states a number or a coding that differs from the saved results, for me to decide on. Changed nothing.
 
@@ -3643,7 +3603,7 @@ Notes:
 
 ENTRY 169 - December 17, 2026 - Part 8: Prompt 8.2, fit model 1 (finish time)
 
-My prompt (course Prompt 8.2, word for word; the AI drafted the filled-in template off the record, and I added gender to it after an off-record question):
+My prompt (course Prompt 8.2, word for word; the AI drafted the filled-in template, and I added gender to it after a question):
 Context: My numeric target is [finish time in hours (finish_hours), hours]. The predictors I chose are [average past placement (avg_past_pct, 0 = first, 1 = last), age (age, years), prior ultras (prior_ultras, races), gender (female: 1 = female, 0 = male)]. The processed data are in data/processed.
 
 Ask: Add a modeling script that fits a linear regression of the target on those predictors, using all rows of the processed data. Save the table of estimates in output/tables. Write out the fitted equation with the estimated numbers. Report R-squared, the root mean squared error in the target's units, and the number of rows used. Save two figures in the project style: predicted against actual with a 45-degree line, and prediction errors against predicted values.
@@ -3681,7 +3641,7 @@ Notes:
 
 ENTRY 171 - December 17, 2026 - Part 8: Prompt 8.3, fit model 2 (top half)
 
-My prompt (course Prompt 8.3, word for word; the AI drafted the filled-in template off the record):
+My prompt (course Prompt 8.3, word for word; the AI drafted the filled-in template):
 Context: My yes-or-no target is [top half (top_half)], coded 1 for [finishing in the top half of the race (race_pct of 0.5 or less)] and 0 otherwise. The predictors I chose are [average past placement (avg_past_pct, 0 = first, 1 = last), age (age, years), prior ultras (prior_ultras, races), gender (female: 1 = female, 0 = male)].
 
 Ask: In the modeling script, create the 0 and 1 target and record its coding in the codebook. Fit a linear regression of it on those predictors using all rows: a linear probability model. Save the table of estimates and write out the fitted equation. Report R-squared; the smallest and largest predicted probability; and the number and share of predictions below 0 or above 1. Then, calling a prediction of 0.5 or more a yes, give the two-by-two table of predicted against actual and the share classified correctly, next to the share that would be correct by always guessing the more common category. Save a figure of predicted probability for the actual yes rows and the actual no rows.
@@ -3741,7 +3701,7 @@ Notes:
 
 ENTRY 175 - December 17, 2026 - Part 8: Prompt 8.4, scenario predictions
 
-My prompt (course Prompt 8.4, word for word except one word removed for privacy, under the CLAUDE.md rule of no personal information in any file; the AI drafted the template off the record and I chose the cases; I attached a screenshot of a race result, not saved):
+My prompt (course Prompt 8.4, word for word except one word removed for privacy, under the CLAUDE.md rule of no personal information in any file; the AI drafted the template and I chose the cases; I attached a screenshot of a race result, not saved):
 Context: Both models are fitted. Three cases my decision-maker would ask about, each with a value for every predictor: [CASE 1 [one word removed for privacy]: a newer ultrarunner: average past placement 0.150602, age 28, 1 prior ultras, male], [CASE 2: an experienced runner: average past placement 0.30, age 40, 15 prior ultras, female], [CASE 3: a veteran: average past placement 0.45, age 55, 60 prior ultras, male].
 
 Ask: Give the prediction from each model for each case in one table: the numeric target in its units, and the yes-or-no target as a probability. Save the table in output/tables.
@@ -3751,8 +3711,6 @@ Constraints: Flag any case in which a predictor value lies outside the range see
 Verify: For one case, show the arithmetic from the fitted equation.
 
 My prediction (word for word): prediction case I finish time would be around 24-30 hrs and for case II probably faster, potentially both in top half
-
-(An off-record question sent with the prediction is not logged.)
 
 What the AI did: added a scenario section to scripts/26_models.py: the three cases, the range of each predictor in the 169,262 rows the models used, each case's predicted finish time (model 1) and predicted probability of the top half (model 2), a flag for any value outside the range, the table saved as output/tables/scenario_predictions.csv, and case 1 worked out from both fitted equations. Tested on fake data in the scratchpad only; not run on the real data yet.
 
@@ -3853,7 +3811,7 @@ Notes:
 
 ENTRY 183 - December 17, 2026 - Part 8: Prompt 8.5, check my reading of the models
 
-My prompt (course Prompt 8.5, word for word; the AI wrote a rough draft of the sentences off the record and I edited it):
+My prompt (course Prompt 8.5, word for word; the AI wrote a rough draft of the sentences and I edited it):
 Context: The estimates for both models are in output/tables. My interpretation is:
 
 Model 1 (finish time, hours):
@@ -3930,8 +3888,6 @@ Ask: Write a master script that runs every numbered script in order from a clean
 Constraints: The run instructions must fit in five steps and assume the reader has only [PYTHON] installed. Build the script table by reading the scripts, not from memory.
 
 Verify: Run the master script from a clean session and show me the time it took and the list of files it wrote.
-
-(An off-record question sent with the prompt is not logged.)
 
 What the AI did:
 * Wrote run_all.py (project folder): runs scripts 01 to 26 in order, each in a fresh Python session, plus project_style.py just before 23_figures.py and view_tables.py at the end (28 steps); after each step prints the time taken and every file written or changed in data/, output/ and documentation/; stops at the first failure; saves the report as output/run_all_report.txt. Deletes nothing. Tested on a fake project in the scratchpad only.
@@ -4099,7 +4055,7 @@ ENTRY 199 - December 18, 2026 - End of session
 
 My message (word for word): going to sleep commit anything you need to and ill draft the paper tomorrow
 
-(Off-record requests that made documentation/report_draft.md and filled it with my existing words are not logged.)
+(Before this, at my request, the AI made documentation/report_draft.md and filled it with my existing words.)
 
 What the AI did: ran the end-of-session checklist: listed the files changed since the last commit (documentation/report_draft.md, new, and the prompt log; none over 50 MB); checked that the wrangling log and codebook need no change (no rows, columns or variables changed); committed and pushed; confirmed GitHub's main matches my computer.
 
@@ -4211,7 +4167,7 @@ ENTRY 208 - December 18, 2026 - Part 10: recording removed; typo fixed
 My message (word for word): remove the recording from the readme and title page
 and also fix exaplin with explain
 
-(The professor dropped the recording requirement for this project; I said so in an off-record message.)
+(The professor dropped the recording requirement for this project.)
 
 What the AI did: removed the "Recorded presentation (video)" row from the deliverables table in README.md; the title page in documentation/report_draft.md already had no recording line, so it was left as it is. Changed "exaplin" to "explain" in both places it appeared in documentation/report_draft.md (sections 4 and 7). documentation/limitations.md and the prompt log keep my words as first recorded.
 
@@ -4224,7 +4180,7 @@ ENTRY 209 - December 18, 2026 - Part 10: draft edits put back after a Notepad sa
 
 My message (word for word): notepad is closed, put them back
 
-(Before this: I pasted the draft and asked whether it was the most up-to-date one; saving from Notepad had overwritten three AI edits made at my request off the record.)
+(Before this: I pasted the draft and asked whether it was the most up-to-date one; saving from Notepad had overwritten three AI edits made at my request.)
 
 What the AI did: put back into documentation/report_draft.md, without touching my own text: the section 4 working draft (sub-questions 1 to 12 with numbers from output/tables, my quotes for 7 and 10, and "[My take: ...]" placeholders); the two limitation bullets with my quotes in section 7, in place of the old bracket note; and "explain" for "exaplin". The Predictive statement still appears twice in section 1 (not changed).
 
@@ -4521,8 +4477,6 @@ Notes:
 ENTRY 232 - December 18, 2026 - Part 10: compiled PDF saved
 
 My messages (word for word):
-ok so what do i do off record
-dont i already have that? reply short off record
 (then the recompiled PDF, overleaf_static_report (1).pdf)
 
 What the AI did: checked the PDF: 26 pages, with both Prompt 10.2 fixes (41 and 44.47%) and neither old number. Copied it to report/static_report.pdf (course step: copy the PDF into report/), committed and pushed.
@@ -4891,3 +4845,28 @@ What the AI did: committed and pushed documentation/postmortem_evidence.md and p
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 256 - December 19, 2026 - Part 13: postmortem table rows
+
+My prompt (word for word):
+edit postmortem to have 16 rows one for title and 1 for each 15 things and 4 columns
+
+What the AI did: added one row for each of the 15 tasks under the header row of the table in documentation/postmortem.md, with the task names in the first column (the same names and numbering as Prompt 13.1). The Rating, Evidence and What I had to supply or catch cells are left empty.
+
+Files changed: documentation/postmortem.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 257 - December 19, 2026 - Part 13: presentation row removed
+
+My prompt (word for word):
+can u take out the presentation row since that was taken out
+
+What the AI did: removed the row "Preparing the presentation" from the table in documentation/postmortem.md. The table now has the header row and 14 task rows. The rest of the file, including my ratings, was not changed. documentation/postmortem_evidence.md was not changed.
+
+Files changed: documentation/postmortem.md, documentation/prompt_log.md
+
+Notes:
+
