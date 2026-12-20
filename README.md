@@ -8,9 +8,10 @@ Justin Panther · BUAN 314-370 · University of San Diego · Fall 2026
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF) | _link to come_ |
+| Static report (PDF) | [report/static_report.pdf](report/static_report.pdf) |
 | Static report LaTeX source (Overleaf) | https://github.com/justinpanther11/buan314-370-report-panther (a copy of report/static; update it with `git subtree push --prefix=report/static report main`) |
-| Interactive report (GitHub Pages) | _link to come_ |
+| Interactive report (GitHub Pages) | https://justinpanther11.github.io/buan314_370_381_project_Panther/ |
+| Postmortem: the AI assistant as a partner | [documentation/postmortem.md](documentation/postmortem.md) (evidence: [documentation/postmortem_evidence.md](documentation/postmortem_evidence.md)) |
 
 ## Problem statements
 

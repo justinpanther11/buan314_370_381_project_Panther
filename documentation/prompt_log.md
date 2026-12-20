@@ -4900,3 +4900,50 @@ What the AI did: in documentation/postmortem.md, changed the second sentence of 
 Files changed: documentation/postmortem.md, documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 260 - December 20, 2026 - Part 13: README links
+
+My prompt (word for word):
+update the readme links
+
+What the AI did: in the Deliverables table at the top of README.md, replaced the two "link to come" entries with the static report PDF (report/static_report.pdf) and the live page (https://justinpanther11.github.io/buan314_370_381_project_Panther/), and added a row linking documentation/postmortem.md, with the evidence table beside it.
+
+Files changed: README.md, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 261 - December 20, 2026 - Part 13: live address on the report title page
+
+My prompt (word for word):
+well commit after everything from here on is done, next step
+
+What the AI did: on the title page in report/static/main.tex, replaced "Interactive report: to come" with the live page address and removed the reminder comment for it. Not committed yet, at my request (one commit when everything is done). Still mine to do: the sentence "We created columns based on broader data with smaller r value." in the executive summary, then uploading the changed files to Overleaf and recompiling.
+
+Files changed: report/static/main.tex, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 262 - December 20, 2026 - Part 13: sentence removed from the executive summary
+
+My prompt (word for word):
+delete the smaller r value sentence
+
+What the AI did: removed the sentence "We created columns based on broader data with smaller r value." from report/static/sections/00_summary.tex, and the comment above it that flagged it as unclear. Nothing else changed. Not committed yet.
+
+Files changed: report/static/sections/00_summary.tex, documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 263 - December 20, 2026 - Part 13: recompiled PDF saved; final sync
+
+My message: two screenshots of the Overleaf file tree and the recompiled PDF (overleaf_static_report__1_.pdf), no text.
+
+What the AI did: checked the PDF: 26 pages, created December 20, 2026, has the live page address on the title page, and no longer has "to come" or the deleted "smaller r value" sentence. Copied it to report/static_report.pdf. Ran the end-of-session checklist (no data changes, so the wrangling log and codebook need nothing), committed and pushed all work since Entry 259, and pushed report/static to the Overleaf repository with git subtree push.
+
+Files changed: report/static_report.pdf, README.md, report/static/main.tex, report/static/sections/00_summary.tex, documentation/prompt_log.md
+
+Notes:
