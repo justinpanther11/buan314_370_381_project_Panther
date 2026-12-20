@@ -4862,3 +4862,32 @@ What the AI did: fetched the published page in the browser pane and compared it 
 Files changed: documentation/prompt_log.md
 
 Notes:
+
+
+ENTRY 254 - December 19, 2026 - Part 13: Prompt 13.1, tally the evidence
+
+My prompt (word for word):
+Context: The project is finished. I am writing a postmortem on how well you worked as a partner on each of these tasks: [Brainstorming research questions / 1. Refining the problem statements / 2. Searching for data / 3. Checking data viability / 4. Collecting data and recording provenance / 5. Cleaning and preprocessing / 6. Building the codebook / 7. Exploratory analysis / 8. Prototyping the visualizations / 9. The interactive HTML report / 10. Regression models / 11. Version control and GitHub / 12. The replication package / 13. The static report in LaTeX / 14. Preparing the presentation]. The record is in documentation/prompt_log.md, the wrangling log and the commit history.
+
+Ask: For each task, count from the record: the prompts I gave; the times I had to ask again or correct you; the checkpoints that failed on the first try; the errors of yours that I caught, each with its log entry quoted; and the times the task sent me back to an earlier part. Save the result as a table in documentation/postmortem_evidence.md.
+
+Constraints: Report from the record only. Where the record is silent, write "no record." Do not rate yourself, do not explain anything away, and do not draft any part of my postmortem.
+
+Verify: Give the date of every log entry behind each count, so I can check three of them myself.
+
+What the AI did: read all 253 prompt log entries, the wrangling log and the 48 commits, filed every entry under one of the 15 tasks (4 entries fit none), and wrote documentation/postmortem_evidence.md: one table with the five counts per task, each count listing its entries and dates, then the quotes behind each count, then a list of errors in the record that no message of mine brought to light. Totals: errors of the AI's caught through my messages or runs 9 (Entries 9, 12, 17, 26, 28, 33, 55, 74, 242); asked again or corrected 26; checkpoints failed on the first try 18; sent back to an earlier part 7. Task 15 (presentation): no record beyond part of Entry 37. Also noted from the record: Entries 163 and 218 each appear twice in this log. No ratings, no postmortem text.
+
+Files changed: documentation/postmortem_evidence.md (new), documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 255 - December 19, 2026 - Part 13: evidence table committed
+
+My message (word for word): Commit
+
+What the AI did: committed and pushed documentation/postmortem_evidence.md and prompt log Entries 254-255.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
