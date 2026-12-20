@@ -7,7 +7,7 @@
 |Searching for data|Strong partner|Entry 18: The AI identified 6 sources.|I opened the sources to verify them.|
 |Checking data viability|Useful with supervision|Entry 6-8: The under 24HR target failed viability check, but then we tested top half as the target and it passed.|I reconsidered the original target even though it was of interest to me. Finding a replacement that was still useful was important.|
 |Collecting data and recording provenance|Left more to be desired|Entry 26 The download script crashed|Identified the script didn't work and used AI to troubleshoot.|
-|Cleaning and preprocessing|Useful with supervision|Entry 64: The dataset after cleaning passed the validation tests, but we needed to do additional cleaning afterwards.|I had to think about which decisions were reasonable and what I wanted to take out.|
+|Cleaning and preprocessing|Useful with supervision|Entries 54-59 and 64: The codebook step showed split rows and impossible finish times, so we went back and added cleaning steps 28 and 29. After that, the dataset passed all 26 validation tests.|I had to think about which decisions were reasonable and what I wanted to take out.|
 |Building the codebook|Useful with supervision|Entry 48-60: The codebook values outside of the range, which we had to further clean.|I had to question whether finish times were realistic for 100-milers based on the world record currently.|
 |Exploratory analysis|Useful with supervision|Entry 76:Calculations performed in excel matched the AIs result, verified by me.|Verified calculations and ensured that the interpretations were based on data and speculating and presuming.|
 |Prototyping the visualizations|Useful with supervision|Entry 104,111,129, \& 140: Figures required additional corrections after development, requesting recommendations, etc.|Reviewed figures, identify what wasn't consistent or what wasn't aesthetically pleasing to the eye, what did and didn't flow.|
@@ -29,7 +29,7 @@ When it came to provenance, and data cleaning, the AI fell short. The download s
 
 ###### 3:
 
-I noticed that there was an error in the HTML report figure 4, this was Entry 242. I noticed the results in the static report and the results displayed on the webpage were different. The missing observation count of 169,262 in the table 5 caption was one error that I almost overlooked. This was discovered in the audit, which is why it is so important to verify information.
+I noticed that there was an error in the HTML report figure 4, this was Entry 242. The title on the webpage compared zero prior ultras with 50+ prior ultras instead of the age groups in my static report, and the figure itself had not been built yet. The missing observation count of 169,262 in the table 5 caption was one error that I almost overlooked. This was discovered in the audit, which is why it is so important to verify information.
 
 
 

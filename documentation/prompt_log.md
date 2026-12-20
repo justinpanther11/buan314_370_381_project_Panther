@@ -4870,3 +4870,33 @@ Files changed: documentation/postmortem.md, documentation/prompt_log.md
 
 Notes:
 
+
+
+ENTRY 258 - December 20, 2026 - Part 13: Prompt 13.2, test my assessment against the record
+
+My prompt (word for word):
+Context: My postmortem is in documentation/postmortem.md. The evidence table is in documentation/postmortem_evidence.md.
+
+Ask: For each rating in my task table, list the log entries that support it and any that point the other way. Then list every claim in my six answers that has nothing in the record behind it.
+
+Constraints: List only. Do not rewrite my text, and do not argue for a better rating of your own work. Do not edit the file.
+
+Verify: Quote each log entry you cite, with its date.
+
+What the AI did: read documentation/postmortem.md, the evidence table and the entries behind each rating, and listed in the chat, for each of the 15 rows, the entries that support the rating and those that point the other way, each quoted with its date. Then listed the claims in the six answers that the record does not back or that it contradicts: 5 with nothing behind them (Q2 the time it took; Q3 nearly overlooking the Table 5 caption; Q4 depending more on the AI at first; Q5 the parts you could do alone, beyond Entries 16 and 76; Q6 is advice, not claims about the record) and 4 where the record points the other way (Q2 troubleshooting in Entry 26; Q3 the Figure 4 results differing in Entry 242; Q5 describing the regression results alone, Entry 183; the Cleaning row's order of Entry 64 and the extra cleaning). documentation/postmortem.md was not changed.
+
+Files changed: documentation/prompt_log.md
+
+Notes:
+
+
+ENTRY 259 - December 20, 2026 - Part 13: postmortem revised after Prompt 13.2
+
+My prompt (word for word):
+fix q3, in q5 i was explaining that i could do it, not that i did not use an assistant, fix cleaning row to accurate timeline
+
+What the AI did: in documentation/postmortem.md, changed the second sentence of answer 3 to match Entry 242 (the page title compared zero with 50+ prior ultras instead of the age groups, and Figure 4 had not been built yet), and changed the Evidence cell of the Cleaning row to the order in Entries 54-59 and 64 (steps 28 and 29 added after the codebook step, then all 26 validation tests passed). Answer 5 was not changed.
+
+Files changed: documentation/postmortem.md, documentation/prompt_log.md
+
+Notes:
